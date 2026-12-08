@@ -4,9 +4,10 @@ Everything needed to create Tapeless in Play Console and send the first build to
 
 ## Before the first upload
 
+0. **Privacy policy live**: `curl -sI https://abhibansal.dev/tapeless/privacy` must return 200 (portfolio PR #62).
 1. **Pixel release gate** (docs/spec.md): measure 30 cm, 1 m and 2.5 m against a real tape with the release build. The error at 1 m must be under 2%. Also take a photo with the shutter, check it in `Pictures/Tapeless`, and share it once.
 2. **Phone screenshots**: take 4 to 8 portrait shots on the Pixel during that test (Android's power + volume-down). Show a chain with lengths and a total, a single line, and the level flat and on its edge. Play takes PNG or JPEG, 320 to 3840 px per side.
-3. **Upload key backup**: copy `~/.config/tapeless/upload.jks` and `keystore.properties` into the password manager. Without them, no update can ever be signed for the Play listing.
+3. **Upload key backup**: copy `~/.config/tapeless/upload.jks` and `keystore.properties` into the password manager. If the key is lost, updates stop until Play support resets the upload key, which takes days.
 
 ## Build the bundle
 
@@ -31,7 +32,7 @@ The bundle is `app/build/outputs/bundle/release/app-release.aab`, signed with th
 | Ads | No, the app has no ads |
 | Content rating | Category: Utility, productivity, communication or other. Answer No to every question (no violence, sex, language, drugs, gambling, user interaction, sharing of location, or purchases). Expected: Everyone / PEGI 3 |
 | Target audience | 13–15, 16–17 and 18 and over. Not under 13, which would bring in the Families policy. Appeals to children: No |
-| Data safety | Collects no data and shares no data. Photos are saved on the phone and leave it only when the user shares them, which is not collection. No encryption-in-transit question applies, because nothing is sent |
+| Data safety | Tapeless's own code collects nothing, but ARCore (Google Play Services for AR) always collects data the app must declare ([Google's guidance](https://developers.google.com/ar/develop/play-safety-label)). Declare as **collected, not shared, required, purpose Analytics**: Personal info › User IDs; Device or other IDs; App activity › App interactions; App info and performance › Diagnostics. Encrypted in transit: Yes (ARCore uses HTTPS). Users can request deletion: No (no account; ARCore's data is held by Google). Photos stay on the phone and leave it only when the user shares them, which is not collection |
 | Advertising ID | No. The bundle has no AD_ID or INTERNET permission |
 | Government, financial, health, news apps | No to each |
 
