@@ -2,13 +2,13 @@
 
 **Title** (28): Tapeless: AR Metre ve Cetvel
 
-**Short description** (61): AR metre ve cetvel. Reklamsız, takipsiz, internetsiz çalışır.
+**Short description** (61): AR metre ve cetvel. Reklamsız, hesapsız, internetsiz çalışır.
 
 **Full description**
 
 Kameranızla ölçüm yapın. Telefonu doğrultun, bir uçta + simgesine dokunun, diğer uca gidin ve tekrar + simgesine dokunun. Tapeless uzunluğu doğrudan ekranda gösterir.
 
-Tapeless'te reklam, uygulama içi satın alma, hesap ve internet erişimi yoktur. İnternet kullanma izni olmadığı için hiçbir şeyi hiçbir yere gönderemez.
+Tapeless'te reklam, uygulama içi satın alma ve hesap yoktur; uygulamanın kendi internet izni de yoktur. Ölçüm, Google'a bazı kullanım verileri gönderen AR için Google Play Hizmetleri ile çalışır (gizlilik politikasına bakın).
 
 Neler yapar
 • Şerit metre: herhangi iki nokta arasındaki mesafeyi ölçün

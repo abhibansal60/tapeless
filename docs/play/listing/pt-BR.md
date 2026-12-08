@@ -2,13 +2,13 @@
 
 **Title** (26): Tapeless: Régua e Trena AR
 
-**Short description** (70): Trena e régua em RA. Sem anúncios, sem rastreamento, funciona offline.
+**Short description** (63): Trena e régua em RA. Sem anúncios, sem conta, funciona offline.
 
 **Full description**
 
 Meça coisas com a câmera. Aponte o celular, toque em + numa ponta, vá até a outra e toque em + de novo. O Tapeless mostra o comprimento na tela.
 
-O Tapeless não tem anúncios, compras no app, conta nem acesso à internet. Ele não consegue enviar nada para lugar nenhum, porque não tem permissão para usar a internet.
+O Tapeless não tem anúncios, compras no app nem conta, e não tem permissão própria para usar a internet. A medição usa o Google Play Services para RA, que envia alguns dados de uso ao Google (veja a política de privacidade).
 
 O que ele faz
 • Trena: meça a distância entre dois pontos quaisquer

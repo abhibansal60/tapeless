@@ -15,6 +15,8 @@ import com.google.ar.core.Plane
 import com.google.ar.core.Session
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
+import com.google.ar.core.exceptions.NotTrackingException
+import com.google.ar.core.exceptions.ResourceExhaustedException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.microedition.khronos.egl.EGLConfig
@@ -162,10 +164,19 @@ class MeasureRenderer(
         if (placeRequested) {
             placeRequested = false
             if (target != null && target.anchor !== chains.active.lastOrNull()) {
-                val anchor = target.anchor ?: target.hit!!.createAnchor()
-                setChains(chains.add(anchor))
-                listener.onHaptic()
-                wasSnapped = true // the reticle sits on the new point next frame; one tick, not two
+                // The surface can stop tracking between the hit test and here; then the press places nothing.
+                val anchor = target.anchor ?: try {
+                    target.hit!!.createAnchor()
+                } catch (_: NotTrackingException) {
+                    null
+                } catch (_: ResourceExhaustedException) {
+                    null
+                }
+                if (anchor != null) {
+                    setChains(chains.add(anchor))
+                    listener.onHaptic()
+                    wasSnapped = true // the reticle sits on the new point next frame; one tick, not two
+                }
             }
         }
         val snapped = target?.anchor != null

@@ -4,6 +4,8 @@ Developer: The Town Labs HQ. Category: Tools. Contains ads: No. In-app purchases
 
 Play limits: title 30 characters, short description 80, full description 4,000. Play metadata policy: the title, icon and developer name must not carry price or ranking words such as "free", "best" or "#1".
 
+Steps, App content answers and graphics: [console.md](console.md). Privacy policy: https://abhibansal.dev/tapeless/privacy.
+
 One file per locale:
 
 - [English (en-US, default)](listing/en-US.md)

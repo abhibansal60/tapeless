@@ -2,13 +2,13 @@
 
 **Title** (26): Tapeless: Metro y Regla AR
 
-**Short description** (69): Metro y regla con RA. Sin anuncios ni rastreo, funciona sin conexión.
+**Short description** (68): Metro y regla con RA. Sin anuncios ni cuenta, funciona sin conexión.
 
 **Full description**
 
 Mide cosas con la cámara. Apunta con el móvil, toca + en un extremo, desplázate hasta el otro y toca + otra vez. Tapeless muestra la longitud en la pantalla.
 
-Tapeless no tiene anuncios, compras integradas, cuenta ni acceso a internet. No puede enviar nada a ningún sitio, porque no tiene permiso para usar internet.
+Tapeless no tiene anuncios, compras integradas ni cuenta, y no tiene permiso propio para usar internet. La medición funciona con los Servicios de Google Play para RA, que envían algunos datos de uso a Google (consulta la política de privacidad).
 
 Qué hace
 • Metro o flexómetro: mide la distancia entre dos puntos cualesquiera

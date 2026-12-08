@@ -2,13 +2,13 @@
 
 **Title** (30): Tapeless: Meteran AR Penggaris
 
-**Short description** (76): Meteran dan penggaris AR gratis. Tanpa iklan, tanpa pelacakan, bisa offline.
+**Short description** (71): Meteran dan penggaris AR gratis. Tanpa iklan, tanpa akun, bisa offline.
 
 **Full description**
 
 Ukur benda dengan kamera. Arahkan ponsel, ketuk + di satu ujung, geser ke ujung lainnya, lalu ketuk + lagi. Tapeless menampilkan panjangnya langsung di layar.
 
-Tapeless tanpa iklan, tanpa pembelian dalam aplikasi, tanpa akun, dan tanpa akses internet. Aplikasi ini tidak bisa mengirim apa pun ke mana pun, karena tidak punya izin untuk memakai internet.
+Tapeless tanpa iklan, tanpa pembelian dalam aplikasi, dan tanpa akun, serta tidak punya izin internet sendiri. Pengukuran berjalan di Layanan Google Play untuk AR, yang mengirim sebagian data penggunaan ke Google (lihat kebijakan privasi).
 
 Fitur
 • Meteran: ukur jarak antara dua titik mana pun

@@ -18,6 +18,7 @@
     <string name="coach_detail">Permukaan ini terlalu polos. Arahkan ke benda yang bertekstur atau bertepi</string>
     <string name="camera_denied">Tapeless memerlukan kamera untuk mengukur</string>
     <string name="open_settings">Buka pengaturan</string>
+    <string name="try_again">Coba lagi</string>
     <string name="ar_unsupported">Ponsel ini tidak mendukung pengukuran AR</string>
     <string name="ar_install">Tapeless memerlukan Google Play Services for AR untuk mengukur</string>
     <string name="ar_update">Perbarui Google Play Services for AR untuk mengukur</string>
@@ -28,6 +29,8 @@
     <string name="level_tap_clear">Sudah nol. Ketuk lagi untuk menghapus</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">Versi %1$s\nLisensi MIT</string>
+    <string name="arcore_notice">Aplikasi ini berjalan di <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Layanan Google Play untuk AR</a> (ARCore), yang disediakan oleh Google dan diatur oleh <a href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>.</string>
+    <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">Kebijakan privasi</a></string>
     <string name="about_source">Kode sumber di GitHub</string>
     <string name="close">Tutup</string>
     <string name="share_photo">Bagikan foto</string>

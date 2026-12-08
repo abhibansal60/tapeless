@@ -27,7 +27,7 @@ These decisions were agreed with Abhinav on 2026-12-08.
 
 ## Screens
 
-The app has two modes in a bottom bar, **Measure** and **Level**. It has no settings screen. About (version, MIT licence, GitHub link that opens the browser) sits behind an ⓘ button.
+The app has two modes in a bottom bar, **Measure** and **Level**. It has no settings screen. About (version, MIT licence, the ARCore notice that ARCore's terms require, a privacy policy link, and a GitHub link that opens the browser) sits behind an ⓘ button. The privacy policy lives at https://abhibansal.dev/tapeless/privacy.
 
 ### Measure
 
@@ -41,7 +41,7 @@ The app has two modes in a bottom bar, **Measure** and **Level**. It has no sett
 - A coaching message shows at start and whenever tracking is lost: "Move your phone slowly to find a surface", or a specific hint for low light, fast motion or a plain surface.
 - A "Low accuracy" chip shows when the reticle's surface point is over 3 m from the phone or the scene is dark.
 - **Shutter** captures the camera image with the overlay. It saves to `Pictures/Tapeless` through MediaStore and opens the share sheet.
-- If the camera permission is denied, the Measure tab shows "Tapeless needs the camera to measure" with an Open settings button. Level still works.
+- If the camera permission is denied, the Measure tab shows "Tapeless needs the camera to measure" with an Open settings button. Level still works. If the user declines the ARCore install or update, the Measure tab says so with a Try again button.
 
 ### Units
 

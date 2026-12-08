@@ -27,4 +27,7 @@ python -m grpc_tools.protoc -I ~/.cache/tapeless-emu/emulator/lib --python_out=t
 
 ## Limits
 
+Moving the virtual camera with `move.py` makes it jump, so tracking is lost and the reticle goes grey again. Seen 2026-12-08 on the release build: the reticle found a surface while the camera was still, and lost it after each move.
+
+
 On maxi (Intel UHD 620), the camera feed and the overlay work. With the host GPU the coaching text moved past "surface too plain", but no plane was found within 40 s of motion, and it is not confirmed that tracking reached TRACKING. Placing points still needs a real phone.

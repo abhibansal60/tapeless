@@ -18,6 +18,7 @@
     <string name="coach_detail">यह सतह बहुत सपाट है। बनावट या किनारों वाली चीज़ की ओर करें</string>
     <string name="camera_denied">नापने के लिए Tapeless को कैमरे की ज़रूरत है</string>
     <string name="open_settings">सेटिंग खोलें</string>
+    <string name="try_again">फिर से कोशिश करें</string>
     <string name="ar_unsupported">यह फ़ोन AR से नापने की सुविधा नहीं देता</string>
     <string name="ar_install">नापने के लिए Tapeless को Google Play Services for AR चाहिए</string>
     <string name="ar_update">नापने के लिए Google Play Services for AR अपडेट करें</string>
@@ -28,6 +29,8 @@
     <string name="level_tap_clear">शून्य हो गया। हटाने के लिए फिर टैप करें</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">संस्करण %1$s\nMIT लाइसेंस</string>
+    <string name="arcore_notice">यह ऐप्लिकेशन <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">AR के लिए Google Play सेवाएं</a> (ARCore) पर चलता है, जो Google द्वारा दी जाती हैं और <a href="https://policies.google.com/privacy">Google निजता नीति</a> के तहत आती हैं।</string>
+    <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">निजता नीति</a></string>
     <string name="about_source">GitHub पर सोर्स कोड</string>
     <string name="close">बंद करें</string>
     <string name="share_photo">फ़ोटो शेयर करें</string>

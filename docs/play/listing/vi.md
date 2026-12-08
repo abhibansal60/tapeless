@@ -2,13 +2,13 @@
 
 **Title** (25): Tapeless: Thước Dây AR Đo
 
-**Short description** (76): Thước dây và thước kẻ AR. Không quảng cáo, không theo dõi, dùng ngoại tuyến.
+**Short description** (77): Thước dây và thước kẻ AR. Không quảng cáo, không tài khoản, dùng ngoại tuyến.
 
 **Full description**
 
 Đo đồ vật bằng camera. Hướng điện thoại vào, chạm + ở một đầu, di chuyển sang đầu kia rồi chạm + lần nữa. Tapeless hiện chiều dài ngay trên màn hình.
 
-Tapeless không có quảng cáo, không mua hàng trong ứng dụng, không cần tài khoản và không truy cập internet. Ứng dụng không thể gửi bất cứ thứ gì đi đâu, vì không có quyền dùng internet.
+Tapeless không có quảng cáo, không mua hàng trong ứng dụng, không cần tài khoản, và bản thân ứng dụng không có quyền dùng internet. Tính năng đo chạy trên Dịch vụ Google Play cho AR, dịch vụ này gửi một số dữ liệu sử dụng cho Google (xem chính sách quyền riêng tư).
 
 Tính năng
 • Thước dây: đo khoảng cách giữa hai điểm bất kỳ

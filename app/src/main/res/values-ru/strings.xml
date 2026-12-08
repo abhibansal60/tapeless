@@ -18,6 +18,7 @@
     <string name="coach_detail">Поверхность слишком гладкая. Наведите на объект с текстурой или краями</string>
     <string name="camera_denied">Для измерений Tapeless нужен доступ к камере</string>
     <string name="open_settings">Открыть настройки</string>
+    <string name="try_again">Повторить</string>
     <string name="ar_unsupported">Этот телефон не поддерживает измерения в AR</string>
     <string name="ar_install">Для измерений Tapeless нужны Google Play Services для AR</string>
     <string name="ar_update">Обновите Google Play Services для AR, чтобы измерять</string>
@@ -28,6 +29,8 @@
     <string name="level_tap_clear">Обнулено. Нажмите ещё раз, чтобы сбросить</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">Версия %1$s\nЛицензия MIT</string>
+    <string name="arcore_notice">Это приложение работает на <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Сервисах Google Play для AR</a> (ARCore), которые предоставляет Google и на которые распространяется <a href="https://policies.google.com/privacy">Политика конфиденциальности Google</a>.</string>
+    <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">Политика конфиденциальности</a></string>
     <string name="about_source">Исходный код на GitHub</string>
     <string name="close">Закрыть</string>
     <string name="share_photo">Поделиться фото</string>

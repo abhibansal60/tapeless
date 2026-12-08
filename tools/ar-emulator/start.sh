@@ -12,7 +12,7 @@ if [ ! -x "$CACHE/emulator/emulator" ]; then
   curl -sLo "$CACHE/emu.zip" https://dl.google.com/android/repository/emulator-linux_x64-15004761.zip
   unzip -q -o "$CACHE/emu.zip" -d "$CACHE" && rm "$CACHE/emu.zip"
 fi
-yes | "$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager | head -1)" "system-images;android-33;google_apis;x86_64" >/dev/null
+(yes || true) | "$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager | head -1)" "system-images;android-33;google_apis;x86_64" >/dev/null
 if [ ! -d "$HOME/.android/avd/$AVD.avd" ]; then
   echo no | "$(ls "$SDK"/cmdline-tools/*/bin/avdmanager | head -1)" create avd -n $AVD -k "system-images;android-33;google_apis;x86_64" -d pixel_6 >/dev/null
   sed -i '/hw.camera.back/d; /hw.ramSize/d' "$HOME/.android/avd/$AVD.avd/config.ini"

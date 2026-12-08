@@ -18,6 +18,7 @@
     <string name="coach_detail">Diese Fläche ist zu glatt. Richte die Kamera auf etwas mit Struktur oder Kanten</string>
     <string name="camera_denied">Tapeless braucht die Kamera zum Messen</string>
     <string name="open_settings">Einstellungen öffnen</string>
+    <string name="try_again">Erneut versuchen</string>
     <string name="ar_unsupported">Dieses Handy unterstützt kein AR-Messen</string>
     <string name="ar_install">Tapeless braucht Google Play Services für AR zum Messen</string>
     <string name="ar_update">Aktualisiere Google Play Services für AR, um zu messen</string>
@@ -28,6 +29,8 @@
     <string name="level_tap_clear">Auf null gesetzt. Zum Zurücksetzen erneut tippen</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">Version %1$s\nMIT-Lizenz</string>
+    <string name="arcore_notice">Diese App nutzt die <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Google Play-Dienste für AR</a> (ARCore). Sie werden von Google bereitgestellt und unterliegen der <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.</string>
+    <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">Datenschutzerklärung</a></string>
     <string name="about_source">Quellcode auf GitHub</string>
     <string name="close">Schließen</string>
     <string name="share_photo">Foto teilen</string>
