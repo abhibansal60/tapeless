@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tapeless</string>
+    <string name="tab_measure">नापें</string>
+    <string name="tab_level">लेवल</string>
+    <string name="unit_cm">सेमी</string>
+    <string name="unit_in">इंच</string>
+    <string name="about">परिचय</string>
+    <string name="undo">पूर्ववत करें</string>
+    <string name="clear">हटाएँ</string>
+    <string name="place_point">बिंदु लगाएँ</string>
+    <string name="finish">पूरा करें</string>
+    <string name="shutter">फ़ोटो लें</string>
+    <string name="low_accuracy">कम सटीकता</string>
+    <string name="total">कुल %1$s</string>
+    <string name="coach_find">सतह ढूँढने के लिए फ़ोन को धीरे-धीरे घुमाएँ</string>
+    <string name="coach_light">बहुत अँधेरा है। रोशनी जलाएँ या किसी रोशन जगह पर जाएँ</string>
+    <string name="coach_fast">फ़ोन बहुत तेज़ चल रहा है। धीरे चलाएँ</string>
+    <string name="coach_detail">यह सतह बहुत सपाट है। बनावट या किनारों वाली चीज़ की ओर करें</string>
+    <string name="camera_denied">नापने के लिए Tapeless को कैमरे की ज़रूरत है</string>
+    <string name="open_settings">सेटिंग खोलें</string>
+    <string name="ar_unsupported">यह फ़ोन AR से नापने की सुविधा नहीं देता</string>
+    <string name="ar_install">नापने के लिए Tapeless को Google Play Services for AR चाहिए</string>
+    <string name="ar_update">नापने के लिए Google Play Services for AR अपडेट करें</string>
+    <string name="camera_busy">कैमरा किसी दूसरे ऐप में चल रहा है</string>
+    <string name="ar_error">AR शुरू नहीं हो सका। ऐप बंद करके फिर कोशिश करें</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="level_tap_zero">इस सतह पर शून्य करने के लिए टैप करें</string>
+    <string name="level_tap_clear">शून्य हो गया। हटाने के लिए फिर टैप करें</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">संस्करण %1$s\nMIT लाइसेंस</string>
+    <string name="about_source">GitHub पर सोर्स कोड</string>
+    <string name="close">बंद करें</string>
+    <string name="share_photo">फ़ोटो शेयर करें</string>
+    <string name="save_failed">फ़ोटो सेव नहीं हो सकी</string>
+    <string name="storage_denied">फ़ोटो सेव करने के लिए स्टोरेज की अनुमति दें</string>
+</resources>

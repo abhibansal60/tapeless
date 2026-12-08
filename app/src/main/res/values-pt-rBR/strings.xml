@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tapeless</string>
+    <string name="tab_measure">Medir</string>
+    <string name="tab_level">Nível</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">pol</string>
+    <string name="about">Sobre</string>
+    <string name="undo">Desfazer</string>
+    <string name="clear">Limpar</string>
+    <string name="place_point">Marcar ponto</string>
+    <string name="finish">Concluir</string>
+    <string name="shutter">Tirar foto</string>
+    <string name="low_accuracy">Baixa precisão</string>
+    <string name="total">Total %1$s</string>
+    <string name="coach_find">Mova o celular devagar para encontrar uma superfície</string>
+    <string name="coach_light">Muito escuro. Acenda uma luz ou vá para um lugar mais claro</string>
+    <string name="coach_fast">Movimento rápido demais. Vá mais devagar</string>
+    <string name="coach_detail">Esta superfície é muito lisa. Aponte para algo com textura ou bordas</string>
+    <string name="camera_denied">O Tapeless precisa da câmera para medir</string>
+    <string name="open_settings">Abrir configurações</string>
+    <string name="ar_unsupported">Este celular não é compatível com medição em RA</string>
+    <string name="ar_install">O Tapeless precisa do Google Play Services para RA para medir</string>
+    <string name="ar_update">Atualize o Google Play Services para RA para medir</string>
+    <string name="camera_busy">A câmera está sendo usada por outro app</string>
+    <string name="ar_error">Não foi possível iniciar a RA. Feche o app e tente de novo</string>
+    <string name="copied">Copiado</string>
+    <string name="level_tap_zero">Toque para zerar nesta superfície</string>
+    <string name="level_tap_clear">Zerado. Toque de novo para limpar</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">Versão %1$s\nLicença MIT</string>
+    <string name="about_source">Código-fonte no GitHub</string>
+    <string name="close">Fechar</string>
+    <string name="share_photo">Compartilhar foto</string>
+    <string name="save_failed">Não foi possível salvar a foto</string>
+    <string name="storage_denied">Permita o acesso ao armazenamento para salvar fotos</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tapeless</string>
+    <string name="tab_measure">計測</string>
+    <string name="tab_level">水平器</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">インチ</string>
+    <string name="about">このアプリについて</string>
+    <string name="undo">元に戻す</string>
+    <string name="clear">クリア</string>
+    <string name="place_point">点を置く</string>
+    <string name="finish">完了</string>
+    <string name="shutter">写真を撮る</string>
+    <string name="low_accuracy">精度が低い</string>
+    <string name="total">合計 %1$s</string>
+    <string name="coach_find">スマートフォンをゆっくり動かして面を探してください</string>
+    <string name="coach_light">暗すぎます。照明をつけるか、明るい場所に移動してください</string>
+    <string name="coach_fast">動きが速すぎます。ゆっくり動かしてください</string>
+    <string name="coach_detail">この面は平坦すぎます。模様や縁のあるものに向けてください</string>
+    <string name="camera_denied">計測にはカメラへのアクセスが必要です</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="ar_unsupported">このスマートフォンはAR計測に対応していません</string>
+    <string name="ar_install">計測するには「Google Play 開発者サービス（AR）」が必要です</string>
+    <string name="ar_update">計測するには「Google Play 開発者サービス（AR）」を更新してください</string>
+    <string name="camera_busy">カメラは他のアプリで使用中です</string>
+    <string name="ar_error">ARを起動できませんでした。アプリを閉じてもう一度お試しください</string>
+    <string name="copied">コピーしました</string>
+    <string name="level_tap_zero">タップしてこの面を基準（0）にする</string>
+    <string name="level_tap_clear">基準に設定しました。もう一度タップで解除</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">バージョン %1$s\nMITライセンス</string>
+    <string name="about_source">GitHubでソースを見る</string>
+    <string name="close">閉じる</string>
+    <string name="share_photo">写真を共有</string>
+    <string name="save_failed">写真を保存できませんでした</string>
+    <string name="storage_denied">写真を保存するにはストレージへのアクセスを許可してください</string>
+</resources>

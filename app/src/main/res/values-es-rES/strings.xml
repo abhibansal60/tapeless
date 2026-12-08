@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tapeless</string>
+    <string name="tab_measure">Medir</string>
+    <string name="tab_level">Nivel</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">pulg</string>
+    <string name="about">Acerca de</string>
+    <string name="undo">Deshacer</string>
+    <string name="clear">Borrar</string>
+    <string name="place_point">Colocar punto</string>
+    <string name="finish">Terminar</string>
+    <string name="shutter">Hacer foto</string>
+    <string name="low_accuracy">Precisión baja</string>
+    <string name="total">Total %1$s</string>
+    <string name="coach_find">Mueve el móvil despacio para encontrar una superficie</string>
+    <string name="coach_light">Hay muy poca luz. Enciende una luz o ve a un sitio más iluminado</string>
+    <string name="coach_fast">Te mueves demasiado rápido. Ve más despacio</string>
+    <string name="coach_detail">Esta superficie es demasiado lisa. Apunta a algo con textura o bordes</string>
+    <string name="camera_denied">Tapeless necesita la cámara para medir</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="ar_unsupported">Este móvil no admite la medición con RA</string>
+    <string name="ar_install">Tapeless necesita Google Play Services para RA para medir</string>
+    <string name="ar_update">Actualiza Google Play Services para RA para medir</string>
+    <string name="camera_busy">Otra aplicación está usando la cámara</string>
+    <string name="ar_error">No se ha podido iniciar la RA. Cierra la aplicación e inténtalo de nuevo</string>
+    <string name="copied">Copiado</string>
+    <string name="level_tap_zero">Toca para poner a cero en esta superficie</string>
+    <string name="level_tap_clear">A cero. Toca de nuevo para borrar</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">Versión %1$s\nLicencia MIT</string>
+    <string name="about_source">Código fuente en GitHub</string>
+    <string name="close">Cerrar</string>
+    <string name="share_photo">Compartir foto</string>
+    <string name="save_failed">No se ha podido guardar la foto</string>
+    <string name="storage_denied">Permite el acceso al almacenamiento para guardar fotos</string>
+</resources>

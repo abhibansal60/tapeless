@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tapeless</string>
+    <string name="tab_measure">Измерение</string>
+    <string name="tab_level">Уровень</string>
+    <string name="unit_cm">см</string>
+    <string name="unit_in">дюйм</string>
+    <string name="about">О приложении</string>
+    <string name="undo">Отменить</string>
+    <string name="clear">Очистить</string>
+    <string name="place_point">Поставить точку</string>
+    <string name="finish">Готово</string>
+    <string name="shutter">Сделать фото</string>
+    <string name="low_accuracy">Низкая точность</string>
+    <string name="total">Итого %1$s</string>
+    <string name="coach_find">Медленно двигайте телефон, чтобы найти поверхность</string>
+    <string name="coach_light">Слишком темно. Включите свет или перейдите туда, где светлее</string>
+    <string name="coach_fast">Слишком быстро. Двигайтесь медленнее</string>
+    <string name="coach_detail">Поверхность слишком гладкая. Наведите на объект с текстурой или краями</string>
+    <string name="camera_denied">Для измерений Tapeless нужен доступ к камере</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="ar_unsupported">Этот телефон не поддерживает измерения в AR</string>
+    <string name="ar_install">Для измерений Tapeless нужны Google Play Services для AR</string>
+    <string name="ar_update">Обновите Google Play Services для AR, чтобы измерять</string>
+    <string name="camera_busy">Камеру использует другое приложение</string>
+    <string name="ar_error">Не удалось запустить AR. Закройте приложение и повторите попытку</string>
+    <string name="copied">Скопировано</string>
+    <string name="level_tap_zero">Нажмите, чтобы обнулить на этой поверхности</string>
+    <string name="level_tap_clear">Обнулено. Нажмите ещё раз, чтобы сбросить</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">Версия %1$s\nЛицензия MIT</string>
+    <string name="about_source">Исходный код на GitHub</string>
+    <string name="close">Закрыть</string>
+    <string name="share_photo">Поделиться фото</string>
+    <string name="save_failed">Не удалось сохранить фото</string>
+    <string name="storage_denied">Разрешите доступ к хранилищу, чтобы сохранять фото</string>
+</resources>
