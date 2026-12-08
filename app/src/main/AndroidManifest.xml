@@ -7,6 +7,9 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
 
+    <!-- Silences the ChromeOS lint check; camera.ar below already limits Play to ARCore phones. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <!-- AR Required: Play lists the app only on ARCore devices. -->
     <uses-feature android:name="android.hardware.camera.ar" android:required="true" />
 
