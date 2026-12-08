@@ -1,0 +1,83 @@
+package dev.abhibansal.tapeless
+
+import dev.abhibansal.tapeless.LevelReading.Edge
+import dev.abhibansal.tapeless.LevelReading.Flat
+import kotlin.math.cos
+import kotlin.math.sin
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class LevelMathTest {
+    private val g = 9.81f
+    private fun rad(d: Double) = Math.toRadians(d)
+
+    private fun edge(r: LevelReading) = (r as Edge).angle
+    private fun flat(r: LevelReading) = r as Flat
+
+    @Test fun uprightPortraitIsEdgeZero() {
+        assertEquals(0f, edge(readLevel(0f, g, 0f)), 1e-4f)
+    }
+
+    @Test fun landscapeIsEdgeZeroToo() {
+        assertEquals(0f, edge(readLevel(g, 0f, 0f)), 1e-3f)
+        assertEquals(0f, edge(readLevel(-g, 0f, 0f)), 1e-3f)
+        assertEquals(0f, edge(readLevel(0f, -g, 0f)), 1e-3f)
+    }
+
+    @Test fun tiltedUprightReportsAngleFromVertical() {
+        val a = rad(5.0)
+        assertEquals(5f, edge(readLevel((g * sin(a)).toFloat(), (g * cos(a)).toFloat(), 0f)), 1e-3f)
+        assertEquals(-5f, edge(readLevel((-g * sin(a)).toFloat(), (g * cos(a)).toFloat(), 0f)), 1e-3f)
+    }
+
+    @Test fun tiltedLandscapeReportsAngleFromHorizontalHold() {
+        val a = rad(3.0)
+        assertEquals(3f, edge(readLevel((g * cos(a)).toFloat(), (-g * sin(a)).toFloat(), 0f)), 1e-3f)
+    }
+
+    @Test fun flatFaceUpAndDownIsBubble() {
+        val up = flat(readLevel(0f, 0f, g))
+        assertEquals(0f, up.x, 1e-4f)
+        assertEquals(0f, up.y, 1e-4f)
+        assertTrue(readLevel(0f, 0f, -g) is Flat)
+    }
+
+    @Test fun flatTiltAnglesPerAxis() {
+        val a = rad(2.0)
+        val r = flat(readLevel((g * sin(a)).toFloat(), 0f, (g * cos(a)).toFloat()))
+        assertEquals(2f, r.x, 1e-3f)
+        assertEquals(0f, r.y, 1e-4f)
+    }
+
+    @Test fun switchesToEdgeBeyond45DegreesFromFlat() {
+        val flatish = rad(40.0)
+        val edgeish = rad(50.0)
+        assertTrue(readLevel(0f, (g * sin(flatish)).toFloat(), (g * cos(flatish)).toFloat()) is Flat)
+        assertTrue(readLevel(0f, (g * sin(edgeish)).toFloat(), (g * cos(edgeish)).toFloat()) is Edge)
+    }
+
+    @Test fun zeroingSubtractsSameKind() {
+        assertEquals(Flat(0.5f, 1f), Flat(1.5f, -1f).relativeTo(Flat(1f, -2f)))
+        assertEquals(4f, edge(Edge(5f).relativeTo(Edge(1f))), 1e-5f)
+    }
+
+    @Test fun zeroingIgnoredForDifferentKindOrNull() {
+        assertEquals(Edge(5f), Edge(5f).relativeTo(Flat(1f, 1f)))
+        assertEquals(Flat(1f, 1f), Flat(1f, 1f).relativeTo(Edge(5f)))
+        assertEquals(Edge(5f), Edge(5f).relativeTo(null))
+    }
+
+    @Test fun edgeZeroWrapsAcrossQuarterTurn() {
+        assertEquals(-40f, edge(Edge(-44f).relativeTo(Edge(-4f))), 1e-4f)
+        assertEquals(-1f, edge(Edge(44f).relativeTo(Edge(-45f))), 1e-4f)
+    }
+
+    @Test fun levelWithinPointTwoDegrees() {
+        assertTrue(Flat(0.2f, -0.2f).isLevel())
+        assertFalse(Flat(0.3f, 0f).isLevel())
+        assertTrue(Edge(-0.1f).isLevel())
+        assertFalse(Edge(0.5f).isLevel())
+    }
+}

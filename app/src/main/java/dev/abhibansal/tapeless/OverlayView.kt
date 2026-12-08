@@ -1,0 +1,142 @@
+package dev.abhibansal.tapeless
+
+import android.content.Context
+import android.graphics.Canvas
+import android.graphics.DashPathEffect
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.util.AttributeSet
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.View
+import androidx.core.content.ContextCompat
+
+/** Draws the measurement lines, labels and reticle from the latest [OverlayFrame]. UI thread only. */
+class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
+
+    @Volatile private var frame = OverlayFrame()
+
+    /** + tapped near the reticle. */
+    var onPlaceTap: (() -> Unit)? = null
+
+    /** Long press on a length label. */
+    var onCopyLabel: ((String) -> Unit)? = null
+
+    private val dp = resources.displayMetrics.density
+    private val brand = ContextCompat.getColor(context, R.color.brand)
+    private val ink = ContextCompat.getColor(context, R.color.ink)
+
+    private val outline = stroke(ink, 7f).apply { alpha = 200 }
+    private val line = stroke(brand, 3.5f)
+    private val liveOutline = stroke(ink, 7f).apply { alpha = 150; pathEffect = DashPathEffect(floatArrayOf(18 * dp, 10 * dp), 0f) }
+    private val liveLine = stroke(brand, 3.5f).apply { pathEffect = DashPathEffect(floatArrayOf(18 * dp, 10 * dp), 0f) }
+    private val dotFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt() }
+    private val dotRing = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink; alpha = 200 }
+    private val pill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = brand }
+    private val pillEdge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink; alpha = 200 }
+    private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFFFFFFFF.toInt()
+        textSize = 14 * dp
+        typeface = Typeface.DEFAULT_BOLD
+        textAlign = Paint.Align.CENTER
+    }
+    private val ringOutline = stroke(ink, 2f).apply { alpha = 200 }
+    private val ring = stroke(0xFFFFFFFF.toInt(), 2.5f)
+    private val reticleDot = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    private val labelHits = ArrayList<Pair<RectF, String>>()
+    private val rect = RectF()
+
+    private val gestures = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(e: MotionEvent) = true
+
+        override fun onSingleTapUp(e: MotionEvent): Boolean {
+            val d = Math.hypot((e.x - width / 2f).toDouble(), (e.y - height / 2f).toDouble())
+            if (d <= TAP_DP * dp) {
+                performClick()
+                onPlaceTap?.invoke()
+            }
+            return true
+        }
+
+        override fun onLongPress(e: MotionEvent) {
+            val hit = synchronized(labelHits) { labelHits.firstOrNull { it.first.contains(e.x, e.y) } } ?: return
+            onCopyLabel?.invoke(hit.second)
+        }
+    })
+
+    /** Safe from any thread. */
+    fun submit(f: OverlayFrame) {
+        frame = f
+        postInvalidate()
+    }
+
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean = gestures.onTouchEvent(event)
+
+    override fun onDraw(canvas: Canvas) {
+        val f = frame
+        synchronized(labelHits) {
+            labelHits.clear()
+            drawScene(canvas, f, labelHits)
+        }
+        drawReticle(canvas, f.reticle)
+    }
+
+    /** Lines, dots and labels only; also used to burn the overlay into a saved photo. */
+    fun drawScene(canvas: Canvas, f: OverlayFrame, hits: MutableList<Pair<RectF, String>>? = null) {
+        f.live?.let {
+            canvas.drawLine(it.a.x, it.a.y, it.b.x, it.b.y, liveOutline)
+            canvas.drawLine(it.a.x, it.a.y, it.b.x, it.b.y, liveLine)
+        }
+        for (s in f.segments) canvas.drawLine(s.a.x, s.a.y, s.b.x, s.b.y, outline)
+        for (s in f.segments) canvas.drawLine(s.a.x, s.a.y, s.b.x, s.b.y, line)
+        for (d in f.dots) {
+            canvas.drawCircle(d.x, d.y, 7 * dp, dotRing)
+            canvas.drawCircle(d.x, d.y, 5 * dp, dotFill)
+        }
+        f.live?.let { drawLabel(canvas, (it.a.x + it.b.x) / 2, (it.a.y + it.b.y) / 2, it.label, null) }
+        for (s in f.segments) drawLabel(canvas, (s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2, s.label, hits)
+        for (t in f.totals) drawLabel(canvas, t.at.x, t.at.y - 30 * dp, context.getString(R.string.total, t.text), hits, t.text)
+    }
+
+    private fun drawLabel(c: Canvas, x: Float, y: Float, label: String, hits: MutableList<Pair<RectF, String>>?, copy: String = label) {
+        val w = text.measureText(label) + 20 * dp
+        val h = 26 * dp
+        rect.set(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+        c.drawRoundRect(rect.left - 1.5f * dp, rect.top - 1.5f * dp, rect.right + 1.5f * dp, rect.bottom + 1.5f * dp, h / 2, h / 2, pillEdge)
+        c.drawRoundRect(rect, h / 2, h / 2, pill)
+        c.drawText(label, x, y - (text.ascent() + text.descent()) / 2, text)
+        hits?.add(RectF(rect) to copy)
+    }
+
+    private fun drawReticle(c: Canvas, r: OverlayFrame.Reticle) {
+        val color = when {
+            r.snapped -> brand
+            r.ok -> 0xFFFFFFFF.toInt()
+            else -> 0xFF9AA0A6.toInt()
+        }
+        ring.color = color
+        reticleDot.color = color
+        val radius = (if (r.snapped) 30 else 22) * dp
+        c.drawCircle(r.x, r.y, radius + 1.5f * dp, ringOutline)
+        c.drawCircle(r.x, r.y, radius, ring)
+        c.drawCircle(r.x, r.y, 3.5f * dp, reticleDot)
+    }
+
+    private fun stroke(color: Int, widthDp: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        this.color = color
+        style = Paint.Style.STROKE
+        strokeWidth = widthDp * dp
+        strokeCap = Paint.Cap.ROUND
+    }
+
+    private companion object {
+        const val TAP_DP = 80f
+    }
+}

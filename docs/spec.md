@@ -7,7 +7,7 @@ These decisions were agreed with Abhinav on 2026-12-08.
 ## Product
 
 - Play title: **Tapeless: AR Ruler & Measure**. Short description: "Free AR tape measure and ruler. No ads, no tracking, works offline."
-- The Play listing is in English and Hindi. The app UI is in English only in v1.
+- Audience is worldwide. English (en-US) is the default. The Play listing and the app UI are translated into the biggest Play languages: Spanish (es-419, es-ES), Portuguese (pt-BR), Hindi, Indonesian, German, French, Japanese, Russian, Arabic, Turkish, Korean and Vietnamese. Each localized listing ranks on its own, so every language is extra search reach.
 - License: MIT, public repo `abhibansal60/tapeless`.
 - Donations: a Buy Me a Coffee link goes only in the README and on abhibansal.dev. It never goes in the app or the Play listing, because Google has rejected apps with in-app donation links. If tips are wanted later, use a Play Billing tip purchase.
 - Crash reports come only from Play Console Android vitals.
@@ -39,14 +39,14 @@ The app has two modes in a bottom bar, **Measure** and **Level**. It has no sett
 - **Undo** removes the last point placed. **Clear** removes everything. A long press on a length label copies its value.
 - A light haptic tick plays when a point is placed and when the reticle snaps.
 - A coaching message shows at start and whenever tracking is lost: "Move your phone slowly to find a surface", or a specific hint for low light, fast motion or a plain surface.
-- A "Low accuracy" chip shows when the live distance is over 3 m or the scene is dark.
+- A "Low accuracy" chip shows when the reticle's surface point is over 3 m from the phone or the scene is dark.
 - **Shutter** captures the camera image with the overlay. It saves to `Pictures/Tapeless` through MediaStore and opens the share sheet.
 - If the camera permission is denied, the Measure tab shows "Tapeless needs the camera to measure" with an Open settings button. Level still works.
 
 ### Units
 
 - Metric or imperial comes from the phone's country (imperial for US, LR and MM). A cm/in toggle on the Measure screen overrides it and is remembered.
-- Metric: lengths under 1 m round to 0.5 cm (`42.5 cm`). Longer lengths round to whole centimetres (`1.23 m`).
+- Metric: lengths under 1 m round to 0.5 cm (`42.5 cm`). Longer lengths round to whole centimetres (`1.23 m`). The decimal separator follows the phone's language (`1,23 m` in German); unit symbols stay the same.
 - Imperial: lengths under 36 in round to ¼ in (`16¼ in`). Longer lengths round to whole inches (`5 ft 3 in`).
 
 ### Level

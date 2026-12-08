@@ -1,3 +1,36 @@
 <resources>
-    <string name="app_name">Tapeless</string>
+    <string name="app_name" translatable="false">Tapeless</string>
+    <string name="tab_measure">Measure</string>
+    <string name="tab_level">Level</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">in</string>
+    <string name="about">About</string>
+    <string name="undo">Undo</string>
+    <string name="clear">Clear</string>
+    <string name="place_point">Place point</string>
+    <string name="finish">Finish</string>
+    <string name="shutter">Take photo</string>
+    <string name="low_accuracy">Low accuracy</string>
+    <string name="total">Total %1$s</string>
+    <string name="coach_find">Move your phone slowly to find a surface</string>
+    <string name="coach_light">Too dark. Turn on a light or move somewhere brighter</string>
+    <string name="coach_fast">Moving too fast. Slow down</string>
+    <string name="coach_detail">This surface is too plain. Aim at something with texture or edges</string>
+    <string name="camera_denied">Tapeless needs the camera to measure</string>
+    <string name="open_settings">Open settings</string>
+    <string name="ar_unsupported">This phone doesn\'t support AR measuring</string>
+    <string name="ar_install">Tapeless needs Google Play Services for AR to measure</string>
+    <string name="ar_update">Update Google Play Services for AR to measure</string>
+    <string name="camera_busy">The camera is in use by another app</string>
+    <string name="ar_error">Couldn\'t start AR. Close the app and try again</string>
+    <string name="copied">Copied</string>
+    <string name="level_tap_zero">Tap to zero on this surface</string>
+    <string name="level_tap_clear">Zeroed. Tap again to clear</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">Version %1$s\nMIT licence</string>
+    <string name="about_source">Source on GitHub</string>
+    <string name="close">Close</string>
+    <string name="share_photo">Share photo</string>
+    <string name="save_failed">Couldn\'t save the photo</string>
+    <string name="storage_denied">Allow storage access to save photos</string>
 </resources>

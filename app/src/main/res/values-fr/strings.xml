@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_measure">Mesurer</string>
+    <string name="tab_level">Niveau</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">po</string>
+    <string name="about">À propos</string>
+    <string name="undo">Annuler</string>
+    <string name="clear">Effacer</string>
+    <string name="place_point">Placer un point</string>
+    <string name="finish">Terminer</string>
+    <string name="shutter">Prendre une photo</string>
+    <string name="low_accuracy">Précision faible</string>
+    <string name="total">Total %1$s</string>
+    <string name="coach_find">Déplacez lentement votre téléphone pour trouver une surface</string>
+    <string name="coach_light">Trop sombre. Allumez une lumière ou allez dans un endroit plus lumineux</string>
+    <string name="coach_fast">Vous bougez trop vite. Ralentissez</string>
+    <string name="coach_detail">Cette surface est trop lisse. Visez quelque chose avec de la texture ou des bords</string>
+    <string name="camera_denied">Tapeless a besoin de l\'appareil photo pour mesurer</string>
+    <string name="open_settings">Ouvrir les paramètres</string>
+    <string name="ar_unsupported">Ce téléphone ne prend pas en charge la mesure en RA</string>
+    <string name="ar_install">Tapeless a besoin de Google Play Services pour la RA pour mesurer</string>
+    <string name="ar_update">Mettez à jour Google Play Services pour la RA pour mesurer</string>
+    <string name="camera_busy">L\'appareil photo est utilisé par une autre application</string>
+    <string name="ar_error">Impossible de démarrer la RA. Fermez l\'application et réessayez</string>
+    <string name="copied">Copié</string>
+    <string name="level_tap_zero">Touchez pour mettre à zéro sur cette surface</string>
+    <string name="level_tap_clear">Remis à zéro. Touchez de nouveau pour effacer</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">Version %1$s\nLicence MIT</string>
+    <string name="about_source">Code source sur GitHub</string>
+    <string name="close">Fermer</string>
+    <string name="share_photo">Partager la photo</string>
+    <string name="save_failed">Impossible d\'enregistrer la photo</string>
+    <string name="storage_denied">Autorisez l\'accès au stockage pour enregistrer les photos</string>
+</resources>

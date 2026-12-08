@@ -1,0 +1,10 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_measure"
+        android:icon="@drawable/ic_ruler"
+        android:title="@string/tab_measure" />
+    <item
+        android:id="@+id/nav_level"
+        android:icon="@drawable/ic_level"
+        android:title="@string/tab_level" />
+</menu>

@@ -50,7 +50,7 @@ android {
 }
 
 dependencies {
-    implementation("com.google.ar:core:1.58.0")
+    implementation("com.google.ar:core:1.57.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("com.google.android.material:material:1.14.0")
     testImplementation("junit:junit:4.13.2")

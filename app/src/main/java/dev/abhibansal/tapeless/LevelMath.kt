@@ -1,0 +1,44 @@
+package dev.abhibansal.tapeless
+
+import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
+
+sealed interface LevelReading {
+    /** Phone lying flat: tilt in degrees along each axis (bubble mode). */
+    data class Flat(val x: Float, val y: Float) : LevelReading
+
+    /** Phone on an edge: degrees from the nearest multiple of 90. */
+    data class Edge(val angle: Float) : LevelReading
+}
+
+private val FLAT_COS = cos(Math.toRadians(45.0)).toFloat()
+private const val LEVEL_TOLERANCE = 0.2f
+
+/** Input is the gravity vector in device axes; an upright portrait phone reads y of about +9.8. */
+fun readLevel(gx: Float, gy: Float, gz: Float): LevelReading {
+    val g = sqrt(gx * gx + gy * gy + gz * gz)
+    if (g == 0f) return LevelReading.Flat(0f, 0f) // free fall: no direction to read
+    if (abs(gz) / g > FLAT_COS) {
+        val az = abs(gz)
+        return LevelReading.Flat(deg(atan2(gx, az)), deg(atan2(gy, az)))
+    }
+    return LevelReading.Edge(wrap90(deg(atan2(gx, gy))))
+}
+
+fun LevelReading.relativeTo(zero: LevelReading?): LevelReading = when {
+    this is LevelReading.Flat && zero is LevelReading.Flat -> LevelReading.Flat(x - zero.x, y - zero.y)
+    this is LevelReading.Edge && zero is LevelReading.Edge -> LevelReading.Edge(wrap90(angle - zero.angle))
+    else -> this
+}
+
+fun LevelReading.isLevel(): Boolean = when (this) {
+    is LevelReading.Flat -> abs(x) <= LEVEL_TOLERANCE && abs(y) <= LEVEL_TOLERANCE
+    is LevelReading.Edge -> abs(angle) <= LEVEL_TOLERANCE
+}
+
+private fun deg(rad: Float) = Math.toDegrees(rad.toDouble()).toFloat()
+
+private fun wrap90(a: Float) = a - (a / 90f).roundToInt() * 90f

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ink"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
+            android:id="@+id/measureContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <android.opengl.GLSurfaceView
+                android:id="@+id/glView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <dev.abhibansal.tapeless.OverlayView
+                android:id="@+id/overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <LinearLayout
+                android:id="@+id/topBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/unitToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <Button
+                        android:id="@+id/unitCm"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/unit_cm" />
+
+                    <Button
+                        android:id="@+id/unitIn"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/unit_in" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <ImageButton
+                    android:id="@+id/aboutButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_round_control"
+                    android:contentDescription="@string/about"
+                    android:src="@drawable/ic_info" />
+            </LinearLayout>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/lowAccuracyChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="64dp"
+                android:clickable="false"
+                android:focusable="false"
+                android:text="@string/low_accuracy"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/coaching"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="112dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/bg_pill"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="10dp"
+                android:textColor="@android:color/white"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:id="@+id/controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingBottom="16dp">
+
+                <ImageButton
+                    android:id="@+id/undoButton"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_round_control"
+                    android:contentDescription="@string/undo"
+                    android:src="@drawable/ic_undo" />
+
+                <ImageButton
+                    android:id="@+id/clearButton"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_round_control"
+                    android:contentDescription="@string/clear"
+                    android:src="@drawable/ic_delete" />
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/placeButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="6dp"
+                    android:contentDescription="@string/place_point"
+                    android:src="@drawable/ic_add"
+                    app:backgroundTint="@color/brand"
+                    app:fabCustomSize="72dp"
+                    app:maxImageSize="40dp"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/finishButton"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_round_control"
+                    android:contentDescription="@string/finish"
+                    android:src="@drawable/ic_check" />
+
+                <ImageButton
+                    android:id="@+id/shutterButton"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_margin="6dp"
+                    android:background="@drawable/bg_round_control"
+                    android:contentDescription="@string/shutter"
+                    android:src="@drawable/ic_camera" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/statusPanel"
+                android:clickable="true"
+                android:focusable="false"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/ink"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp" />
+
+                <Button
+                    android:id="@+id/openSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/open_settings" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <dev.abhibansal.tapeless.LevelView
+            android:id="@+id/levelView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav" />
+</LinearLayout>

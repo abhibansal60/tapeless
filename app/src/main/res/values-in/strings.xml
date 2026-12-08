@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_measure">Ukur</string>
+    <string name="tab_level">Waterpas</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">in</string>
+    <string name="about">Tentang</string>
+    <string name="undo">Urungkan</string>
+    <string name="clear">Hapus</string>
+    <string name="place_point">Tandai titik</string>
+    <string name="finish">Selesai</string>
+    <string name="shutter">Ambil foto</string>
+    <string name="low_accuracy">Akurasi rendah</string>
+    <string name="total">Total %1$s</string>
+    <string name="coach_find">Gerakkan ponsel perlahan untuk menemukan permukaan</string>
+    <string name="coach_light">Terlalu gelap. Nyalakan lampu atau pindah ke tempat yang lebih terang</string>
+    <string name="coach_fast">Terlalu cepat. Pelankan gerakan</string>
+    <string name="coach_detail">Permukaan ini terlalu polos. Arahkan ke benda yang bertekstur atau bertepi</string>
+    <string name="camera_denied">Tapeless memerlukan kamera untuk mengukur</string>
+    <string name="open_settings">Buka pengaturan</string>
+    <string name="ar_unsupported">Ponsel ini tidak mendukung pengukuran AR</string>
+    <string name="ar_install">Tapeless memerlukan Google Play Services for AR untuk mengukur</string>
+    <string name="ar_update">Perbarui Google Play Services for AR untuk mengukur</string>
+    <string name="camera_busy">Kamera sedang dipakai aplikasi lain</string>
+    <string name="ar_error">Tidak bisa memulai AR. Tutup aplikasi lalu coba lagi</string>
+    <string name="copied">Tersalin</string>
+    <string name="level_tap_zero">Ketuk untuk menolkan di permukaan ini</string>
+    <string name="level_tap_clear">Sudah nol. Ketuk lagi untuk menghapus</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">Versi %1$s\nLisensi MIT</string>
+    <string name="about_source">Kode sumber di GitHub</string>
+    <string name="close">Tutup</string>
+    <string name="share_photo">Bagikan foto</string>
+    <string name="save_failed">Tidak bisa menyimpan foto</string>
+    <string name="storage_denied">Izinkan akses penyimpanan untuk menyimpan foto</string>
+</resources>

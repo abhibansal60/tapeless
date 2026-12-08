@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_measure">قياس</string>
+    <string name="tab_level">ميزان</string>
+    <string name="unit_cm">سم</string>
+    <string name="unit_in">بوصة</string>
+    <string name="about">حول</string>
+    <string name="undo">تراجع</string>
+    <string name="clear">مسح</string>
+    <string name="place_point">ضع نقطة</string>
+    <string name="finish">إنهاء</string>
+    <string name="shutter">التقاط صورة</string>
+    <string name="low_accuracy">دقة منخفضة</string>
+    <string name="total">الإجمالي %1$s</string>
+    <string name="coach_find">حرّك هاتفك ببطء للعثور على سطح</string>
+    <string name="coach_light">المكان مظلم جدًا. شغّل ضوءًا أو انتقل إلى مكان أكثر إضاءة</string>
+    <string name="coach_fast">حركتك سريعة جدًا. تحرّك ببطء</string>
+    <string name="coach_detail">هذا السطح أملس جدًا. وجّه الكاميرا نحو شيء له ملمس أو حواف</string>
+    <string name="camera_denied">يحتاج Tapeless إلى الكاميرا للقياس</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="ar_unsupported">هذا الهاتف لا يدعم القياس بالواقع المعزز</string>
+    <string name="ar_install">يحتاج Tapeless إلى خدمات Google Play للواقع المعزز للقياس</string>
+    <string name="ar_update">حدّث خدمات Google Play للواقع المعزز للقياس</string>
+    <string name="camera_busy">الكاميرا قيد الاستخدام في تطبيق آخر</string>
+    <string name="ar_error">تعذّر بدء الواقع المعزز. أغلق التطبيق وحاول مرة أخرى</string>
+    <string name="copied">تم النسخ</string>
+    <string name="level_tap_zero">اضغط لضبط الصفر على هذا السطح</string>
+    <string name="level_tap_clear">تم ضبط الصفر. اضغط مرة أخرى للمسح</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">الإصدار %1$s\nرخصة MIT</string>
+    <string name="about_source">الشيفرة المصدرية على GitHub</string>
+    <string name="close">إغلاق</string>
+    <string name="share_photo">مشاركة الصورة</string>
+    <string name="save_failed">تعذّر حفظ الصورة</string>
+    <string name="storage_denied">اسمح بالوصول إلى التخزين لحفظ الصور</string>
+</resources>

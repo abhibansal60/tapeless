@@ -1,0 +1,374 @@
+package dev.abhibansal.tapeless
+
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.ContentValues
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.net.Uri
+import android.opengl.GLSurfaceView
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
+import android.provider.Settings
+import android.view.HapticFeedbackConstants
+import android.view.Surface
+import android.view.View
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
+import android.os.Bundle
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.ar.core.ArCoreApk
+import com.google.ar.core.exceptions.CameraNotAvailableException
+import com.google.ar.core.exceptions.UnavailableApkTooOldException
+import com.google.ar.core.exceptions.UnavailableArcoreNotInstalledException
+import com.google.ar.core.exceptions.UnavailableDeviceNotCompatibleException
+import com.google.ar.core.exceptions.UnavailableSdkTooOldException
+import com.google.ar.core.exceptions.UnavailableUserDeclinedInstallationException
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class MainActivity : AppCompatActivity(), MeasureListener {
+
+    private lateinit var glView: GLSurfaceView
+    private lateinit var overlay: OverlayView
+    private lateinit var levelView: LevelView
+    private lateinit var measureContainer: View
+    private lateinit var nav: BottomNavigationView
+    private lateinit var statusPanel: View
+    private lateinit var statusText: TextView
+    private lateinit var openSettings: Button
+    private lateinit var coaching: TextView
+    private lateinit var chip: View
+    private lateinit var undoButton: View
+    private lateinit var clearButton: View
+    private lateinit var placeButton: View
+    private lateinit var finishButton: View
+    private lateinit var renderer: MeasureRenderer
+
+    private var glActive = false
+    private var cameraAsked = false
+    private var userRequestedInstall = true
+    private var pendingShot: Bitmap? = null
+    private var settingUnits = false
+
+    private val cameraPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* onResume re-checks */ }
+
+    private val storagePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val shot = pendingShot
+        pendingShot = null
+        if (granted && shot != null) save(shot) else toast(R.string.storage_denied)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val root = findViewById<View>(R.id.root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            // Bottom inset is left for the navigation bar to handle.
+            v.updatePadding(left = bars.left, top = bars.top, right = bars.right)
+            insets
+        }
+
+        glView = findViewById(R.id.glView)
+        overlay = findViewById(R.id.overlay)
+        levelView = findViewById(R.id.levelView)
+        measureContainer = findViewById(R.id.measureContainer)
+        nav = findViewById(R.id.bottomNav)
+        statusPanel = findViewById(R.id.statusPanel)
+        statusText = findViewById(R.id.statusText)
+        openSettings = findViewById(R.id.openSettings)
+        coaching = findViewById(R.id.coaching)
+        chip = findViewById(R.id.lowAccuracyChip)
+        undoButton = findViewById(R.id.undoButton)
+        clearButton = findViewById(R.id.clearButton)
+        placeButton = findViewById(R.id.placeButton)
+        finishButton = findViewById(R.id.finishButton)
+
+        renderer = MeasureRenderer(applicationContext, { glView.display?.rotation ?: Surface.ROTATION_0 }, this)
+        glView.setEGLContextClientVersion(2)
+        glView.preserveEGLContextOnPause = true
+        glView.setRenderer(renderer)
+        glView.renderMode = GLSurfaceView.RENDERMODE_CONTINUOUSLY
+
+        // The UI thread never touches the session or anchors: every action is queued to the GL thread.
+        undoButton.setOnClickListener { glView.queueEvent { renderer.undo() } }
+        clearButton.setOnClickListener { glView.queueEvent { renderer.clear() } }
+        finishButton.setOnClickListener { glView.queueEvent { renderer.finish() } }
+        placeButton.setOnClickListener { glView.queueEvent { renderer.place() } }
+        findViewById<View>(R.id.shutterButton).setOnClickListener { glView.queueEvent { renderer.shot() } }
+        overlay.onPlaceTap = { glView.queueEvent { renderer.place() } }
+        overlay.onCopyLabel = ::copy
+
+        setupUnits()
+        findViewById<View>(R.id.aboutButton).setOnClickListener { showAbout() }
+        openSettings.setOnClickListener { openAppSettings() }
+        // The listener runs before selectedItemId changes, so pass the tapped item.
+        nav.setOnItemSelectedListener {
+            applyMode(it.itemId)
+            true
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        applyMode()
+    }
+
+    override fun onPause() {
+        stopMeasure()
+        levelView.stop()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        // The GL thread is already paused here, so nothing else can touch the session.
+        renderer.close()
+        super.onDestroy()
+    }
+
+    // ---- modes ----
+
+    private fun applyMode(selected: Int = nav.selectedItemId) {
+        if (selected == R.id.nav_level) {
+            stopMeasure()
+            measureContainer.visibility = View.GONE
+            levelView.visibility = View.VISIBLE
+            levelView.start()
+        } else {
+            levelView.stop()
+            levelView.visibility = View.GONE
+            measureContainer.visibility = View.VISIBLE
+            startMeasure()
+        }
+    }
+
+    private fun startMeasure() {
+        if (glActive) return
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            if (!cameraAsked) {
+                cameraAsked = true
+                cameraPermission.launch(Manifest.permission.CAMERA)
+            } else {
+                showStatus(R.string.camera_denied, settings = true)
+            }
+            return
+        }
+        try {
+            if (ArCoreApk.getInstance().requestInstall(this, userRequestedInstall) == ArCoreApk.InstallStatus.INSTALL_REQUESTED) {
+                userRequestedInstall = false
+                return
+            }
+        } catch (e: Exception) {
+            showError(e)
+            return
+        }
+        statusPanel.visibility = View.GONE
+        glView.onResume()
+        glActive = true
+        glView.queueEvent { renderer.start() }
+    }
+
+    private fun stopMeasure() {
+        if (!glActive) return
+        glView.queueEvent { renderer.pause() } // runs before the GL thread parks
+        glView.onPause()
+        glActive = false
+    }
+
+    private fun showStatus(text: Int, settings: Boolean = false) {
+        statusText.setText(text)
+        openSettings.visibility = if (settings) View.VISIBLE else View.GONE
+        statusPanel.visibility = View.VISIBLE
+    }
+
+    private fun showError(e: Throwable) {
+        val text = when (e) {
+            is UnavailableDeviceNotCompatibleException -> R.string.ar_unsupported
+            is UnavailableUserDeclinedInstallationException, is UnavailableArcoreNotInstalledException -> R.string.ar_install
+            is UnavailableApkTooOldException, is UnavailableSdkTooOldException -> R.string.ar_update
+            is CameraNotAvailableException -> R.string.camera_busy
+            else -> R.string.ar_error
+        }
+        stopMeasure()
+        showStatus(text)
+    }
+
+    private fun openAppSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+        } catch (_: ActivityNotFoundException) {
+            // Some ROMs have no such screen; staying on the panel is better than crashing.
+        }
+    }
+
+    // ---- units ----
+
+    private fun setupUnits() {
+        val prefs = getSharedPreferences("tapeless", MODE_PRIVATE)
+        val saved = prefs.getString("units", null)?.let { runCatching { UnitSystem.valueOf(it) }.getOrNull() }
+        val units = saved ?: UnitSystem.forCountry(Locale.getDefault().country)
+        renderer.units = units
+        val toggle = findViewById<MaterialButtonToggleGroup>(R.id.unitToggle)
+        toggle.check(if (units == UnitSystem.METRIC) R.id.unitCm else R.id.unitIn)
+        toggle.addOnButtonCheckedListener { _, id, checked ->
+            if (!checked) return@addOnButtonCheckedListener
+            val chosen = if (id == R.id.unitCm) UnitSystem.METRIC else UnitSystem.IMPERIAL
+            renderer.units = chosen
+            prefs.edit().putString("units", chosen.name).apply()
+        }
+    }
+
+    // ---- frames from the GL thread ----
+
+    override fun onFrame(frame: OverlayFrame) {
+        overlay.submit(frame)
+        runOnUiThread { bind(frame) }
+    }
+
+    private fun bind(f: OverlayFrame) {
+        chip.visibility = if (f.lowAccuracy) View.VISIBLE else View.GONE
+        val c = f.coaching
+        coaching.visibility = if (c == null) View.GONE else View.VISIBLE
+        if (c != null) {
+            coaching.setText(
+                when (c) {
+                    Coaching.FIND_SURFACE -> R.string.coach_find
+                    Coaching.LOW_LIGHT -> R.string.coach_light
+                    Coaching.TOO_FAST -> R.string.coach_fast
+                    Coaching.NO_DETAIL -> R.string.coach_detail
+                },
+            )
+        }
+        enable(placeButton, f.canPlace)
+        enable(undoButton, f.canUndo)
+        enable(clearButton, f.canClear)
+        enable(finishButton, f.canFinish)
+    }
+
+    private fun enable(v: View, on: Boolean) {
+        v.isEnabled = on
+        v.alpha = if (on) 1f else 0.4f
+    }
+
+    override fun onHaptic() {
+        runOnUiThread { glView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
+    }
+
+    override fun onError(error: Throwable) {
+        runOnUiThread { showError(error) }
+    }
+
+    // ---- clipboard, about ----
+
+    private fun copy(text: String) {
+        (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("length", text))
+        // Android 13+ shows its own confirmation.
+        if (Build.VERSION.SDK_INT < 33) toast(R.string.copied)
+    }
+
+    private fun showAbout() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.about_title)
+            .setMessage(getString(R.string.about_body, BuildConfig.VERSION_NAME))
+            .setPositiveButton(R.string.about_source) { _, _ ->
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/abhibansal60/tapeless")))
+                } catch (_: ActivityNotFoundException) {
+                    // No browser installed.
+                }
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
+    }
+
+    private fun toast(res: Int) = Toast.makeText(this, res, Toast.LENGTH_SHORT).show()
+
+    // ---- shutter ----
+
+    override fun onShot(bitmap: Bitmap, frame: OverlayFrame) {
+        runOnUiThread {
+            val out = bitmap.copy(Bitmap.Config.ARGB_8888, true)
+            overlay.drawScene(Canvas(out), frame)
+            if (Build.VERSION.SDK_INT < 29 &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
+            ) {
+                pendingShot = out
+                storagePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            } else {
+                save(out)
+            }
+        }
+    }
+
+    private fun save(bitmap: Bitmap) {
+        Thread {
+            val uri = try {
+                insertPhoto(bitmap)
+            } catch (_: Exception) {
+                null
+            }
+            runOnUiThread { if (uri == null) toast(R.string.save_failed) else share(uri) }
+        }.start()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun insertPhoto(bitmap: Bitmap): Uri {
+        val name = "Tapeless_" + SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.ROOT).format(Date()) + ".jpg"
+        val values = ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, name)
+            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+            if (Build.VERSION.SDK_INT >= 29) {
+                put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Tapeless")
+                put(MediaStore.Images.Media.IS_PENDING, 1)
+            } else {
+                val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Tapeless")
+                dir.mkdirs()
+                put(MediaStore.Images.Media.DATA, File(dir, name).absolutePath)
+            }
+        }
+        val resolver = contentResolver
+        val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: error("insert failed")
+        try {
+            resolver.openOutputStream(uri)!!.use { check(bitmap.compress(Bitmap.CompressFormat.JPEG, 92, it)) }
+            if (Build.VERSION.SDK_INT >= 29) {
+                resolver.update(uri, ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
+            }
+        } catch (e: Exception) {
+            resolver.delete(uri, null, null)
+            throw e
+        }
+        return uri
+    }
+
+    private fun share(uri: Uri) {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "image/jpeg"
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        try {
+            startActivity(Intent.createChooser(send, getString(R.string.share_photo)))
+        } catch (_: ActivityNotFoundException) {
+            // Nothing can receive images; the photo is still saved.
+        }
+    }
+}

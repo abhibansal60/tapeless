@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_measure">Messen</string>
+    <string name="tab_level">Wasserwaage</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_in">in</string>
+    <string name="about">Info</string>
+    <string name="undo">Rückgängig</string>
+    <string name="clear">Löschen</string>
+    <string name="place_point">Punkt setzen</string>
+    <string name="finish">Fertig</string>
+    <string name="shutter">Foto aufnehmen</string>
+    <string name="low_accuracy">Geringe Genauigkeit</string>
+    <string name="total">Gesamt %1$s</string>
+    <string name="coach_find">Bewege dein Handy langsam, um eine Fläche zu finden</string>
+    <string name="coach_light">Zu dunkel. Schalte ein Licht ein oder geh an einen helleren Ort</string>
+    <string name="coach_fast">Zu schnell bewegt. Bewege dich langsamer</string>
+    <string name="coach_detail">Diese Fläche ist zu glatt. Richte die Kamera auf etwas mit Struktur oder Kanten</string>
+    <string name="camera_denied">Tapeless braucht die Kamera zum Messen</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <string name="ar_unsupported">Dieses Handy unterstützt kein AR-Messen</string>
+    <string name="ar_install">Tapeless braucht Google Play Services für AR zum Messen</string>
+    <string name="ar_update">Aktualisiere Google Play Services für AR, um zu messen</string>
+    <string name="camera_busy">Die Kamera wird gerade von einer anderen App verwendet</string>
+    <string name="ar_error">AR konnte nicht gestartet werden. Schließe die App und versuche es erneut</string>
+    <string name="copied">Kopiert</string>
+    <string name="level_tap_zero">Tippen, um auf dieser Fläche auf null zu setzen</string>
+    <string name="level_tap_clear">Auf null gesetzt. Zum Zurücksetzen erneut tippen</string>
+    <string name="about_title">Tapeless</string>
+    <string name="about_body">Version %1$s\nMIT-Lizenz</string>
+    <string name="about_source">Quellcode auf GitHub</string>
+    <string name="close">Schließen</string>
+    <string name="share_photo">Foto teilen</string>
+    <string name="save_failed">Das Foto konnte nicht gespeichert werden</string>
+    <string name="storage_denied">Erlaube den Speicherzugriff, um Fotos zu speichern</string>
+</resources>
