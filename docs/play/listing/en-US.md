@@ -8,7 +8,7 @@
 
 Measure things with your camera. Point your phone, tap +, move to the other end, tap + again. Tapeless shows the length right on the screen.
 
-Tapeless has no ads, no in-app purchases, no account and no internet access. It can't send anything anywhere, because it has no permission to use the internet.
+Tapeless has no ads, no in-app purchases and no account, and it has no internet permission of its own. Measuring runs on Google Play Services for AR, which sends Google some usage data (see the privacy policy).
 
 What it does
 • Tape measure: measure any distance between two points

@@ -8,7 +8,7 @@
 
 Messen mit der Kamera. Handy ausrichten, am einen Ende auf + tippen, zum anderen Ende gehen und noch einmal auf + tippen. Tapeless zeigt die Länge direkt auf dem Display.
 
-Tapeless hat keine Werbung, keine In-App-Käufe, kein Konto und keinen Internetzugriff. Die App kann nichts irgendwohin senden, weil sie keine Berechtigung für das Internet hat.
+Tapeless hat keine Werbung, keine In-App-Käufe und kein Konto, und die App selbst hat keine Internetberechtigung. Das Messen läuft über die Google Play-Dienste für AR, die einige Nutzungsdaten an Google senden (siehe Datenschutzerklärung).
 
 Das kann Tapeless
 • Maßband: Abstand zwischen zwei beliebigen Punkten messen

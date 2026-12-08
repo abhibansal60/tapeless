@@ -8,7 +8,7 @@
 
 Mesurez avec votre appareil photo. Visez avec le téléphone, touchez + à une extrémité, déplacez-vous jusqu’à l’autre et touchez + de nouveau. Tapeless affiche la longueur directement à l’écran.
 
-Tapeless n’a ni publicité, ni achat intégré, ni compte, ni accès à internet. Il ne peut rien envoyer nulle part, car il n’a pas l’autorisation d’utiliser internet.
+Tapeless n’a ni publicité, ni achat intégré, ni compte, et n’a pas lui-même l’autorisation d’utiliser internet. La mesure repose sur les Services Google Play pour la RA, qui envoient certaines données d’utilisation à Google (voir la politique de confidentialité).
 
 Fonctions
 • Mètre ruban : mesurez la distance entre deux points quelconques

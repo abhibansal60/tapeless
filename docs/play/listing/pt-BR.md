@@ -8,7 +8,7 @@
 
 Meça coisas com a câmera. Aponte o celular, toque em + numa ponta, vá até a outra e toque em + de novo. O Tapeless mostra o comprimento na tela.
 
-O Tapeless não tem anúncios, compras no app, conta nem acesso à internet. Ele não consegue enviar nada para lugar nenhum, porque não tem permissão para usar a internet.
+O Tapeless não tem anúncios, compras no app nem conta, e não tem permissão própria para usar a internet. A medição usa o Google Play Services para RA, que envia alguns dados de uso ao Google (veja a política de privacidade).
 
 O que ele faz
 • Trena: meça a distância entre dois pontos quaisquer

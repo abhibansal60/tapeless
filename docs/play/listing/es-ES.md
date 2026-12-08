@@ -8,7 +8,7 @@
 
 Mide cosas con la cámara. Apunta con el móvil, toca + en un extremo, desplázate hasta el otro y toca + otra vez. Tapeless muestra la longitud en la pantalla.
 
-Tapeless no tiene anuncios, compras integradas, cuenta ni acceso a internet. No puede enviar nada a ningún sitio, porque no tiene permiso para usar internet.
+Tapeless no tiene anuncios, compras integradas ni cuenta, y no tiene permiso propio para usar internet. La medición funciona con los Servicios de Google Play para RA, que envían algunos datos de uso a Google (consulta la política de privacidad).
 
 Qué hace
 • Metro o flexómetro: mide la distancia entre dos puntos cualesquiera
