@@ -1,0 +1,10 @@
+<!-- 108dp adaptive canvas; the art sits in the central 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FF2D87" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M37,69 L71,45" />
+    <path android:fillColor="#FFFFFF" android:pathData="M37,69m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M71,45m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path android:fillColor="#FF2D87" android:pathData="M48,33h20a4.5,4.5 0,0 1,0 9h-20a4.5,4.5 0,0 1,0 -9z" />
+</vector>
