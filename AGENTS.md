@@ -8,3 +8,4 @@ Free Android AR measuring app (ARCore). Spec and agreed decisions: `docs/spec.md
 - Never add the INTERNET permission or a library that brings it. Check the merged manifest after adding a dependency.
 - Never copy Apple's Measure name, icon or yellow look. Same features, original design.
 - No donation link inside the app or on the Play listing (Play policy risk).
+- AR on the emulator needs a specific setup: `docs/ar-emulator.md`. Point placement still needs a real phone.
