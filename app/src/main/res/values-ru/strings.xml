@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tapeless</string>
     <string name="tab_measure">Измерение</string>
     <string name="tab_level">Уровень</string>
     <string name="unit_cm">см</string>

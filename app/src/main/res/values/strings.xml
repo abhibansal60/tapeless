@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Tapeless</string>
+    <string name="app_name" translatable="false">Tapeless</string>
     <string name="tab_measure">Measure</string>
     <string name="tab_level">Level</string>
     <string name="unit_cm">cm</string>

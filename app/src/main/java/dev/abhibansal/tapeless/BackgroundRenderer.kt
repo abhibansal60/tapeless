@@ -38,7 +38,7 @@ class BackgroundRenderer {
     }
 
     fun draw(frame: Frame) {
-        if (frame.timestamp == 0L) return // no camera image yet
+        // The geometry flag is set on one frame only, often one with no image yet, so read it before the timestamp check.
         if (frame.hasDisplayGeometryChanged()) {
             quad.position(0)
             frame.transformCoordinates2d(
@@ -46,6 +46,7 @@ class BackgroundRenderer {
                 Coordinates2d.TEXTURE_NORMALIZED, texCoords,
             )
         }
+        if (frame.timestamp == 0L) return // no camera image yet
         quad.position(0)
         texCoords.position(0)
         GLES20.glDisable(GLES20.GL_DEPTH_TEST)
