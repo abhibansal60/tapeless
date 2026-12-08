@@ -1,6 +1,6 @@
 # Tapeless
 
-A free AR tape measure and ruler for Android. Point the camera, tap to place points, and read the length. No ads, no tracking, and no internet permission of its own.
+A free AR tape measure and ruler for Android. Point the camera, tap to place points, and read the length. No ads, no account, and no internet permission of its own.
 
 ## Start here: paste this to your agent
 

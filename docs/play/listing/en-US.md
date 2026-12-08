@@ -2,7 +2,7 @@
 
 **Title** (28): Tapeless: AR Ruler & Measure
 
-**Short description** (67): Free AR tape measure and ruler. No ads, no tracking, works offline.
+**Short description** (66): Free AR tape measure and ruler. No ads, no account, works offline.
 
 **Full description**
 

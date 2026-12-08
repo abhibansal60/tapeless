@@ -2,7 +2,7 @@
 
 **Title** (19): Tapeless: ARメジャー&定規
 
-**Short description** (36): ARでメジャーと定規。広告なし、トラッキングなし、オフラインで使えます。
+**Short description** (35): ARでメジャーと定規。広告なし、アカウント不要、オフラインで使えます。
 
 **Full description**
 

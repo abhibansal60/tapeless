@@ -2,7 +2,7 @@
 
 **Title** (26): Tapeless: Metro y Regla AR
 
-**Short description** (69): Metro y regla con RA. Sin anuncios ni rastreo, funciona sin conexión.
+**Short description** (68): Metro y regla con RA. Sin anuncios ni cuenta, funciona sin conexión.
 
 **Full description**
 

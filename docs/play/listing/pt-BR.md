@@ -2,7 +2,7 @@
 
 **Title** (26): Tapeless: Régua e Trena AR
 
-**Short description** (70): Trena e régua em RA. Sem anúncios, sem rastreamento, funciona offline.
+**Short description** (63): Trena e régua em RA. Sem anúncios, sem conta, funciona offline.
 
 **Full description**
 

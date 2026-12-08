@@ -2,7 +2,7 @@
 
 **Title** (28): Tapeless: AR Metre ve Cetvel
 
-**Short description** (61): AR metre ve cetvel. Reklamsız, takipsiz, internetsiz çalışır.
+**Short description** (61): AR metre ve cetvel. Reklamsız, hesapsız, internetsiz çalışır.
 
 **Full description**
 
