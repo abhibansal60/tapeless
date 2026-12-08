@@ -2,7 +2,7 @@
 
 **Title** (25): Tapeless: Thước Dây AR Đo
 
-**Short description** (76): Thước dây và thước kẻ AR. Không quảng cáo, không theo dõi, dùng ngoại tuyến.
+**Short description** (77): Thước dây và thước kẻ AR. Không quảng cáo, không tài khoản, dùng ngoại tuyến.
 
 **Full description**
 

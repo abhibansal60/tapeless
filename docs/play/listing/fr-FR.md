@@ -2,7 +2,7 @@
 
 **Title** (24): Tapeless: Mètre Ruban AR
 
-**Short description** (69): Mètre ruban et règle en RA. Sans pub ni suivi, fonctionne hors ligne.
+**Short description** (70): Mètre ruban et règle en RA. Sans pub ni compte, fonctionne hors ligne.
 
 **Full description**
 

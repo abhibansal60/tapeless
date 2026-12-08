@@ -2,7 +2,7 @@
 
 **Title** (29): Tapeless: Maßband & Lineal AR
 
-**Short description** (74): AR-Maßband und Lineal. Keine Werbung, kein Tracking, funktioniert offline.
+**Short description** (71): AR-Maßband und Lineal. Keine Werbung, kein Konto, funktioniert offline.
 
 **Full description**
 

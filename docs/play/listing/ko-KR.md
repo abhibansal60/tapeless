@@ -2,7 +2,7 @@
 
 **Title** (21): Tapeless: AR 줄자 길이 측정
 
-**Short description** (34): AR 줄자와 자. 광고 없음, 추적 없음, 인터넷 없이 사용.
+**Short description** (34): AR 줄자와 자. 광고 없음, 계정 없음, 인터넷 없이 사용.
 
 **Full description**
 

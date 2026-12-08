@@ -2,7 +2,7 @@
 
 **Title** (30): Tapeless: Meteran AR Penggaris
 
-**Short description** (76): Meteran dan penggaris AR gratis. Tanpa iklan, tanpa pelacakan, bisa offline.
+**Short description** (71): Meteran dan penggaris AR gratis. Tanpa iklan, tanpa akun, bisa offline.
 
 **Full description**
 
