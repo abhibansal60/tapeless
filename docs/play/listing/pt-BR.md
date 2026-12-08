@@ -1,0 +1,26 @@
+# Portuguese, Brazil (pt-BR)
+
+**Title** (26): Tapeless: Régua e Trena AR
+
+**Short description** (70): Trena e régua em RA. Sem anúncios, sem rastreamento, funciona offline.
+
+**Full description**
+
+Meça coisas com a câmera. Aponte o celular, toque em + numa ponta, vá até a outra e toque em + de novo. O Tapeless mostra o comprimento na tela.
+
+O Tapeless não tem anúncios, compras no app, conta nem acesso à internet. Ele não consegue enviar nada para lugar nenhum, porque não tem permissão para usar a internet.
+
+O que ele faz
+• Trena: meça a distância entre dois pontos quaisquer
+• Encadeie pontos para medir um cômodo ou uma prateleira, com cada lado e o total
+• Encaixa nos pontos que você já marcou, para as linhas se ligarem direitinho
+• Nível de bolha: deixe o celular deitado ou de lado para usar como nível
+• Centímetros ou polegadas conforme o seu país, com troca em um toque
+• Tire print e compartilhe uma medição em um toque
+
+Bom saber
+Medidas em RA são estimativas. Espere um erro de 1 a 2 cm a 1 m, e mais em distâncias longas ou com pouca luz. Para cortar madeira ou comprar um sofá, confira com uma trena de verdade.
+
+O Tapeless precisa de um celular compatível com o Google Play Services para RA (ARCore).
+
+Código aberto (MIT): github.com/abhibansal60/tapeless

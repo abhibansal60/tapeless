@@ -1,0 +1,26 @@
+# Turkish (tr-TR)
+
+**Title** (28): Tapeless: AR Metre ve Cetvel
+
+**Short description** (61): AR metre ve cetvel. Reklamsız, takipsiz, internetsiz çalışır.
+
+**Full description**
+
+Kameranızla ölçüm yapın. Telefonu doğrultun, bir uçta + simgesine dokunun, diğer uca gidin ve tekrar + simgesine dokunun. Tapeless uzunluğu doğrudan ekranda gösterir.
+
+Tapeless'te reklam, uygulama içi satın alma, hesap ve internet erişimi yoktur. İnternet kullanma izni olmadığı için hiçbir şeyi hiçbir yere gönderemez.
+
+Neler yapar
+• Şerit metre: herhangi iki nokta arasındaki mesafeyi ölçün
+• Noktaları ardı ardına ekleyerek odayı veya rafı ölçün; her kenar ve toplam uzunluk görünür
+• Önceden koyduğunuz noktalara yapışır, böylece çizgiler düzgün birleşir
+• Su terazisi: telefonu düz yatırın ya da kenarı üzerinde dik tutun
+• Ülkenize göre santimetre veya inç, tek dokunuşla değiştirilebilir
+• Ölçümün ekran görüntüsünü alın ve tek dokunuşla paylaşın
+
+Bilmekte fayda var
+AR ölçümleri tahmindir. 1 m'de yaklaşık 1–2 cm hata bekleyin; uzun mesafelerde veya loş ışıkta bu fark artar. Ahşap keserken ya da koltuk sipariş ederken gerçek bir metreyle kontrol edin.
+
+Tapeless için AR için Google Play Hizmetleri'ni (ARCore) destekleyen bir telefon gerekir.
+
+Açık kaynak (MIT): github.com/abhibansal60/tapeless

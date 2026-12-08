@@ -7,7 +7,7 @@ These decisions were agreed with Abhinav on 2026-12-08.
 ## Product
 
 - Play title: **Tapeless: AR Ruler & Measure**. Short description: "Free AR tape measure and ruler. No ads, no tracking, works offline."
-- The Play listing is in English and Hindi. The app UI is in English only in v1.
+- Audience is worldwide. English (en-US) is the default. The Play listing and the app UI are translated into the biggest Play languages: Spanish (es-419, es-ES), Portuguese (pt-BR), Hindi, Indonesian, German, French, Japanese, Russian, Arabic, Turkish, Korean and Vietnamese. Each localized listing ranks on its own, so every language is extra search reach.
 - License: MIT, public repo `abhibansal60/tapeless`.
 - Donations: a Buy Me a Coffee link goes only in the README and on abhibansal.dev. It never goes in the app or the Play listing, because Google has rejected apps with in-app donation links. If tips are wanted later, use a Play Billing tip purchase.
 - Crash reports come only from Play Console Android vitals.

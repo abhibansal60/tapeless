@@ -1,0 +1,26 @@
+# German (de-DE)
+
+**Title** (29): Tapeless: Maßband & Lineal AR
+
+**Short description** (74): AR-Maßband und Lineal. Keine Werbung, kein Tracking, funktioniert offline.
+
+**Full description**
+
+Messen mit der Kamera. Handy ausrichten, am einen Ende auf + tippen, zum anderen Ende gehen und noch einmal auf + tippen. Tapeless zeigt die Länge direkt auf dem Display.
+
+Tapeless hat keine Werbung, keine In-App-Käufe, kein Konto und keinen Internetzugriff. Die App kann nichts irgendwohin senden, weil sie keine Berechtigung für das Internet hat.
+
+Das kann Tapeless
+• Maßband: Abstand zwischen zwei beliebigen Punkten messen
+• Punkte verketten, um einen Raum oder ein Regal zu vermessen, mit jeder Seite und der Gesamtlänge
+• Rastet an bereits gesetzten Punkten ein, damit Linien sauber anschließen
+• Wasserwaage: Handy flach hinlegen oder hochkant an eine Kante stellen
+• Zentimeter oder Zoll je nach Land, mit Umschalter per Tipp
+• Screenshot einer Messung machen und mit einem Tipp teilen
+
+Gut zu wissen
+AR-Messungen sind Schätzungen. Rechnen Sie bei 1 m mit etwa 1–2 cm Abweichung, bei größeren Entfernungen oder wenig Licht mit mehr. Zum Zuschneiden von Holz oder vor dem Sofakauf bitte mit einem echten Maßband nachmessen.
+
+Tapeless braucht ein Handy, das Google Play-Dienste für AR (ARCore) unterstützt.
+
+Open Source (MIT): github.com/abhibansal60/tapeless
