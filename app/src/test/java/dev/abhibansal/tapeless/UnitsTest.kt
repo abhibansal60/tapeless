@@ -54,4 +54,12 @@ class UnitsTest {
         assertEquals("42,5 cm", formatLength(0.425f, UnitSystem.METRIC, Locale.GERMANY))
         assertEquals("1,23 m", formatLength(1.23f, UnitSystem.METRIC, Locale.GERMANY))
     }
+
+    @Test fun digitsStayLatinInArabic() {
+        val ar = Locale.forLanguageTag("ar")
+        for (len in listOf(0.425f, 1.23f)) {
+            val s = formatLength(len, UnitSystem.METRIC, ar)
+            assertEquals(s, "", s.filter { it in '\u0660'..'\u0669' })
+        }
+    }
 }
