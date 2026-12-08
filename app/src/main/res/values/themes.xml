@@ -1,3 +1,7 @@
 <resources>
-    <style name="Theme.Tapeless" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar" />
+    <style name="Theme.Tapeless" parent="Theme.Material3.DynamicColors.Dark.NoActionBar">
+        <!-- Android 14 and older draw the status bar themselves; keep it dark over the camera. -->
+        <item name="android:statusBarColor">@color/ink</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+    </style>
 </resources>

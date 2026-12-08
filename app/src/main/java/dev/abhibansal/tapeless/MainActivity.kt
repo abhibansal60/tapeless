@@ -121,8 +121,9 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         setupUnits()
         findViewById<View>(R.id.aboutButton).setOnClickListener { showAbout() }
         openSettings.setOnClickListener { openAppSettings() }
+        // The listener runs before selectedItemId changes, so pass the tapped item.
         nav.setOnItemSelectedListener {
-            applyMode()
+            applyMode(it.itemId)
             true
         }
     }
@@ -146,8 +147,8 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
     // ---- modes ----
 
-    private fun applyMode() {
-        if (nav.selectedItemId == R.id.nav_level) {
+    private fun applyMode(selected: Int = nav.selectedItemId) {
+        if (selected == R.id.nav_level) {
             stopMeasure()
             measureContainer.visibility = View.GONE
             levelView.visibility = View.VISIBLE
