@@ -141,7 +141,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
     override fun onDestroy() {
         // The GL thread is already paused here, so nothing else can touch the session.
-        if (isFinishing || isDestroyed) renderer.close()
+        renderer.close()
         super.onDestroy()
     }
 
@@ -332,7 +332,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
     @Suppress("DEPRECATION")
     private fun insertPhoto(bitmap: Bitmap): Uri {
-        val name = "Tapeless_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.ROOT).format(Date()) + ".jpg"
+        val name = "Tapeless_" + SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.ROOT).format(Date()) + ".jpg"
         val values = ContentValues().apply {
             put(MediaStore.Images.Media.DISPLAY_NAME, name)
             put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")

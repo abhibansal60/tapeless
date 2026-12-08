@@ -65,6 +65,9 @@ class MeasureRenderer(
         try {
             val s = session ?: createSession().also { session = it }
             s.resume()
+            // Taps queued while AR was off must not fire on the first frame back.
+            placeRequested = false
+            shotRequested = false
             if (background.textureId != 0) s.setCameraTextureName(background.textureId)
             geometryDirty = true
             running = true
@@ -162,6 +165,7 @@ class MeasureRenderer(
                 val anchor = target.anchor ?: target.hit!!.createAnchor()
                 setChains(chains.add(anchor))
                 listener.onHaptic()
+                wasSnapped = true // the reticle sits on the new point next frame; one tick, not two
             }
         }
         val snapped = target?.anchor != null

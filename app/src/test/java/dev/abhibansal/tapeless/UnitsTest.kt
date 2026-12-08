@@ -2,9 +2,10 @@ package dev.abhibansal.tapeless
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.util.Locale
 
 class UnitsTest {
-    private fun m(v: Float) = formatLength(v, UnitSystem.METRIC)
+    private fun m(v: Float) = formatLength(v, UnitSystem.METRIC, Locale.ROOT)
     private fun i(v: Float) = formatLength(v, UnitSystem.IMPERIAL)
 
     @Test fun countries() {
@@ -47,5 +48,10 @@ class UnitsTest {
         assertEquals("5 ft", i(60f * 0.0254f))
         assertEquals("3 ft", i(36f * 0.0254f))
         assertEquals("3 ft 1 in", i(36.6f * 0.0254f))
+    }
+
+    @Test fun decimalSeparatorFollowsLocale() {
+        assertEquals("42,5 cm", formatLength(0.425f, UnitSystem.METRIC, Locale.GERMANY))
+        assertEquals("1,23 m", formatLength(1.23f, UnitSystem.METRIC, Locale.GERMANY))
     }
 }

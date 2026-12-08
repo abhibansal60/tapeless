@@ -1,5 +1,6 @@
 package dev.abhibansal.tapeless
 
+import java.text.DecimalFormatSymbols
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -14,17 +15,17 @@ enum class UnitSystem {
 
 private const val METERS_PER_INCH = 0.0254f
 
-// shortcut: Locale.ROOT decimal point; localise when the UI gets translations.
-fun formatLength(meters: Float, system: UnitSystem): String =
-    if (system == UnitSystem.METRIC) formatMetric(meters) else formatImperial(meters)
+/** Unit symbols (cm, m, in, ft) stay as they are in every language; only the decimal separator follows [locale]. */
+fun formatLength(meters: Float, system: UnitSystem, locale: Locale = Locale.getDefault()): String =
+    if (system == UnitSystem.METRIC) formatMetric(meters, locale) else formatImperial(meters)
 
-private fun formatMetric(meters: Float): String {
+private fun formatMetric(meters: Float, locale: Locale): String {
     val halfCm = (meters * 200f).roundToInt() // units of 0.5 cm
     if (halfCm < 200) {
         val whole = halfCm / 2
-        return if (halfCm % 2 == 0) "$whole cm" else "$whole.5 cm"
+        return if (halfCm % 2 == 0) "$whole cm" else "$whole${DecimalFormatSymbols.getInstance(locale).decimalSeparator}5 cm"
     }
-    return String.format(Locale.ROOT, "%.2f m", (meters * 100f).roundToInt() / 100f)
+    return String.format(locale, "%.2f m", (meters * 100f).roundToInt() / 100f)
 }
 
 private fun formatImperial(meters: Float): String {

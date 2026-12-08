@@ -160,6 +160,8 @@
 
             <LinearLayout
                 android:id="@+id/statusPanel"
+                android:clickable="true"
+                android:focusable="false"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@color/ink"
