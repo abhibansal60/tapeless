@@ -1,0 +1,15 @@
+<!-- Play feature graphic. Keep text clear of the edges: Play may overlay a play button in the centre. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" fill="#16181D"/>
+  <g transform="translate(70,90) scale(4.4) translate(-18,-18)">
+    <path d="M37,69 L71,45" stroke="#FF2D87" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="37" cy="69" r="6" fill="#FFFFFF"/>
+    <circle cx="71" cy="45" r="6" fill="#FFFFFF"/>
+    <rect x="43.5" y="33" width="29" height="9" rx="4.5" fill="#FF2D87"/>
+  </g>
+  <g font-family="Inter, 'Noto Sans', sans-serif" fill="#FFFFFF">
+    <text x="440" y="225" font-size="92" font-weight="600">Tapeless</text>
+    <text x="443" y="290" font-size="38" font-weight="500" fill="#FF2D87">AR ruler and tape measure</text>
+    <text x="443" y="350" font-size="28" font-weight="500" fill="#B8BCC6">No ads · No tracking · Works offline</text>
+  </g>
+</svg>
