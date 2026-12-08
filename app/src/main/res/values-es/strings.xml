@@ -18,6 +18,7 @@
     <string name="coach_detail">Esta superficie es muy lisa. Apunta a algo con textura o bordes</string>
     <string name="camera_denied">Tapeless necesita la cámara para medir</string>
     <string name="open_settings">Abrir ajustes</string>
+    <string name="try_again">Reintentar</string>
     <string name="ar_unsupported">Este teléfono no admite la medición con RA</string>
     <string name="ar_install">Tapeless necesita Google Play Services para RA para medir</string>
     <string name="ar_update">Actualiza Google Play Services para RA para medir</string>
@@ -28,6 +29,8 @@
     <string name="level_tap_clear">En cero. Toca de nuevo para borrar</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">Versión %1$s\nLicencia MIT</string>
+    <string name="arcore_notice">Esta aplicación funciona con <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Servicios de Google Play para RA</a> (ARCore), que proporciona Google y se rige por la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a>.</string>
+    <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">Política de privacidad</a></string>
     <string name="about_source">Código fuente en GitHub</string>
     <string name="close">Cerrar</string>
     <string name="share_photo">Compartir foto</string>

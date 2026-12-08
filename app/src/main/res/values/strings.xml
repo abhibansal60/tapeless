@@ -18,6 +18,7 @@
     <string name="coach_detail">This surface is too plain. Aim at something with texture or edges</string>
     <string name="camera_denied">Tapeless needs the camera to measure</string>
     <string name="open_settings">Open settings</string>
+    <string name="try_again">Try again</string>
     <string name="ar_unsupported">This phone doesn\'t support AR measuring</string>
     <string name="ar_install">Tapeless needs Google Play Services for AR to measure</string>
     <string name="ar_update">Update Google Play Services for AR to measure</string>
@@ -28,6 +29,8 @@
     <string name="level_tap_clear">Zeroed. Tap again to clear</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">Version %1$s\nMIT licence</string>
+    <string name="arcore_notice">This application runs on <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Google Play Services for AR</a> (ARCore), which is provided by Google and governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</string>
+    <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">Privacy policy</a></string>
     <string name="about_source">Source on GitHub</string>
     <string name="close">Close</string>
     <string name="share_photo">Share photo</string>

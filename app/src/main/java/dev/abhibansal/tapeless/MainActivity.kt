@@ -15,6 +15,8 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
+import android.text.TextUtils
+import android.text.method.LinkMovementMethod
 import android.view.HapticFeedbackConstants
 import android.view.Surface
 import android.view.View
@@ -52,7 +54,8 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     private lateinit var nav: BottomNavigationView
     private lateinit var statusPanel: View
     private lateinit var statusText: TextView
-    private lateinit var openSettings: Button
+    private lateinit var statusButton: Button
+    private var statusAction: () -> Unit = {}
     private lateinit var coaching: TextView
     private lateinit var chip: View
     private lateinit var undoButton: View
@@ -66,6 +69,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     private var userRequestedInstall = true
     private var pendingShot: Bitmap? = null
     private var settingUnits = false
+    private var shownCoaching: Coaching? = null
 
     private val cameraPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* onResume re-checks */ }
@@ -95,7 +99,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         nav = findViewById(R.id.bottomNav)
         statusPanel = findViewById(R.id.statusPanel)
         statusText = findViewById(R.id.statusText)
-        openSettings = findViewById(R.id.openSettings)
+        statusButton = findViewById(R.id.openSettings)
         coaching = findViewById(R.id.coaching)
         chip = findViewById(R.id.lowAccuracyChip)
         undoButton = findViewById(R.id.undoButton)
@@ -120,7 +124,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
         setupUnits()
         findViewById<View>(R.id.aboutButton).setOnClickListener { showAbout() }
-        openSettings.setOnClickListener { openAppSettings() }
+        statusButton.setOnClickListener { statusAction() }
         // The listener runs before selectedItemId changes, so pass the tapped item.
         nav.setOnItemSelectedListener {
             applyMode(it.itemId)
@@ -168,7 +172,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                 cameraAsked = true
                 cameraPermission.launch(Manifest.permission.CAMERA)
             } else {
-                showStatus(R.string.camera_denied, settings = true)
+                showStatus(R.string.camera_denied, R.string.open_settings) { openAppSettings() }
             }
             return
         }
@@ -194,9 +198,11 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         glActive = false
     }
 
-    private fun showStatus(text: Int, settings: Boolean = false) {
+    private fun showStatus(text: Int, button: Int? = null, action: () -> Unit = {}) {
         statusText.setText(text)
-        openSettings.visibility = if (settings) View.VISIBLE else View.GONE
+        statusButton.visibility = if (button == null) View.GONE else View.VISIBLE
+        if (button != null) statusButton.setText(button)
+        statusAction = action
         statusPanel.visibility = View.VISIBLE
     }
 
@@ -209,7 +215,15 @@ class MainActivity : AppCompatActivity(), MeasureListener {
             else -> R.string.ar_error
         }
         stopMeasure()
-        showStatus(text)
+        // A declined or outdated ARCore install throws on every resume until the user asks for the install again.
+        if (text == R.string.ar_install || text == R.string.ar_update) {
+            showStatus(text, R.string.try_again) {
+                userRequestedInstall = true
+                startMeasure()
+            }
+        } else {
+            showStatus(text)
+        }
     }
 
     private fun openAppSettings() {
@@ -248,7 +262,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         chip.visibility = if (f.lowAccuracy) View.VISIBLE else View.GONE
         val c = f.coaching
         coaching.visibility = if (c == null) View.GONE else View.VISIBLE
-        if (c != null) {
+        if (c != null && c != shownCoaching) {
             coaching.setText(
                 when (c) {
                     Coaching.FIND_SURFACE -> R.string.coach_find
@@ -258,6 +272,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                 },
             )
         }
+        shownCoaching = c // setText on this wrap_content view re-lays out the screen, so skip repeats
         enable(placeButton, f.canPlace)
         enable(undoButton, f.canUndo)
         enable(clearButton, f.canClear)
@@ -286,9 +301,15 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     }
 
     private fun showAbout() {
-        MaterialAlertDialogBuilder(this)
+        // ARCore's terms require this notice in the app's menu: developers.google.com/ar/develop/privacy-requirements
+        val message = TextUtils.concat(
+            getString(R.string.about_body, BuildConfig.VERSION_NAME), "\n\n",
+            getText(R.string.arcore_notice), "\n\n",
+            getText(R.string.privacy_policy),
+        )
+        val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.about_title)
-            .setMessage(getString(R.string.about_body, BuildConfig.VERSION_NAME))
+            .setMessage(message)
             .setPositiveButton(R.string.about_source) { _, _ ->
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/abhibansal60/tapeless")))
@@ -298,6 +319,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
             }
             .setNegativeButton(R.string.close, null)
             .show()
+        dialog.findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
     }
 
     private fun toast(res: Int) = Toast.makeText(this, res, Toast.LENGTH_SHORT).show()
