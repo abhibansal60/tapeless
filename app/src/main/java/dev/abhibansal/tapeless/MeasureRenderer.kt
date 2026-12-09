@@ -161,9 +161,10 @@ class MeasureRenderer(
         val cy = height / 2f
         val target = if (tracking) findTarget(frame, cx, cy) else null
 
+        var placed = false
         if (placeRequested) {
             placeRequested = false
-            if (target != null && target.anchor !== chains.active.lastOrNull()) {
+            if (target != null && chains.canPlace(target.anchor)) {
                 // The surface can stop tracking between the hit test and here; then the press places nothing.
                 val anchor = target.anchor ?: try {
                     target.hit!!.createAnchor()
@@ -175,13 +176,13 @@ class MeasureRenderer(
                 if (anchor != null) {
                     setChains(chains.add(anchor))
                     listener.onHaptic()
-                    wasSnapped = true // the reticle sits on the new point next frame; one tick, not two
+                    placed = true
                 }
             }
         }
         val snapped = target?.anchor != null
         if (snapped && !wasSnapped) listener.onHaptic()
-        wasSnapped = snapped
+        wasSnapped = snapped || placed // the reticle sits on the new point next frame; one tick, not two
 
         val overlay = buildOverlay(frame, target, tracking, cx, cy)
         listener.onFrame(overlay)
@@ -200,8 +201,12 @@ class MeasureRenderer(
         val snapPx = SNAP_DP * density
         var best: Anchor? = null
         var bestD = snapPx
+        // A PAUSED anchor's pose "may be wildly inaccurate" (ARCore docs), e.g. right after the session resumes.
+        // Until the chain's last point tracks again, show coaching instead of a live length from it.
+        val last = chains.active.lastOrNull()
+        if (last != null && last.trackingState != TrackingState.TRACKING) return null
         for (a in chains.all.flatten().toSet()) {
-            if (a.trackingState == TrackingState.STOPPED) continue
+            if (a.trackingState != TrackingState.TRACKING) continue
             val p = project(a.vec()) ?: continue
             val d = Math.hypot((p.x - cx).toDouble(), (p.y - cy).toDouble()).toFloat()
             if (d <= bestD) {
@@ -277,7 +282,7 @@ class MeasureRenderer(
             reticle = OverlayFrame.Reticle(reticleAt.x, reticleAt.y, ok = target != null, snapped = target?.anchor != null),
             coaching = coaching,
             lowAccuracy = far || dark,
-            canPlace = target != null,
+            canPlace = target != null && chains.canPlace(target.anchor),
             canUndo = chains.all.isNotEmpty(),
             canClear = chains.all.isNotEmpty(),
             canFinish = chains.active.isNotEmpty(),

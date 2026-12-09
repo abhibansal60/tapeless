@@ -80,4 +80,11 @@ class LevelMathTest {
         assertTrue(Edge(-0.1f).isLevel())
         assertFalse(Edge(0.5f).isLevel())
     }
+
+    @Test fun screenAxesFollowDisplayRotation() {
+        assertEquals(1f to 2f, toScreenAxes(1f, 2f, 0))
+        assertEquals(-2f to 1f, toScreenAxes(1f, 2f, 1))
+        assertEquals(-1f to -2f, toScreenAxes(1f, 2f, 2))
+        assertEquals(2f to -1f, toScreenAxes(1f, 2f, 3))
+    }
 }
