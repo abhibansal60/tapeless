@@ -31,7 +31,7 @@ The bundle is `app/build/outputs/bundle/release/app-release.aab`, signed with th
 | App access | All functionality is available without special access |
 | Ads | No, the app has no ads |
 | Content rating | Category: Utility, productivity, communication or other. Answer No to every question (no violence, sex, language, drugs, gambling, user interaction, sharing of location, or purchases). Expected: Everyone / PEGI 3 |
-| Target audience | 13–15, 16–17 and 18 and over. Not under 13, which would bring in the Families policy. Appeals to children: No |
+| Target audience | 18 and over only, like Free Island and Tideline. This declares who the listing is for; it does not stop anyone installing. Appeals to children: No |
 | Data safety | Tapeless's own code collects nothing, but ARCore (Google Play Services for AR) always collects data the app must declare ([Google's guidance](https://developers.google.com/ar/develop/play-safety-label)). Declare as **collected, not shared, required, purpose Analytics**: Personal info › User IDs; Device or other IDs; App activity › App interactions; App info and performance › Diagnostics. Encrypted in transit: Yes (ARCore uses HTTPS). Users can request deletion: No (no account; ARCore's data is held by Google). Photos stay on the phone and leave it only when the user shares them, which is not collection |
 | Advertising ID | No. The bundle has no AD_ID or INTERNET permission |
 | Government, financial, health, news apps | No to each |
