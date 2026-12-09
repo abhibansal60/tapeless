@@ -29,7 +29,7 @@
     <string name="level_tap_clear">Đã về 0. Chạm lần nữa để xóa</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">Phiên bản %1$s\nGiấy phép MIT</string>
-    <string name="arcore_notice">Ứng dụng này chạy trên <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Dịch vụ Google Play cho AR</a> (ARCore) do Google cung cấp và tuân theo <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</string>
+    <string name="arcore_notice">Ứng dụng này chạy trên <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Dịch vụ Google Play cho AR</a> (ARCore), dịch vụ do Google cung cấp và tuân theo <a href="https://policies.google.com/privacy">Chính sách quyền riêng tư của Google</a>.</string>
     <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">Chính sách quyền riêng tư</a></string>
     <string name="about_source">Mã nguồn trên GitHub</string>
     <string name="close">Đóng</string>

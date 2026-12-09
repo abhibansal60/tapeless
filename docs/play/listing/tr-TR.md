@@ -2,7 +2,7 @@
 
 **Title** (28): Tapeless: AR Metre ve Cetvel
 
-**Short description** (61): AR metre ve cetvel. Reklamsız, hesapsız, internetsiz çalışır.
+**Short description** (70): Ücretsiz AR metre ve cetvel. Reklamsız, hesapsız, internetsiz çalışır.
 
 **Full description**
 
@@ -19,7 +19,7 @@ Neler yapar
 • Ölçümün ekran görüntüsünü alın ve tek dokunuşla paylaşın
 
 Bilmekte fayda var
-AR ölçümleri tahmindir. 1 m'de yaklaşık 1–2 cm hata bekleyin; uzun mesafelerde veya loş ışıkta bu fark artar. Ahşap keserken ya da koltuk sipariş ederken gerçek bir metreyle kontrol edin.
+AR ölçümleri tahmindir. 1 m'de yaklaşık 1–2 cm hata payı olur; uzun mesafelerde veya loş ışıkta bu fark artar. Ahşap keserken ya da koltuk sipariş ederken gerçek bir metreyle kontrol edin.
 
 Tapeless için AR için Google Play Hizmetleri'ni (ARCore) destekleyen bir telefon gerekir.
 

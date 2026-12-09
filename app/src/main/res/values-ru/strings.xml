@@ -20,8 +20,8 @@
     <string name="open_settings">Открыть настройки</string>
     <string name="try_again">Повторить</string>
     <string name="ar_unsupported">Этот телефон не поддерживает измерения в AR</string>
-    <string name="ar_install">Для измерений Tapeless нужны Google Play Services для AR</string>
-    <string name="ar_update">Обновите Google Play Services для AR, чтобы измерять</string>
+    <string name="ar_install">Для измерений Tapeless нужны Сервисы Google Play для AR</string>
+    <string name="ar_update">Обновите Сервисы Google Play для AR, чтобы измерять</string>
     <string name="camera_busy">Камеру использует другое приложение</string>
     <string name="ar_error">Не удалось запустить AR. Закройте приложение и повторите попытку</string>
     <string name="copied">Скопировано</string>
