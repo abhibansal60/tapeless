@@ -57,7 +57,7 @@ The app has two modes in a bottom bar, **Measure** and **Level**. It has no sett
 
 ## Later (not v1)
 
-Auto-rectangle with area, person height, saved history, edge and corner snapping, dragging points.
+Auto-rectangle with area, person height, saved history, edge and corner snapping, dragging points, a colour picker for lines and labels (asked for on 2026-12-09; first candidate for 1.1).
 
 ## Release gate
 

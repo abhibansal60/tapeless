@@ -254,8 +254,13 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     // ---- frames from the GL thread ----
 
     override fun onFrame(frame: OverlayFrame) {
-        overlay.submit(frame)
-        runOnUiThread { bind(frame) }
+        val f = if (BuildConfig.DEBUG && intent.getBooleanExtra("demo", false)) {
+            demoFrame(overlay.width, overlay.height, renderer.units)
+        } else {
+            frame
+        }
+        overlay.submit(f)
+        runOnUiThread { bind(f) }
     }
 
     private fun bind(f: OverlayFrame) {
