@@ -12,21 +12,21 @@
     <string name="shutter">Fotoğraf çek</string>
     <string name="low_accuracy">Düşük doğruluk</string>
     <string name="total">Toplam %1$s</string>
-    <string name="coach_find">Yüzey bulmak için telefonunu yavaşça hareket ettir</string>
-    <string name="coach_light">Çok karanlık. Işığı aç veya daha aydınlık bir yere geç</string>
-    <string name="coach_fast">Çok hızlı hareket ediyorsun. Yavaşla</string>
-    <string name="coach_detail">Bu yüzey çok düz. Dokusu veya kenarları olan bir şeye doğrult</string>
-    <string name="camera_denied">Tapeless\'ın ölçüm yapmak için kameraya ihtiyacı var</string>
+    <string name="coach_find">Yüzey bulmak için telefonunuzu yavaşça hareket ettirin</string>
+    <string name="coach_light">Çok karanlık. Işığı açın veya daha aydınlık bir yere geçin</string>
+    <string name="coach_fast">Çok hızlı hareket ediyorsunuz. Yavaşlayın</string>
+    <string name="coach_detail">Bu yüzey çok sade. Dokusu veya kenarları olan bir şeye doğrultun</string>
+    <string name="camera_denied">Tapeless\'in ölçüm yapmak için kameraya ihtiyacı var</string>
     <string name="open_settings">Ayarları aç</string>
     <string name="try_again">Tekrar dene</string>
     <string name="ar_unsupported">Bu telefon AR ile ölçümü desteklemiyor</string>
-    <string name="ar_install">Tapeless\'ın ölçüm yapması için AR için Google Play Hizmetleri gerekiyor</string>
-    <string name="ar_update">Ölçüm yapmak için AR için Google Play Hizmetleri\'ni güncelle</string>
+    <string name="ar_install">Tapeless\'in ölçüm yapması için AR için Google Play Hizmetleri gerekiyor</string>
+    <string name="ar_update">Ölçüm yapmak için AR için Google Play Hizmetleri\'ni güncelleyin</string>
     <string name="camera_busy">Kamera başka bir uygulama tarafından kullanılıyor</string>
-    <string name="ar_error">AR başlatılamadı. Uygulamayı kapatıp tekrar dene</string>
+    <string name="ar_error">AR başlatılamadı. Uygulamayı kapatıp tekrar deneyin</string>
     <string name="copied">Kopyalandı</string>
-    <string name="level_tap_zero">Bu yüzeyde sıfırlamak için dokun</string>
-    <string name="level_tap_clear">Sıfırlandı. Temizlemek için tekrar dokun</string>
+    <string name="level_tap_zero">Bu yüzeyde sıfırlamak için dokunun</string>
+    <string name="level_tap_clear">Sıfırlandı. Temizlemek için tekrar dokunun</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">Sürüm %1$s\nMIT lisansı</string>
     <string name="arcore_notice">Bu uygulama, Google tarafından sağlanan ve <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>\'na tabi olan <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">AR için Google Play Hizmetleri</a> (ARCore) üzerinde çalışır.</string>
@@ -35,5 +35,5 @@
     <string name="close">Kapat</string>
     <string name="share_photo">Fotoğrafı paylaş</string>
     <string name="save_failed">Fotoğraf kaydedilemedi</string>
-    <string name="storage_denied">Fotoğrafları kaydetmek için depolama erişimine izin ver</string>
+    <string name="storage_denied">Fotoğrafları kaydetmek için depolama erişimine izin verin</string>
 </resources>

@@ -21,6 +21,6 @@ Fitur
 Perlu diketahui
 Pengukuran AR hanyalah perkiraan. Harap maklum selisih sekitar 1–2 cm pada jarak 1 m, lebih besar pada jarak jauh atau cahaya redup. Untuk memotong kayu atau membeli sofa, cek ulang dengan meteran sungguhan.
 
-Tapeless membutuhkan ponsel yang mendukung Google Play Services for AR (ARCore).
+Tapeless membutuhkan ponsel yang mendukung Layanan Google Play untuk AR (ARCore).
 
 Sumber terbuka (MIT): github.com/abhibansal60/tapeless

@@ -20,8 +20,8 @@
     <string name="open_settings">Buka pengaturan</string>
     <string name="try_again">Coba lagi</string>
     <string name="ar_unsupported">Ponsel ini tidak mendukung pengukuran AR</string>
-    <string name="ar_install">Tapeless memerlukan Google Play Services for AR untuk mengukur</string>
-    <string name="ar_update">Perbarui Google Play Services for AR untuk mengukur</string>
+    <string name="ar_install">Untuk mengukur, Tapeless memerlukan Layanan Google Play untuk AR</string>
+    <string name="ar_update">Untuk mengukur, perbarui Layanan Google Play untuk AR</string>
     <string name="camera_busy">Kamera sedang dipakai aplikasi lain</string>
     <string name="ar_error">Tidak bisa memulai AR. Tutup aplikasi lalu coba lagi</string>
     <string name="copied">Tersalin</string>

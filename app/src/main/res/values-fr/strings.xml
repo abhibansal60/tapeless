@@ -20,8 +20,8 @@
     <string name="open_settings">Ouvrir les paramètres</string>
     <string name="try_again">Réessayer</string>
     <string name="ar_unsupported">Ce téléphone ne prend pas en charge la mesure en RA</string>
-    <string name="ar_install">Tapeless a besoin de Google Play Services pour la RA pour mesurer</string>
-    <string name="ar_update">Mettez à jour Google Play Services pour la RA pour mesurer</string>
+    <string name="ar_install">Pour mesurer, Tapeless a besoin des Services Google Play pour la RA</string>
+    <string name="ar_update">Pour mesurer, mettez à jour les Services Google Play pour la RA</string>
     <string name="camera_busy">L\'appareil photo est utilisé par une autre application</string>
     <string name="ar_error">Impossible de démarrer la RA. Fermez l\'application et réessayez</string>
     <string name="copied">Copié</string>

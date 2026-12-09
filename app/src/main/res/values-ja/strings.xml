@@ -15,7 +15,7 @@
     <string name="coach_find">スマートフォンをゆっくり動かして面を探してください</string>
     <string name="coach_light">暗すぎます。照明をつけるか、明るい場所に移動してください</string>
     <string name="coach_fast">動きが速すぎます。ゆっくり動かしてください</string>
-    <string name="coach_detail">この面は平坦すぎます。模様や縁のあるものに向けてください</string>
+    <string name="coach_detail">この面は単調すぎます。模様や縁のあるものに向けてください</string>
     <string name="camera_denied">計測にはカメラへのアクセスが必要です</string>
     <string name="open_settings">設定を開く</string>
     <string name="try_again">再試行</string>
@@ -29,7 +29,7 @@
     <string name="level_tap_clear">基準に設定しました。もう一度タップで解除</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">バージョン %1$s\nMITライセンス</string>
-    <string name="arcore_notice">このアプリは <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Google Play開発者サービス(AR)</a> (ARCore) で動作します。このサービスは Google が提供し、<a href="https://policies.google.com/privacy">Google プライバシー ポリシー</a>が適用されます。</string>
+    <string name="arcore_notice">このアプリは <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Google Play 開発者サービス(AR)</a> (ARCore) で動作します。このサービスは Google が提供し、<a href="https://policies.google.com/privacy">Google プライバシー ポリシー</a>が適用されます。</string>
     <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">プライバシー ポリシー</a></string>
     <string name="about_source">GitHubでソースを見る</string>
     <string name="close">閉じる</string>
