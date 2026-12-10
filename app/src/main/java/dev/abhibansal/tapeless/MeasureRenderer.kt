@@ -274,6 +274,8 @@ class MeasureRenderer(
                 TrackingFailureReason.INSUFFICIENT_FEATURES -> Coaching.NO_DETAIL
                 else -> Coaching.FIND_SURFACE
             }
+            // ARCore relocalises a paused anchor once the camera sees its surroundings again.
+            lastActive?.trackingState == TrackingState.PAUSED -> Coaching.FIND_LAST_POINT
             target == null -> Coaching.FIND_SURFACE
             else -> null
         }

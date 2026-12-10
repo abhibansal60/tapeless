@@ -16,6 +16,7 @@
     <string name="coach_light">Слишком темно. Включите свет или перейдите туда, где светлее</string>
     <string name="coach_fast">Слишком быстро. Двигайтесь медленнее</string>
     <string name="coach_detail">Поверхность слишком гладкая. Наведите на объект с текстурой или краями</string>
+    <string name="coach_last_point">Снова наведите телефон на последнюю точку</string>
     <string name="camera_denied">Для измерений Tapeless нужен доступ к камере</string>
     <string name="open_settings">Открыть настройки</string>
     <string name="try_again">Повторить</string>

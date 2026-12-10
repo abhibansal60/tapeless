@@ -16,6 +16,7 @@
     <string name="coach_light">Too dark. Turn on a light or move somewhere brighter</string>
     <string name="coach_fast">Moving too fast. Slow down</string>
     <string name="coach_detail">This surface is too plain. Aim at something with texture or edges</string>
+    <string name="coach_last_point">Point back at your last point</string>
     <string name="camera_denied">Tapeless needs the camera to measure</string>
     <string name="open_settings">Open settings</string>
     <string name="try_again">Try again</string>

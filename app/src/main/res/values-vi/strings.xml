@@ -16,6 +16,7 @@
     <string name="coach_light">Quá tối. Hãy bật đèn hoặc đến nơi sáng hơn</string>
     <string name="coach_fast">Bạn di chuyển quá nhanh. Hãy chậm lại</string>
     <string name="coach_detail">Bề mặt này quá trơn. Hãy hướng vào vật có vân hoặc cạnh</string>
+    <string name="coach_last_point">Hướng điện thoại trở lại điểm cuối cùng</string>
     <string name="camera_denied">Tapeless cần camera để đo</string>
     <string name="open_settings">Mở cài đặt</string>
     <string name="try_again">Thử lại</string>

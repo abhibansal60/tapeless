@@ -16,6 +16,7 @@
     <string name="coach_light">المكان مظلم جدًا. شغّل ضوءًا أو انتقل إلى مكان أكثر إضاءة</string>
     <string name="coach_fast">حركتك سريعة جدًا. تحرّك ببطء</string>
     <string name="coach_detail">هذا السطح أملس جدًا. وجّه الكاميرا نحو شيء له ملمس أو حواف</string>
+    <string name="coach_last_point">وجّه هاتفك مجددًا نحو آخر نقطة</string>
     <string name="camera_denied">يحتاج Tapeless إلى الكاميرا للقياس</string>
     <string name="open_settings">فتح الإعدادات</string>
     <string name="try_again">إعادة المحاولة</string>

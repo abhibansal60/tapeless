@@ -83,12 +83,12 @@ class MeasureRendererTest {
         assertEquals(2, after.dots.size)
     }
 
-    @Test fun aPausedLastPointShowsCoachingAndDisablesPlus() {
+    @Test fun aPausedLastPointAsksToPointBackAtItAndDisablesPlus() {
         placeAt(0f, 0f)
         world.aimAt(0.3f, 0f)
         world.anchors.last().state = TrackingState.PAUSED
         val lost = frame()
-        assertEquals(Coaching.FIND_SURFACE, lost.coaching)
+        assertEquals(Coaching.FIND_LAST_POINT, lost.coaching)
         assertFalse(lost.canPlace)
         assertNull(lost.live)
         assertEquals(1, place().dots.size)

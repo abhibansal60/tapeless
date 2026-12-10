@@ -288,6 +288,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                     Coaching.LOW_LIGHT -> R.string.coach_light
                     Coaching.TOO_FAST -> R.string.coach_fast
                     Coaching.NO_DETAIL -> R.string.coach_detail
+                    Coaching.FIND_LAST_POINT -> R.string.coach_last_point
                 },
             )
         }
