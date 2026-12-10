@@ -13,6 +13,7 @@ import android.net.Uri
 import android.opengl.GLSurfaceView
 import android.os.Build
 import android.os.Environment
+import android.os.SystemClock
 import android.provider.MediaStore
 import android.provider.Settings
 import android.text.TextUtils
@@ -26,6 +27,7 @@ import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
@@ -137,7 +139,10 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         clearButton.setOnClickListener { glView.queueEvent { renderer.clear() } }
         finishButton.setOnClickListener { glView.queueEvent { renderer.finish() } }
         placeButton.setOnClickListener { glView.queueEvent { renderer.place() } }
-        findViewById<View>(R.id.shutterButton).setOnClickListener { glView.queueEvent { renderer.shot() } }
+        val shutter = Throttle(SHUTTER_GAP_MS)
+        findViewById<View>(R.id.shutterButton).setOnClickListener {
+            if (shutter.allow(SystemClock.elapsedRealtime())) glView.queueEvent { renderer.shot() }
+        }
         overlay.onPlaceTap = { glView.queueEvent { renderer.place() } }
         measureAccessibility = MeasureAccessibility(overlay, placeButton, coaching, chip) {
             glView.queueEvent { renderer.place() }
@@ -232,22 +237,14 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     }
 
     private fun showError(e: Throwable) {
-        val text = when (e) {
-            is UnavailableDeviceNotCompatibleException -> R.string.ar_unsupported
-            is UnavailableUserDeclinedInstallationException, is UnavailableArcoreNotInstalledException -> R.string.ar_install
-            is UnavailableApkTooOldException, is UnavailableSdkTooOldException -> R.string.ar_update
-            is CameraNotAvailableException -> R.string.camera_busy
-            else -> R.string.ar_error
-        }
+        val panel = arErrorPanel(e)
         stopMeasure()
-        // A declined or outdated ARCore install throws on every resume until the user asks for the install again.
-        if (text == R.string.ar_install || text == R.string.ar_update) {
-            showStatus(text, R.string.try_again) {
-                userRequestedInstall = true
+        when (panel.retry) {
+            Retry.NONE -> showStatus(panel.text)
+            Retry.INSTALL, Retry.RESUME -> showStatus(panel.text, R.string.try_again) {
+                if (panel.retry == Retry.INSTALL) userRequestedInstall = true
                 startMeasure()
             }
-        } else {
-            showStatus(text)
         }
     }
 
@@ -458,4 +455,22 @@ class MainActivity : AppCompatActivity(), MeasureListener {
             // Nothing can receive images; the photo is still saved.
         }
     }
+}
+
+internal const val SHUTTER_GAP_MS = 1000L
+
+enum class Retry { NONE, RESUME, INSTALL }
+
+data class ArErrorPanel(@StringRes val text: Int, val retry: Retry)
+
+/** What the Measure panel says when AR can't start or stops, and what its Try again button does. */
+fun arErrorPanel(e: Throwable): ArErrorPanel = when (e) {
+    is UnavailableDeviceNotCompatibleException -> ArErrorPanel(R.string.ar_unsupported, Retry.NONE)
+    // A declined or outdated ARCore install throws on every resume until the user asks for the install again.
+    is UnavailableUserDeclinedInstallationException, is UnavailableArcoreNotInstalledException ->
+        ArErrorPanel(R.string.ar_install, Retry.INSTALL)
+    is UnavailableApkTooOldException, is UnavailableSdkTooOldException -> ArErrorPanel(R.string.ar_update, Retry.INSTALL)
+    // In split screen Tapeless stays resumed when the other app frees the camera, so only a button can retry.
+    is CameraNotAvailableException -> ArErrorPanel(R.string.camera_busy, Retry.RESUME)
+    else -> ArErrorPanel(R.string.ar_error, Retry.NONE)
 }

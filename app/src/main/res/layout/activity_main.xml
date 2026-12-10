@@ -66,6 +66,7 @@
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_round_control"
                     android:contentDescription="@string/line_color"
+                    android:tooltipText="@string/line_color"
                     android:scaleType="center" />
 
                 <Space
@@ -79,6 +80,7 @@
                     android:layout_height="48dp"
                     android:background="@drawable/bg_round_control"
                     android:contentDescription="@string/about"
+                    android:tooltipText="@string/about"
                     android:src="@drawable/ic_info" />
             </LinearLayout>
 
@@ -108,7 +110,8 @@
                 android:paddingEnd="16dp"
                 android:paddingBottom="10dp"
                 android:textColor="@android:color/white"
-                android:textSize="15sp" />
+                android:textSize="15sp"
+                android:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/controls"
@@ -126,6 +129,7 @@
                     android:layout_margin="6dp"
                     android:background="@drawable/bg_round_control"
                     android:contentDescription="@string/undo"
+                    android:tooltipText="@string/undo"
                     android:src="@drawable/ic_undo" />
 
                 <ImageButton
@@ -135,6 +139,7 @@
                     android:layout_margin="6dp"
                     android:background="@drawable/bg_round_control"
                     android:contentDescription="@string/clear"
+                    android:tooltipText="@string/clear"
                     android:src="@drawable/ic_delete" />
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -156,6 +161,7 @@
                     android:layout_margin="6dp"
                     android:background="@drawable/bg_round_control"
                     android:contentDescription="@string/finish"
+                    android:tooltipText="@string/finish"
                     android:src="@drawable/ic_check" />
 
                 <ImageButton

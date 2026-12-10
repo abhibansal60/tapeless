@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.View
@@ -15,7 +16,8 @@ import androidx.core.content.ContextCompat
 /** Draws the measurement lines, labels and reticle from the latest [OverlayFrame]. UI thread only. */
 class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
 
-    @Volatile private var frame = OverlayFrame()
+    /** Null until the first AR frame, so nothing (not even a default reticle at 0, 0) draws before it. */
+    @Volatile private var frame: OverlayFrame? = null
 
     /** + tapped near the reticle. */
     var onPlaceTap: (() -> Unit)? = null
@@ -42,7 +44,8 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     private val pill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val pillEdge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink; alpha = 200 }
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textSize = 14 * dp
+        // sp, so the labels follow the system font size like the rest of the UI; the pill grows with them.
+        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14f, resources.displayMetrics)
         typeface = Typeface.DEFAULT_BOLD
         textAlign = Paint.Align.CENTER
     }
@@ -85,7 +88,7 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     override fun onTouchEvent(event: MotionEvent): Boolean = gestures.onTouchEvent(event)
 
     override fun onDraw(canvas: Canvas) {
-        val f = frame
+        val f = frame ?: return
         synchronized(labelHits) {
             labelHits.clear()
             drawScene(canvas, f, labelHits)
@@ -111,19 +114,22 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         }
         f.live?.let { drawLabel(canvas, it.at.x, it.at.y, it.label, null) }
         for (s in f.segments) drawLabel(canvas, s.at.x, s.at.y, s.label, hits)
-        // 48 dp up keeps the pill clear of the 30 dp snapped reticle, which sits on the last point after each place.
-        for (t in f.totals) drawLabel(canvas, t.at.x, t.at.y - 48 * dp, context.getString(R.string.total, t.text), hits, t.text)
+        // The pill's bottom edge 35 dp up clears the 30 dp snapped reticle, which sits on the last point after each place.
+        val totalUp = 35 * dp + pillHeight() / 2
+        for (t in f.totals) drawLabel(canvas, t.at.x, t.at.y - totalUp, context.getString(R.string.total, t.text), hits, t.text)
     }
 
     private fun drawLabel(c: Canvas, x: Float, y: Float, label: String, hits: MutableList<Pair<RectF, String>>?, copy: String = label) {
         val w = text.measureText(label) + 20 * dp
-        val h = 26 * dp
+        val h = pillHeight()
         rect.set(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
         c.drawRoundRect(rect.left - 1.5f * dp, rect.top - 1.5f * dp, rect.right + 1.5f * dp, rect.bottom + 1.5f * dp, h / 2, h / 2, pillEdge)
         c.drawRoundRect(rect, h / 2, h / 2, pill)
         c.drawText(label, x, y - (text.ascent() + text.descent()) / 2, text)
         hits?.add(RectF(rect) to copy)
     }
+
+    private fun pillHeight() = text.textSize + 12 * dp
 
     private fun drawReticle(c: Canvas, r: OverlayFrame.Reticle) {
         val color = when {
