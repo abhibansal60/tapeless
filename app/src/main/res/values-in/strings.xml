@@ -8,6 +8,7 @@
     <string name="undo">Urungkan</string>
     <string name="clear">Hapus</string>
     <string name="place_point">Tandai titik</string>
+    <string name="point_placed">Titik ditandai</string>
     <string name="finish">Selesai</string>
     <string name="shutter">Ambil foto</string>
     <string name="low_accuracy">Akurasi rendah</string>

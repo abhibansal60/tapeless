@@ -220,7 +220,7 @@ class MeasureRenderer(
         wasSnapped = snapped || placed // the reticle sits on the new point next frame; one tick, not two
         hadTarget = target != null
 
-        val overlay = buildOverlay(frame, target, tracking, cx, cy)
+        val overlay = buildOverlay(frame, target, tracking, cx, cy, placed)
         listener.onFrame(overlay)
 
         if (shotRequested) {
@@ -273,7 +273,7 @@ class MeasureRenderer(
         return abs(local[0]) <= p.extentX / 2 + OUTLINE_MARGIN_M && abs(local[2]) <= p.extentZ / 2 + OUTLINE_MARGIN_M
     }
 
-    private fun buildOverlay(frame: Frame, target: Target?, tracking: Boolean, cx: Float, cy: Float): OverlayFrame {
+    private fun buildOverlay(frame: Frame, target: Target?, tracking: Boolean, cx: Float, cy: Float, placed: Boolean): OverlayFrame {
         val system = units
         val segments = ArrayList<OverlayFrame.Segment>()
         val totals = ArrayList<OverlayFrame.Label>()
@@ -327,6 +327,14 @@ class MeasureRenderer(
             canUndo = chains.all.isNotEmpty(),
             canClear = chains.all.isNotEmpty(),
             canFinish = chains.active.isNotEmpty(),
+            placed = placed,
+            units = system,
+            placedLength = if (placed && chains.active.size >= 2) {
+                val (a, b) = chains.active.takeLast(2)
+                formatLength(a.vec().distanceTo(b.vec()), system)
+            } else {
+                null
+            },
         )
     }
 

@@ -53,6 +53,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
     private lateinit var glView: GLSurfaceView
     private lateinit var overlay: OverlayView
+    private lateinit var measureAccessibility: MeasureAccessibility
     private lateinit var levelView: LevelView
     private lateinit var measureContainer: View
     private lateinit var nav: BottomNavigationView
@@ -138,6 +139,9 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         placeButton.setOnClickListener { glView.queueEvent { renderer.place() } }
         findViewById<View>(R.id.shutterButton).setOnClickListener { glView.queueEvent { renderer.shot() } }
         overlay.onPlaceTap = { glView.queueEvent { renderer.place() } }
+        measureAccessibility = MeasureAccessibility(overlay, placeButton, coaching, chip) {
+            glView.queueEvent { renderer.place() }
+        }
         overlay.onCopyLabel = ::copy
 
         setupUnits()
@@ -205,6 +209,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
             showError(e)
             return
         }
+        shownCoaching = null
         statusPanel.visibility = View.GONE
         glView.onResume()
         glActive = true
@@ -306,6 +311,8 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         chip.visibility = if (f.lowAccuracy) View.VISIBLE else View.GONE
         val c = f.coaching
         coaching.visibility = if (c == null) View.GONE else View.VISIBLE
+        // setText re-lays out this wrap_content view, so only a new message sets it, and only a new message is spoken.
+        // The text stays while hidden. (A live region would speak again each time a message flickers back into view.)
         if (c != null && c != shownCoaching) {
             coaching.setText(
                 when (c) {
@@ -316,8 +323,10 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                     Coaching.FIND_LAST_POINT -> R.string.coach_last_point
                 },
             )
+            shownCoaching = c
+            measureAccessibility.announce(coaching.text)
         }
-        shownCoaching = c // setText on this wrap_content view re-lays out the screen, so skip repeats
+        measureAccessibility.describeLengths(f)
         enable(placeButton, f.canPlace)
         // Like a tape measure: tools appear once there is something to undo, clear or finish.
         show(undoButton, f.canUndo)

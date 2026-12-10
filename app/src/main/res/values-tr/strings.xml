@@ -8,6 +8,7 @@
     <string name="undo">Geri al</string>
     <string name="clear">Temizle</string>
     <string name="place_point">Nokta koy</string>
+    <string name="point_placed">Nokta kondu</string>
     <string name="finish">Bitir</string>
     <string name="shutter">Fotoğraf çek</string>
     <string name="low_accuracy">Düşük doğruluk</string>

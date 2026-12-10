@@ -8,6 +8,7 @@
     <string name="undo">Undo</string>
     <string name="clear">Clear</string>
     <string name="place_point">Place point</string>
+    <string name="point_placed">Point placed</string>
     <string name="finish">Finish</string>
     <string name="shutter">Take photo</string>
     <string name="low_accuracy">Low accuracy</string>
