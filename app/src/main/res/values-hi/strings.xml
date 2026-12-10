@@ -16,7 +16,7 @@
     <string name="coach_light">बहुत अँधेरा है। रोशनी जलाएँ या किसी रोशन जगह पर जाएँ</string>
     <string name="coach_fast">फ़ोन बहुत तेज़ी से घूम रहा है। धीरे घुमाएँ</string>
     <string name="coach_detail">यह सतह बहुत सादी है। बनावट या किनारों वाली किसी चीज़ की ओर कैमरा करें</string>
-    <string name="coach_last_point">फ़ोन को फिर से आख़िरी बिंदु की ओर करें</string>
+    <string name="coach_last_point">फ़ोन को फिर से आख़िरी बिंदु की ओर करें या \"पूरा करें\" पर टैप करें</string>
     <string name="camera_denied">नापने के लिए Tapeless को कैमरे की ज़रूरत है</string>
     <string name="open_settings">सेटिंग खोलें</string>
     <string name="try_again">फिर से कोशिश करें</string>

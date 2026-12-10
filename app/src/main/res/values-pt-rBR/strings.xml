@@ -16,7 +16,7 @@
     <string name="coach_light">Muito escuro. Acenda uma luz ou vá para um lugar mais claro</string>
     <string name="coach_fast">Movimento rápido demais. Vá mais devagar</string>
     <string name="coach_detail">Esta superfície é muito lisa. Aponte para algo com textura ou bordas</string>
-    <string name="coach_last_point">Aponte o celular de novo para o último ponto</string>
+    <string name="coach_last_point">Aponte o celular de novo para o último ponto ou toque em Concluir</string>
     <string name="camera_denied">O Tapeless precisa da câmera para medir</string>
     <string name="open_settings">Abrir configurações</string>
     <string name="try_again">Tentar de novo</string>
