@@ -176,6 +176,29 @@ class MeasureRendererTest {
         assertEquals(Coaching.FIND_SURFACE, f.coaching)
     }
 
+    @Test fun aLongNarrowPlaneIsNotTrustedFarPastItsShortSide() {
+        world.planeX = 3f // 3 m along world x
+        world.planeZ = 0.2f // 20 cm along world y
+        world.inOutline = false
+        world.aimAt(1.2f, 0f) // along the long side, inside its half-length plus the margin
+        assertTrue(frame().canPlace)
+        world.aimAt(0f, 0.8f) // 0.7 m past the short edge; a circle sized by the long side would accept it
+        repeat(HOLD_FRAMES) { frame() } // outlast the hold of the last good target
+        assertFalse(frame().canPlace)
+    }
+
+    @Test fun aPressWaitingThroughAMissDoesNotLandAfterUndo() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        world.aimAt(0.6f, 0f)
+        frame()
+        world.hits = false
+        place()
+        renderer.undo()
+        world.hits = true
+        assertEquals(1, frame().dots.size)
+    }
+
     @Test fun aHeldTargetDoesNotOutliveUndo() {
         placeAt(0f, 0f)
         world.hits = false

@@ -20,6 +20,7 @@ import com.google.ar.core.exceptions.DeadlineExceededException
 import com.google.ar.core.exceptions.NotTrackingException
 import com.google.ar.core.exceptions.ResourceExhaustedException
 import java.nio.ByteBuffer
+import kotlin.math.abs
 import java.nio.ByteOrder
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
@@ -129,6 +130,7 @@ class MeasureRenderer(
 
     private fun setChains(next: Chains<Anchor>) {
         held = null // it may point at an anchor about to be detached
+        placeRequested = false // a press waiting through a hold must not land after undo, clear or finish
         val keep = next.all.flatten().toSet()
         chains.all.flatten().toSet().filter { it !in keep }.forEach { it.detach() }
         chains = next
@@ -266,9 +268,9 @@ class MeasureRenderer(
     /** A plane's hit is trusted a little past the outline found so far, not across the room. */
     private fun nearOutline(p: Plane, at: com.google.ar.core.Pose): Boolean {
         if (p.trackingState != TrackingState.TRACKING || p.subsumedBy != null) return false
-        val c = p.centerPose
-        val d = Vec3(at.tx(), at.ty(), at.tz()).distanceTo(Vec3(c.tx(), c.ty(), c.tz()))
-        return d <= maxOf(p.extentX, p.extentZ) / 2 + OUTLINE_MARGIN_M
+        // In the plane's own frame its extents lie along X and Z, so check each side, not a circle.
+        val local = p.centerPose.inverse().transformPoint(floatArrayOf(at.tx(), at.ty(), at.tz()))
+        return abs(local[0]) <= p.extentX / 2 + OUTLINE_MARGIN_M && abs(local[2]) <= p.extentZ / 2 + OUTLINE_MARGIN_M
     }
 
     private fun buildOverlay(frame: Frame, target: Target?, tracking: Boolean, cx: Float, cy: Float): OverlayFrame {

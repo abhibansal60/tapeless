@@ -29,6 +29,8 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     /** False: the hit test finds nothing, as on a shiny tile for a frame or two. */
     var hits = true
     private var frameNo = 0
+    var planeX = 0.2f
+    var planeZ = 0.2f
     var onClose: () -> Unit = {}
 
     fun aimAt(x: Float, y: Float) {
@@ -71,10 +73,11 @@ class FakeArWorld(private val width: Int, private val height: Int) {
         override fun isPoseInPolygon(pose: Pose) = inOutline
         override fun getTrackingState() = TrackingState.TRACKING
         override fun getSubsumedBy(): Plane? = null
-        // A 20 cm square found around the origin.
-        override fun getCenterPose() = pose(0f, 0f, -1f)
-        override fun getExtentX() = 0.2f
-        override fun getExtentZ() = 0.2f
+        // Found around the origin, 20 cm square unless a test makes it long and narrow.
+        // Turned 90 degrees about x so its normal (+y) faces the camera (+z): plane x = world x, plane z = -world y.
+        override fun getCenterPose() = Pose(floatArrayOf(0f, 0f, -1f), floatArrayOf(0.70710677f, 0f, 0f, 0.70710677f))
+        override fun getExtentX() = planeX
+        override fun getExtentZ() = planeZ
     }
 
     private val light = object : LightEstimate() {
