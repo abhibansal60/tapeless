@@ -9,6 +9,9 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.SystemClock
+import android.text.Layout
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.View
@@ -40,17 +43,18 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     // sp, so the readings and hint follow the system font size.
     private val flatText = sp(28f)
     private val edgeText = sp(48f)
-    private val small = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.CENTER
+    private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textSize = sp(14f)
         color = 0xFFB0B4BA.toInt()
     }
+    private var hintLayout: StaticLayout? = null
 
     init {
         setBackgroundColor(ContextCompat.getColor(context, R.color.ink))
         setOnClickListener {
             zero = if (zero == null) raw else null
             describe(tapped = true)
+            layoutHint()
             invalidate()
         }
         describe(tapped = true)
@@ -66,6 +70,23 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     }
 
     private fun hint() = if (zero == null) R.string.level_tap_zero else R.string.level_tap_clear
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (w != oldw) layoutHint()
+    }
+
+    private fun layoutHint() {
+        val text = context.getString(hint())
+        val availableWidth = (width - 32 * dp).toInt()
+        hintLayout = if (availableWidth > 0) {
+            StaticLayout.Builder.obtain(text, 0, text.length, hintPaint, availableWidth)
+                .setAlignment(Layout.Alignment.ALIGN_CENTER)
+                .build()
+        } else {
+            null
+        }
+    }
 
     fun start() {
         val sensor = gravitySensor ?: accelSensor ?: return
@@ -112,7 +133,6 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
                 val bx = (shown.x * k).coerceIn(-r, r)
                 val by = (shown.y * k).coerceIn(-r, r)
                 canvas.drawCircle(cx + bx, cy - by, 22 * dp, fill)
-                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = flatText })
             }
             is LevelReading.Edge -> {
                 canvas.save()
@@ -123,10 +143,19 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
                 paint.strokeWidth = 1 * dp
                 paint.alpha = 90
                 canvas.drawLine(cx - r * 1.4f, cy, cx + r * 1.4f, cy, paint)
-                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = edgeText })
             }
         }
-        canvas.drawText(context.getString(hint()), cx, height - 32 * dp, small)
+        val hint = hintLayout
+        val hintTop = hint?.let { height - 32 * dp - it.getLineBaseline(it.lineCount - 1) } ?: height.toFloat()
+        big.textSize = if (shown is LevelReading.Flat) flatText else edgeText
+        val readingY = minOf(cy + r + 72 * dp, hintTop - 8 * dp - big.descent())
+        canvas.drawText(shown.text(), cx, readingY, big)
+        if (hint != null) {
+            canvas.save()
+            canvas.translate((width - hint.width) / 2f, hintTop)
+            hint.draw(canvas)
+            canvas.restore()
+        }
     }
 
     private fun sp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, resources.displayMetrics)

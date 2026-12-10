@@ -147,7 +147,6 @@
                     android:layout_height="wrap_content"
                     android:layout_margin="6dp"
                     android:contentDescription="@string/place_point"
-                    android:tooltipText="@string/place_point"
                     android:src="@drawable/ic_add"
                     app:backgroundTint="@color/brand"
                     app:fabCustomSize="72dp"
@@ -171,7 +170,6 @@
                     android:layout_margin="6dp"
                     android:background="@drawable/bg_round_control"
                     android:contentDescription="@string/shutter"
-                    android:tooltipText="@string/shutter"
                     android:src="@drawable/ic_camera" />
             </LinearLayout>
 

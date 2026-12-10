@@ -14,7 +14,7 @@ class ThrottleTest {
     }
 
     // Audit L5: two shutter taps on different frames saved two photos and opened two share sheets.
-    @Test fun aShutterDoubleTapSavesOnePhoto() {
+    @Test fun theShutterThrottleRejectsASecondTapAfter250Milliseconds() {
         val shutter = Throttle(SHUTTER_GAP_MS)
         assertEquals(listOf(true, false), listOf(5_000L, 5_250L).map { shutter.allow(it) })
     }
