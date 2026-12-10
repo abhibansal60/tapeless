@@ -11,7 +11,6 @@ import android.hardware.SensorManager
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
-import java.util.Locale
 
 /** Spirit level driven by the gravity sensor only. Call [start] and [stop] with visibility. */
 class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs), SensorEventListener {
@@ -44,9 +43,19 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         setBackgroundColor(ContextCompat.getColor(context, R.color.ink))
         setOnClickListener {
             zero = if (zero == null) raw else null
+            describe()
             invalidate()
         }
+        describe()
     }
+
+    // The reading is canvas text, so TalkBack gets it, and what a tap does, from the content description.
+    private fun describe() {
+        val d = levelDescription(raw, zero, context.getString(hint()))
+        if (d != contentDescription?.toString()) contentDescription = d
+    }
+
+    private fun hint() = if (zero == null) R.string.level_tap_zero else R.string.level_tap_clear
 
     fun start() {
         val sensor = gravitySensor ?: accelSensor ?: return
@@ -65,6 +74,7 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         }
         val (sx, sy) = toScreenAxes(g[0], g[1], display?.rotation ?: 0)
         raw = readLevel(sx, sy, g[2])
+        describe()
         invalidate()
     }
 
@@ -92,7 +102,7 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
                 val bx = (shown.x * k).coerceIn(-r, r)
                 val by = (shown.y * k).coerceIn(-r, r)
                 canvas.drawCircle(cx + bx, cy - by, 22 * dp, fill)
-                canvas.drawText("X ${deg(shown.x)}   Y ${deg(shown.y)}", cx, cy + r + 72 * dp, big.apply { textSize = 28 * dp })
+                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = 28 * dp })
             }
             is LevelReading.Edge -> {
                 canvas.save()
@@ -103,15 +113,11 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
                 paint.strokeWidth = 1 * dp
                 paint.alpha = 90
                 canvas.drawLine(cx - r * 1.4f, cy, cx + r * 1.4f, cy, paint)
-                canvas.drawText(deg(shown.angle), cx, cy + r + 72 * dp, big.apply { textSize = 48 * dp })
+                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = 48 * dp })
             }
         }
-        val hint = context.getString(if (zero == null) R.string.level_tap_zero else R.string.level_tap_clear)
-        canvas.drawText(hint, cx, height - 32 * dp, small)
+        canvas.drawText(context.getString(hint()), cx, height - 32 * dp, small)
     }
-
-    // Adding 0f turns a rounded -0.0 into 0.0, so a level surface never reads "-0.0°".
-    private fun deg(v: Float) = String.format(Locale.ROOT, "%.1f°", Math.round(v * 10) / 10f + 0f).replace('.', decimalSeparator())
 
     private companion object {
         const val ALPHA = 0.15f

@@ -1,5 +1,6 @@
 package dev.abhibansal.tapeless
 
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -38,6 +39,20 @@ fun LevelReading.isLevel(): Boolean = when (this) {
     is LevelReading.Flat -> abs(x) <= LEVEL_TOLERANCE && abs(y) <= LEVEL_TOLERANCE
     is LevelReading.Edge -> abs(angle) <= LEVEL_TOLERANCE
 }
+
+/** The reading as the level shows it: "X 0.3°   Y -1.2°" lying flat, "2.4°" on an edge. */
+fun LevelReading.text(locale: Locale = Locale.getDefault()): String = when (this) {
+    is LevelReading.Flat -> "X ${degrees(x, locale)}   Y ${degrees(y, locale)}"
+    is LevelReading.Edge -> degrees(angle, locale)
+}
+
+/** What TalkBack reads for the level: the shown reading (after any zero), then the tap hint. */
+fun levelDescription(raw: LevelReading, zero: LevelReading?, hint: String, locale: Locale = Locale.getDefault()): String =
+    "${raw.relativeTo(zero).text(locale)}. $hint"
+
+// Adding 0f turns a rounded -0.0 into 0.0, so a level surface never reads "-0.0°".
+private fun degrees(v: Float, locale: Locale) =
+    String.format(Locale.ROOT, "%.1f°", Math.round(v * 10) / 10f + 0f).replace('.', decimalSeparator(locale))
 
 private fun deg(rad: Float) = Math.toDegrees(rad.toDouble()).toFloat()
 
