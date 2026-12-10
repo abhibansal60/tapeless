@@ -23,6 +23,10 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     private var y = 0f
     private var z = 0f
     val anchors = mutableListOf<FakeAnchor>()
+    /** False: the aimed spot is on the plane but outside its detected outline. */
+    var inOutline = true
+    /** False: the hit test finds nothing, as on a shiny tile for a frame or two. */
+    var hits = true
     var onClose: () -> Unit = {}
 
     fun aimAt(x: Float, y: Float) {
@@ -62,7 +66,9 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     }
 
     private val surface = object : Plane() {
-        override fun isPoseInPolygon(pose: Pose) = true
+        override fun isPoseInPolygon(pose: Pose) = inOutline
+        override fun getTrackingState() = TrackingState.TRACKING
+        override fun getSubsumedBy(): Plane? = null
     }
 
     private val light = object : LightEstimate() {
@@ -76,7 +82,7 @@ class FakeArWorld(private val width: Int, private val height: Int) {
         override fun getTimestamp() = 0L // no camera image, so the background draws nothing
 
         // The renderer only hit-tests the screen centre.
-        override fun hitTest(xPx: Float, yPx: Float): List<HitResult> = listOf(
+        override fun hitTest(xPx: Float, yPx: Float): List<HitResult> = if (!hits) emptyList() else listOf(
             object : HitResult() {
                 private val at = pose(x, y, z - 1f)
                 override fun getHitPose() = at

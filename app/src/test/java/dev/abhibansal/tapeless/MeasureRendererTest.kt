@@ -103,10 +103,55 @@ class MeasureRendererTest {
     @Test fun eachPlacementTicksOnce() {
         placeAt(0f, 0f)
         frame() // the reticle now sits on the new point
-        assertEquals(1, ui.haptics)
+        assertEquals(listOf(Haptic.PLACE), ui.haptics)
         placeAt(0.3f, 0f)
         frame()
-        assertEquals(2, ui.haptics)
+        assertEquals(listOf(Haptic.PLACE, Haptic.PLACE), ui.haptics)
+    }
+
+    @Test fun findingASurfaceAndSnappingToAPointEachTick() {
+        world.hits = false
+        frame()
+        assertEquals(emptyList<Haptic>(), ui.haptics)
+        world.hits = true
+        frame()
+        assertEquals(listOf(Haptic.SURFACE), ui.haptics)
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        world.aimAt(0.15f, 0f) // between the points, on the bare surface
+        frame()
+        ui.haptics.clear()
+        world.aimAt(0.01f, 0f) // inside the snap of the first point
+        frame()
+        frame()
+        assertEquals(listOf(Haptic.SNAP), ui.haptics)
+    }
+
+    @Test fun theFarCornerOfATileOutsideTheDetectedOutlineStillPlaces() {
+        placeAt(0f, 0f)
+        world.inOutline = false
+        world.aimAt(0.3f, 0f)
+        assertTrue(frame().canPlace)
+        assertEquals(listOf("30 cm"), place().lengths)
+    }
+
+    @Test fun aBriefMissKeepsPlusOnThenGivesUp() {
+        placeAt(0f, 0f)
+        world.aimAt(0.3f, 0f)
+        frame()
+        world.hits = false
+        repeat(HOLD_FRAMES) { assertTrue("frame $it", frame().canPlace) }
+        val lost = frame()
+        assertFalse(lost.canPlace)
+        assertEquals(Coaching.FIND_SURFACE, lost.coaching)
+        assertEquals(1, place().dots.size)
+    }
+
+    @Test fun aHeldTargetDoesNotOutliveUndo() {
+        placeAt(0f, 0f)
+        world.hits = false
+        renderer.undo()
+        assertEquals(0, place().dots.size)
     }
 
     // Measuring a room: place a point, walk on with the phone aimed ahead, and the first point ends up behind the camera.
@@ -170,14 +215,14 @@ class MeasureRendererTest {
 
     private class Screen : MeasureListener {
         var shown = OverlayFrame()
-        var haptics = 0
+        val haptics = mutableListOf<Haptic>()
 
         override fun onFrame(frame: OverlayFrame) {
             shown = frame
         }
 
-        override fun onHaptic() {
-            haptics++
+        override fun onHaptic(kind: Haptic) {
+            haptics += kind
         }
 
         override fun onError(error: Throwable) = throw AssertionError(error)
@@ -188,5 +233,6 @@ class MeasureRendererTest {
         // At 1 m with this camera, 1 cm is 10 px and the 40 dp snap (density 1) is 4 cm.
         const val WIDTH = 1000
         const val HEIGHT = 2000
+        const val HOLD_FRAMES = 15 // MeasureRenderer.HOLD_FRAMES
     }
 }

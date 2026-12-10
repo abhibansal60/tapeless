@@ -319,9 +319,14 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         }
         shownCoaching = c // setText on this wrap_content view re-lays out the screen, so skip repeats
         enable(placeButton, f.canPlace)
-        enable(undoButton, f.canUndo)
-        enable(clearButton, f.canClear)
-        enable(finishButton, f.canFinish)
+        // Like a tape measure: tools appear once there is something to undo, clear or finish.
+        show(undoButton, f.canUndo)
+        show(clearButton, f.canClear)
+        show(finishButton, f.canFinish)
+    }
+
+    private fun show(v: View, on: Boolean) {
+        v.visibility = if (on) View.VISIBLE else View.INVISIBLE // INVISIBLE keeps + centred
     }
 
     private fun enable(v: View, on: Boolean) {
@@ -329,8 +334,14 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         v.alpha = if (on) 1f else 0.4f
     }
 
-    override fun onHaptic() {
-        runOnUiThread { glView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
+    override fun onHaptic(kind: Haptic) {
+        val effect = when (kind) {
+            Haptic.SURFACE -> HapticFeedbackConstants.CLOCK_TICK
+            Haptic.SNAP -> HapticFeedbackConstants.CONTEXT_CLICK
+            Haptic.PLACE ->
+                if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.VIRTUAL_KEY
+        }
+        runOnUiThread { glView.performHapticFeedback(effect) }
     }
 
     override fun onError(error: Throwable) {

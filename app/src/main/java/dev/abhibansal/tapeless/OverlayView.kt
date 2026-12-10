@@ -24,7 +24,7 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     var onCopyLabel: ((String) -> Unit)? = null
 
     /** Lines, labels and the snapped reticle; also burned into saved photos. */
-    var lineColor = LineColor.PINK
+    var lineColor = LineColor.WHITE
         set(value) {
             field = value
             invalidate()

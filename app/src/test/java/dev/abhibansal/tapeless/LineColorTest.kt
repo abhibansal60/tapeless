@@ -12,7 +12,7 @@ class LineColorTest {
     }
 
     @Test fun missingOrUnknownFallsBackToBrandPink() {
-        for (saved in listOf(null, "", "PURPLE")) assertEquals(LineColor.PINK, LineColor.fromPref(saved))
+        for (saved in listOf(null, "", "PURPLE")) assertEquals(LineColor.WHITE, LineColor.fromPref(saved))
         assertEquals(0xFFFF2D87.toInt(), LineColor.PINK.argb)
     }
 
