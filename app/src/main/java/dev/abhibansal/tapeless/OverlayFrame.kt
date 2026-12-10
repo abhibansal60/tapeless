@@ -20,4 +20,4 @@ data class OverlayFrame(
     data class Reticle(val x: Float, val y: Float, val ok: Boolean, val snapped: Boolean)
 }
 
-enum class Coaching { FIND_SURFACE, LOW_LIGHT, TOO_FAST, NO_DETAIL }
+enum class Coaching { FIND_SURFACE, LOW_LIGHT, TOO_FAST, NO_DETAIL, FIND_LAST_POINT }

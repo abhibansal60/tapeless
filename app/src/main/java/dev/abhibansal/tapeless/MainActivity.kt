@@ -33,6 +33,7 @@ import android.os.Bundle
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.ar.core.ArCoreApk
 import com.google.ar.core.exceptions.CameraNotAvailableException
 import com.google.ar.core.exceptions.UnavailableApkTooOldException
@@ -77,7 +78,15 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     private val storagePermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val shot = pendingShot
         pendingShot = null
-        if (granted && shot != null) save(shot) else toast(R.string.storage_denied)
+        if (granted && shot != null) {
+            save(shot)
+        } else {
+            // Once the user picks "don't ask again", Android denies at once with no dialog; Settings is the only way back.
+            Snackbar.make(measureContainer, R.string.storage_denied, Snackbar.LENGTH_LONG)
+                .setAnchorView(R.id.controls)
+                .setAction(R.string.open_settings) { openAppSettings() }
+                .show()
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -107,7 +116,12 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         placeButton = findViewById(R.id.placeButton)
         finishButton = findViewById(R.id.finishButton)
 
-        renderer = MeasureRenderer(applicationContext, { glView.display?.rotation ?: Surface.ROTATION_0 }, this)
+        renderer = MeasureRenderer(
+            resources.displayMetrics.density,
+            { newArSession(applicationContext) },
+            { glView.display?.rotation ?: Surface.ROTATION_0 },
+            this,
+        )
         glView.setEGLContextClientVersion(2)
         glView.preserveEGLContextOnPause = true
         glView.setRenderer(renderer)
@@ -274,6 +288,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                     Coaching.LOW_LIGHT -> R.string.coach_light
                     Coaching.TOO_FAST -> R.string.coach_fast
                     Coaching.NO_DETAIL -> R.string.coach_detail
+                    Coaching.FIND_LAST_POINT -> R.string.coach_last_point
                 },
             )
         }

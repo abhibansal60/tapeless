@@ -16,6 +16,7 @@
     <string name="coach_light">Trop sombre. Allumez une lumière ou allez dans un endroit plus lumineux</string>
     <string name="coach_fast">Vous bougez trop vite. Ralentissez</string>
     <string name="coach_detail">Cette surface est trop lisse. Visez quelque chose avec de la texture ou des bords</string>
+    <string name="coach_last_point">Pointez de nouveau votre téléphone vers le dernier point</string>
     <string name="camera_denied">Tapeless a besoin de l\'appareil photo pour mesurer</string>
     <string name="open_settings">Ouvrir les paramètres</string>
     <string name="try_again">Réessayer</string>

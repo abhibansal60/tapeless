@@ -38,7 +38,7 @@ The app has two modes in a bottom bar, **Measure** and **Level**. It has no sett
 - The reticle snaps to any placed point within 40 dp on screen. Placing on a snapped point reuses that point, so chains can close a loop or start from an earlier point. Edge snapping is v1.1.
 - **Undo** removes the last point placed. **Clear** removes everything. A long press on a length label copies its value.
 - A light haptic tick plays when a point is placed and when the reticle snaps.
-- A coaching message shows at start and whenever tracking is lost: "Move your phone slowly to find a surface", or a specific hint for low light, fast motion or a plain surface.
+- A coaching message shows at start and whenever tracking is lost: "Move your phone slowly to find a surface", or a specific hint for low light, fast motion or a plain surface. While the last placed point has lost tracking, it says "Point back at your last point" and + is disabled.
 - A "Low accuracy" chip shows when the reticle's surface point is over 3 m from the phone or the scene is dark.
 - **Shutter** captures the camera image with the overlay. It saves to `Pictures/Tapeless` through MediaStore and opens the share sheet.
 - If the camera permission is denied, the Measure tab shows "Tapeless needs the camera to measure" with an Open settings button. Level still works. If the user declines the ARCore install or update, the Measure tab says so with a Try again button.
