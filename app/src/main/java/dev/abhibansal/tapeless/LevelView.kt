@@ -63,7 +63,8 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         } else {
             for (i in 0..2) g[i] += ALPHA * (e.values[i] - g[i]) // low-pass
         }
-        raw = readLevel(g[0], g[1], g[2])
+        val (sx, sy) = toScreenAxes(g[0], g[1], display?.rotation ?: 0)
+        raw = readLevel(sx, sy, g[2])
         invalidate()
     }
 

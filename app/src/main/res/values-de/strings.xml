@@ -20,8 +20,8 @@
     <string name="open_settings">Einstellungen öffnen</string>
     <string name="try_again">Erneut versuchen</string>
     <string name="ar_unsupported">Dieses Handy unterstützt kein AR-Messen</string>
-    <string name="ar_install">Tapeless braucht Google Play Services für AR zum Messen</string>
-    <string name="ar_update">Aktualisiere Google Play Services für AR, um zu messen</string>
+    <string name="ar_install">Tapeless braucht zum Messen die Google Play-Dienste für AR</string>
+    <string name="ar_update">Aktualisiere die Google Play-Dienste für AR, um zu messen</string>
     <string name="camera_busy">Die Kamera wird gerade von einer anderen App verwendet</string>
     <string name="ar_error">AR konnte nicht gestartet werden. Schließe die App und versuche es erneut</string>
     <string name="copied">Kopiert</string>

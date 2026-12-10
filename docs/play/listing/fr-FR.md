@@ -2,7 +2,7 @@
 
 **Title** (24): Tapeless: Mètre Ruban AR
 
-**Short description** (70): Mètre ruban et règle en RA. Sans pub ni compte, fonctionne hors ligne.
+**Short description** (79): Mètre ruban et règle gratuits en RA. Sans pub ni compte, fonctionne hors ligne.
 
 **Full description**
 
@@ -21,6 +21,6 @@ Fonctions
 Bon à savoir
 Les mesures en réalité augmentée sont des estimations. Comptez environ 1 à 2 cm d’erreur à 1 m, davantage à plus grande distance ou en lumière faible. Pour couper du bois ou acheter un canapé, vérifiez avec un vrai mètre ruban.
 
-Tapeless nécessite un téléphone compatible avec Google Play Services pour la RA (ARCore).
+Tapeless nécessite un téléphone compatible avec les Services Google Play pour la RA (ARCore).
 
 Open source (MIT) : github.com/abhibansal60/tapeless

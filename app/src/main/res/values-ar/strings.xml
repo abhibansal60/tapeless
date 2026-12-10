@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tab_measure">قياس</string>
-    <string name="tab_level">ميزان</string>
+    <string name="tab_level">ميزان مائي</string>
     <string name="unit_cm">سم</string>
     <string name="unit_in">بوصة</string>
     <string name="about">حول</string>
@@ -20,8 +20,8 @@
     <string name="open_settings">فتح الإعدادات</string>
     <string name="try_again">إعادة المحاولة</string>
     <string name="ar_unsupported">هذا الهاتف لا يدعم القياس بالواقع المعزز</string>
-    <string name="ar_install">يحتاج Tapeless إلى خدمات Google Play للواقع المعزز للقياس</string>
-    <string name="ar_update">حدّث خدمات Google Play للواقع المعزز للقياس</string>
+    <string name="ar_install">للقياس، يحتاج Tapeless إلى خدمات Google Play لـ AR</string>
+    <string name="ar_update">للقياس، حدّث خدمات Google Play لـ AR</string>
     <string name="camera_busy">الكاميرا قيد الاستخدام في تطبيق آخر</string>
     <string name="ar_error">تعذّر بدء الواقع المعزز. أغلق التطبيق وحاول مرة أخرى</string>
     <string name="copied">تم النسخ</string>
@@ -29,7 +29,7 @@
     <string name="level_tap_clear">تم ضبط الصفر. اضغط مرة أخرى للمسح</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">الإصدار %1$s\nرخصة MIT</string>
-    <string name="arcore_notice">يعمل هذا التطبيق على <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">خدمات Google Play للواقع المعزّز</a> (ARCore) التي تقدّمها Google وتخضع <a href="https://policies.google.com/privacy">لسياسة خصوصية Google</a>.</string>
+    <string name="arcore_notice">يعمل هذا التطبيق على <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">خدمات Google Play لـ AR</a> (ARCore) التي تقدّمها Google وتخضع <a href="https://policies.google.com/privacy">لسياسة خصوصية Google</a>.</string>
     <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">سياسة الخصوصية</a></string>
     <string name="about_source">الشيفرة المصدرية على GitHub</string>
     <string name="close">إغلاق</string>

@@ -1,6 +1,8 @@
 package dev.abhibansal.tapeless
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ChainsTest {
@@ -51,5 +53,18 @@ class ChainsTest {
     @Test fun undoOnEmptyAndClear() {
         assertEquals(emptyList<List<String>>(), chains("undo").all)
         assertEquals(emptyList<List<String>>(), chains("a", "b", "finish", "c", "clear").all)
+    }
+
+    // Regression: the first point of every chain was refused (null !== null), so + never placed anything.
+    @Test fun aNewSurfacePointCanAlwaysBePlaced() {
+        assertTrue(chains().canPlace(null))
+        assertTrue(chains("a", "b", "finish").canPlace(null))
+        assertTrue(chains("a").canPlace(null))
+    }
+
+    @Test fun snappingOnlyRefusesThePointJustPlaced() {
+        assertFalse(chains("a", "b").canPlace("b"))
+        assertTrue(chains("a", "b").canPlace("a")) // closing a loop
+        assertTrue(chains("a", "b", "finish").canPlace("b")) // starting a new chain from an old point
     }
 }

@@ -14,8 +14,8 @@
     <string name="total">कुल %1$s</string>
     <string name="coach_find">सतह ढूँढने के लिए फ़ोन को धीरे-धीरे घुमाएँ</string>
     <string name="coach_light">बहुत अँधेरा है। रोशनी जलाएँ या किसी रोशन जगह पर जाएँ</string>
-    <string name="coach_fast">फ़ोन बहुत तेज़ चल रहा है। धीरे चलाएँ</string>
-    <string name="coach_detail">यह सतह बहुत सपाट है। बनावट या किनारों वाली चीज़ की ओर करें</string>
+    <string name="coach_fast">फ़ोन बहुत तेज़ी से घूम रहा है। धीरे घुमाएँ</string>
+    <string name="coach_detail">यह सतह बहुत सादी है। बनावट या किनारों वाली किसी चीज़ की ओर कैमरा करें</string>
     <string name="camera_denied">नापने के लिए Tapeless को कैमरे की ज़रूरत है</string>
     <string name="open_settings">सेटिंग खोलें</string>
     <string name="try_again">फिर से कोशिश करें</string>
@@ -29,7 +29,7 @@
     <string name="level_tap_clear">शून्य हो गया। हटाने के लिए फिर टैप करें</string>
     <string name="about_title">Tapeless</string>
     <string name="about_body">संस्करण %1$s\nMIT लाइसेंस</string>
-    <string name="arcore_notice">यह ऐप्लिकेशन <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">AR के लिए Google Play सेवाएं</a> (ARCore) पर चलता है, जो Google द्वारा दी जाती हैं और <a href="https://policies.google.com/privacy">Google निजता नीति</a> के तहत आती हैं।</string>
+    <string name="arcore_notice">यह ऐप्लिकेशन <a href="https://play.google.com/store/apps/details?id=com.google.ar.core">Google Play Services for AR</a> (ARCore) पर चलता है, जो Google द्वारा दी जाती हैं और <a href="https://policies.google.com/privacy">Google निजता नीति</a> के तहत आती हैं।</string>
     <string name="privacy_policy"><a href="https://abhibansal.dev/tapeless/privacy">निजता नीति</a></string>
     <string name="about_source">GitHub पर सोर्स कोड</string>
     <string name="close">बंद करें</string>

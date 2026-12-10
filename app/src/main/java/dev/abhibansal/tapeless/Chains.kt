@@ -16,5 +16,8 @@ data class Chains<P>(val done: List<List<P>> = emptyList(), val active: List<P> 
 
     fun clear() = Chains<P>()
 
+    /** A new surface point ([existing] null) or any earlier point except the one just placed. */
+    fun canPlace(existing: P?) = existing == null || existing != active.lastOrNull()
+
     val all: List<List<P>> get() = if (active.isEmpty()) done else done + listOf(active)
 }

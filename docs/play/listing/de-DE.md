@@ -2,7 +2,7 @@
 
 **Title** (29): Tapeless: Maßband & Lineal AR
 
-**Short description** (71): AR-Maßband und Lineal. Keine Werbung, kein Konto, funktioniert offline.
+**Short description** (76): Kostenloses AR-Maßband und Lineal. Keine Werbung, kein Konto, läuft offline.
 
 **Full description**
 
@@ -19,7 +19,7 @@ Das kann Tapeless
 • Screenshot einer Messung machen und mit einem Tipp teilen
 
 Gut zu wissen
-AR-Messungen sind Schätzungen. Rechnen Sie bei 1 m mit etwa 1–2 cm Abweichung, bei größeren Entfernungen oder wenig Licht mit mehr. Zum Zuschneiden von Holz oder vor dem Sofakauf bitte mit einem echten Maßband nachmessen.
+AR-Messungen sind Schätzungen. Bei 1 m ist mit etwa 1–2 cm Abweichung zu rechnen, bei größeren Entfernungen oder wenig Licht mit mehr. Zum Zuschneiden von Holz oder vor dem Sofakauf bitte mit einem echten Maßband nachmessen.
 
 Tapeless braucht ein Handy, das Google Play-Dienste für AR (ARCore) unterstützt.
 

@@ -1,8 +1,8 @@
 # Vietnamese (vi)
 
-**Title** (25): Tapeless: Thước Dây AR Đo
+**Title** (25): Tapeless: Thước Dây Đo AR
 
-**Short description** (77): Thước dây và thước kẻ AR. Không quảng cáo, không tài khoản, dùng ngoại tuyến.
+**Short description** (80): Thước dây, thước kẻ AR miễn phí. Không quảng cáo, không tài khoản, dùng offline.
 
 **Full description**
 
@@ -21,6 +21,6 @@ Tính năng
 Cần biết
 Số đo AR chỉ là ước tính. Sai số khoảng 1–2 cm ở khoảng cách 1 m, lớn hơn khi đo xa hoặc thiếu sáng. Trước khi cắt gỗ hay đặt mua sofa, hãy kiểm tra lại bằng thước dây thật.
 
-Tapeless cần điện thoại hỗ trợ Google Play Services cho AR (ARCore).
+Tapeless cần điện thoại hỗ trợ Dịch vụ Google Play cho AR (ARCore).
 
 Mã nguồn mở (MIT): github.com/abhibansal60/tapeless

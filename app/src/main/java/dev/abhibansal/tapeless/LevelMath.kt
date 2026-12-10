@@ -42,3 +42,14 @@ fun LevelReading.isLevel(): Boolean = when (this) {
 private fun deg(rad: Float) = Math.toDegrees(rad.toDouble()).toFloat()
 
 private fun wrap90(a: Float) = a - (a / 90f).roundToInt() * 90f
+
+/**
+ * Gravity x/y in the screen's axes. [quarterTurns] is Display.getRotation() (0..3): portrait-locked Tapeless
+ * still runs rotated on tablets whose natural orientation is landscape, where device x is not screen x.
+ */
+fun toScreenAxes(gx: Float, gy: Float, quarterTurns: Int): Pair<Float, Float> = when (quarterTurns and 3) {
+    1 -> -gy to gx
+    2 -> -gx to -gy
+    3 -> gy to -gx
+    else -> gx to gy
+}

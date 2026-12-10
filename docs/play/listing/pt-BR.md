@@ -2,7 +2,7 @@
 
 **Title** (26): Tapeless: Régua e Trena AR
 
-**Short description** (63): Trena e régua em RA. Sem anúncios, sem conta, funciona offline.
+**Short description** (70): Trena e régua grátis em RA. Sem anúncios, sem conta, funciona offline.
 
 **Full description**
 
@@ -19,7 +19,7 @@ O que ele faz
 • Tire print e compartilhe uma medição em um toque
 
 Bom saber
-Medidas em RA são estimativas. Espere um erro de 1 a 2 cm a 1 m, e mais em distâncias longas ou com pouca luz. Para cortar madeira ou comprar um sofá, confira com uma trena de verdade.
+Medidas em RA são estimativas. A margem de erro é de cerca de 1 a 2 cm a 1 m, e maior em distâncias longas ou com pouca luz. Para cortar madeira ou comprar um sofá, confira com uma trena de verdade.
 
 O Tapeless precisa de um celular compatível com o Google Play Services para RA (ARCore).
 
