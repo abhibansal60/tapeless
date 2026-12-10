@@ -7,6 +7,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /**
  * Runs the real frame loop against [FakeArWorld] and checks what the user sees. Tapeless 1.0 shipped with + never
@@ -104,6 +106,20 @@ class MeasureRendererTest {
         placeAt(0.3f, 0f)
         frame()
         assertEquals(2, ui.haptics)
+    }
+
+    // ARCore's close() can take seconds, and onDestroy calls this on the UI thread.
+    @Test fun closeDoesNotWaitForTheSessionToClose() {
+        val release = CountDownLatch(1)
+        val closed = CountDownLatch(1)
+        world.onClose = {
+            release.await(5, TimeUnit.SECONDS)
+            closed.countDown()
+        }
+        renderer.close()
+        assertEquals(1L, closed.count)
+        release.countDown()
+        assertTrue(closed.await(5, TimeUnit.SECONDS))
     }
 
     private class Screen : MeasureListener {

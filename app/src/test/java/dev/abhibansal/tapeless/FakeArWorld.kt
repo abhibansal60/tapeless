@@ -21,6 +21,7 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     private var x = 0f
     private var y = 0f
     val anchors = mutableListOf<FakeAnchor>()
+    var onClose: () -> Unit = {}
 
     fun aimAt(x: Float, y: Float) {
         this.x = x
@@ -81,7 +82,7 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     val session: Session = object : Session() {
         override fun resume() = Unit
         override fun pause() = Unit
-        override fun close() = Unit
+        override fun close() = onClose()
         override fun setDisplayGeometry(rotation: Int, widthPx: Int, heightPx: Int) = Unit
         override fun setCameraTextureName(textureId: Int) = Unit
         override fun update(): Frame = frame

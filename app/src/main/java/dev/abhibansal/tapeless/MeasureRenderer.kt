@@ -105,12 +105,16 @@ class MeasureRenderer(
     fun place() { placeRequested = true }
     fun shot() { shotRequested = true }
 
-    /** Called from onDestroy after the GL thread has stopped, so nothing else touches the session. */
+    /**
+     * Called from onDestroy after the GL thread has paused for good, so nothing else touches the session. ARCore's
+     * close() can take seconds, so a new thread takes sole ownership of the session and closes it off the UI thread.
+     */
     fun close() {
         running = false
-        session?.close()
+        val s = session
         session = null
         chains = Chains()
+        if (s != null) Thread { s.close() }.start()
     }
 
     private fun setChains(next: Chains<Anchor>) {
