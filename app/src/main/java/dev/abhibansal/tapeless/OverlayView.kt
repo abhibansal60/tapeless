@@ -109,8 +109,8 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
             canvas.drawCircle(d.x, d.y, 7 * dp, dotRing)
             canvas.drawCircle(d.x, d.y, 5 * dp, dotFill)
         }
-        f.live?.let { drawLabel(canvas, (it.a.x + it.b.x) / 2, (it.a.y + it.b.y) / 2, it.label, null) }
-        for (s in f.segments) drawLabel(canvas, (s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2, s.label, hits)
+        f.live?.let { drawLabel(canvas, it.at.x, it.at.y, it.label, null) }
+        for (s in f.segments) drawLabel(canvas, s.at.x, s.at.y, s.label, hits)
         // 48 dp up keeps the pill clear of the 30 dp snapped reticle, which sits on the last point after each place.
         for (t in f.totals) drawLabel(canvas, t.at.x, t.at.y - 48 * dp, context.getString(R.string.total, t.text), hits, t.text)
     }
