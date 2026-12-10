@@ -8,6 +8,7 @@
     <string name="undo">元に戻す</string>
     <string name="clear">クリア</string>
     <string name="place_point">点を置く</string>
+    <string name="point_placed">点を置きました</string>
     <string name="finish">完了</string>
     <string name="shutter">写真を撮る</string>
     <string name="low_accuracy">精度が低い</string>

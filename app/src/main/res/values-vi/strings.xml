@@ -8,6 +8,7 @@
     <string name="undo">Hoàn tác</string>
     <string name="clear">Xóa</string>
     <string name="place_point">Đặt điểm</string>
+    <string name="point_placed">Đã đặt điểm</string>
     <string name="finish">Xong</string>
     <string name="shutter">Chụp ảnh</string>
     <string name="low_accuracy">Độ chính xác thấp</string>

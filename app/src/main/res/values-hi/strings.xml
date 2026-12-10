@@ -8,6 +8,7 @@
     <string name="undo">पूर्ववत करें</string>
     <string name="clear">हटाएँ</string>
     <string name="place_point">बिंदु लगाएँ</string>
+    <string name="point_placed">बिंदु लगाया गया</string>
     <string name="finish">पूरा करें</string>
     <string name="shutter">फ़ोटो लें</string>
     <string name="low_accuracy">कम सटीकता</string>

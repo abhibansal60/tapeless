@@ -251,6 +251,24 @@ class MeasureRendererTest {
         assertTrue("$p is off screen", p.x in 0f..WIDTH.toFloat() && p.y in 0f..HEIGHT.toFloat())
     }
 
+    // Lengths are canvas text, so TalkBack hears them only through these.
+    @Test fun talkBackCanReadEveryLengthOnScreen() {
+        assertNull(frame().spokenLengths { "Total $it" })
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        val f = placeAt(0.3f, 0.4f)
+        assertEquals("30 cm, 40 cm, Total 70 cm", f.spokenLengths { "Total $it" })
+    }
+
+    @Test fun eachPlacementIsAnnouncedOnce() {
+        val first = placeAt(0f, 0f)
+        assertTrue(first.placed)
+        assertNull(first.placedLength) // a chain's first point: "Point placed"
+        assertFalse(frame().placed)
+        assertEquals("30 cm", placeAt(0.3f, 0f).placedLength)
+        assertFalse(place().placed) // refused: the reticle sits on the point just placed
+    }
+
     // ARCore's close() can take seconds, and onDestroy calls this on the UI thread.
     @Test fun closeDoesNotWaitForTheSessionToClose() {
         val release = CountDownLatch(1)

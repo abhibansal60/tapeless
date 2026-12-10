@@ -8,6 +8,7 @@
     <string name="undo">تراجع</string>
     <string name="clear">مسح</string>
     <string name="place_point">ضع نقطة</string>
+    <string name="point_placed">تم وضع النقطة</string>
     <string name="finish">إنهاء</string>
     <string name="shutter">التقاط صورة</string>
     <string name="low_accuracy">دقة منخفضة</string>

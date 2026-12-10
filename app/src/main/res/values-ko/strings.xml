@@ -8,6 +8,7 @@
     <string name="undo">실행 취소</string>
     <string name="clear">지우기</string>
     <string name="place_point">점 찍기</string>
+    <string name="point_placed">점을 찍었습니다</string>
     <string name="finish">완료</string>
     <string name="shutter">사진 촬영</string>
     <string name="low_accuracy">정확도 낮음</string>

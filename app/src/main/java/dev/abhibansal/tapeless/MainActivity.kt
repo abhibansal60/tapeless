@@ -306,6 +306,8 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         chip.visibility = if (f.lowAccuracy) View.VISIBLE else View.GONE
         val c = f.coaching
         coaching.visibility = if (c == null) View.GONE else View.VISIBLE
+        // setText re-lays out this wrap_content view, and TalkBack speaks this live region on every setText, so only a
+        // new message sets it. The text stays while hidden, so a message that flickers off and back is not spoken again.
         if (c != null && c != shownCoaching) {
             coaching.setText(
                 when (c) {
@@ -316,8 +318,14 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                     Coaching.FIND_LAST_POINT -> R.string.coach_last_point
                 },
             )
+            shownCoaching = c
         }
-        shownCoaching = c // setText on this wrap_content view re-lays out the screen, so skip repeats
+        // Lengths are canvas text: TalkBack reads them from the overlay's description when it is touched.
+        val lengths = f.spokenLengths { getString(R.string.total, it) }
+        if (lengths != overlay.contentDescription?.toString()) overlay.contentDescription = lengths
+        // No view holds a new length's text to make a live region of, so announce each placement once.
+        @Suppress("DEPRECATION")
+        if (f.placed) overlay.announceForAccessibility(f.placedLength ?: getString(R.string.point_placed))
         enable(placeButton, f.canPlace)
         // Like a tape measure: tools appear once there is something to undo, clear or finish.
         show(undoButton, f.canUndo)

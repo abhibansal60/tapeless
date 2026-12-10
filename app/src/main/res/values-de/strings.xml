@@ -8,6 +8,7 @@
     <string name="undo">Rückgängig</string>
     <string name="clear">Löschen</string>
     <string name="place_point">Punkt setzen</string>
+    <string name="point_placed">Punkt gesetzt</string>
     <string name="finish">Fertig</string>
     <string name="shutter">Foto aufnehmen</string>
     <string name="low_accuracy">Geringe Genauigkeit</string>

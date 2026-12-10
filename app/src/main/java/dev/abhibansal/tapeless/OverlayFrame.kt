@@ -13,7 +13,14 @@ data class OverlayFrame(
     val canUndo: Boolean = false,
     val canClear: Boolean = false,
     val canFinish: Boolean = false,
+    /** A point was placed this frame; [placedLength] is the segment it completed, null for a chain's first point. */
+    val placed: Boolean = false,
+    val placedLength: String? = null,
 ) {
+    /** Every length on screen for TalkBack, totals worded by [total] ("Total %1$s"); null when nothing is measured. */
+    fun spokenLengths(total: (String) -> String): String? =
+        (segments.map { it.label } + totals.map { total(it.text) }).joinToString(", ").ifEmpty { null }
+
     data class Pt(val x: Float, val y: Float)
     /** [at] is where the length label goes: the middle, or the middle of the part on screen. */
     data class Segment(val a: Pt, val b: Pt, val label: String, val at: Pt = Pt((a.x + b.x) / 2, (a.y + b.y) / 2))
