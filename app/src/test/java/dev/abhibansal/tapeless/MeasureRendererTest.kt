@@ -38,6 +38,7 @@ class MeasureRendererTest {
     }
 
     private val OverlayFrame.lengths get() = segments.map { it.label }
+    private val sep = decimalSeparator() // lengths follow the machine's locale, e.g. "2,02 m" in German
 
     @Test fun plusPlacesTheFirstPoint() {
         assertTrue(frame().canPlace)
@@ -114,12 +115,23 @@ class MeasureRendererTest {
         world.aimAt(0f, 0f)
         world.walkTo(-2f) // 1 m past the first point; the surface ahead is now at z = -3
         val walking = frame()
-        assertEquals("2.02 m", walking.live?.label)
+        assertEquals("2${sep}02 m", walking.live?.label)
         assertOnScreen(walking.live!!.at)
 
         val placed = place()
-        assertEquals(listOf("2.02 m"), placed.lengths)
+        assertEquals(listOf("2${sep}02 m"), placed.lengths)
         assertOnScreen(placed.segments.single().at)
+    }
+
+    @Test fun aSegmentKeepsItsLengthWhenItsLaterPointIsBehind() {
+        world.walkTo(-3f)
+        placeAt(0f, 0f) // (0, 0, -4)
+        world.walkTo(0f)
+        placeAt(0.3f, 0f) // (0.3, 0, -1)
+        world.walkTo(-2f) // past the second point, facing the first
+        val s = frame().segments.single()
+        assertEquals("3${sep}01 m", s.label)
+        assertOnScreen(s.at)
     }
 
     @Test fun aSegmentWhollyBehindTheCameraIsNotDrawn() {
@@ -128,7 +140,7 @@ class MeasureRendererTest {
         world.walkTo(-2f)
         val f = frame()
         assertEquals(emptyList<String>(), f.lengths)
-        assertEquals("2.00 m", f.live?.label) // from the last point, behind, to the surface ahead
+        assertEquals("2${sep}00 m", f.live?.label) // from the last point, behind, to the surface ahead
     }
 
     @Test fun aSegmentFullyOnScreenIsLabelledAtItsMiddle() {
