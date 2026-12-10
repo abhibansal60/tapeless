@@ -22,6 +22,18 @@ import java.nio.ByteOrder
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 
+fun newArSession(context: Context): Session {
+    val s = Session(context)
+    val config = Config(s)
+    config.depthMode =
+        if (s.isDepthModeSupported(Config.DepthMode.AUTOMATIC)) Config.DepthMode.AUTOMATIC else Config.DepthMode.DISABLED
+    config.planeFindingMode = Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL
+    config.focusMode = Config.FocusMode.AUTO
+    config.lightEstimationMode = Config.LightEstimationMode.AMBIENT_INTENSITY
+    s.configure(config)
+    return s
+}
+
 /** Callbacks fire on the GL thread; the receiver must hop to the UI thread. */
 interface MeasureListener {
     fun onFrame(frame: OverlayFrame)
@@ -35,14 +47,14 @@ interface MeasureListener {
  * touched only on the GL thread (via GLSurfaceView.queueEvent from the UI thread).
  */
 class MeasureRenderer(
-    private val context: Context,
+    private val density: Float,
+    private val newSession: () -> Session,
     private val displayRotation: () -> Int,
     private val listener: MeasureListener,
 ) : GLSurfaceView.Renderer {
 
     @Volatile var units = UnitSystem.METRIC
 
-    private val density = context.resources.displayMetrics.density
     private val background = BackgroundRenderer()
     private var session: Session? = null
     private var running = false
@@ -65,7 +77,7 @@ class MeasureRenderer(
 
     fun start() {
         try {
-            val s = session ?: createSession().also { session = it }
+            val s = session ?: newSession().also { session = it }
             s.resume()
             // Taps queued while AR was off must not fire on the first frame back.
             placeRequested = false
@@ -99,18 +111,6 @@ class MeasureRenderer(
         session?.close()
         session = null
         chains = Chains()
-    }
-
-    private fun createSession(): Session {
-        val s = Session(context)
-        val config = Config(s)
-        config.depthMode =
-            if (s.isDepthModeSupported(Config.DepthMode.AUTOMATIC)) Config.DepthMode.AUTOMATIC else Config.DepthMode.DISABLED
-        config.planeFindingMode = Config.PlaneFindingMode.HORIZONTAL_AND_VERTICAL
-        config.focusMode = Config.FocusMode.AUTO
-        config.lightEstimationMode = Config.LightEstimationMode.AMBIENT_INTENSITY
-        s.configure(config)
-        return s
     }
 
     private fun setChains(next: Chains<Anchor>) {

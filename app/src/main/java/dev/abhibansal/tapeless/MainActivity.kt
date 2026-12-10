@@ -107,7 +107,12 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         placeButton = findViewById(R.id.placeButton)
         finishButton = findViewById(R.id.finishButton)
 
-        renderer = MeasureRenderer(applicationContext, { glView.display?.rotation ?: Surface.ROTATION_0 }, this)
+        renderer = MeasureRenderer(
+            resources.displayMetrics.density,
+            { newArSession(applicationContext) },
+            { glView.display?.rotation ?: Surface.ROTATION_0 },
+            this,
+        )
         glView.setEGLContextClientVersion(2)
         glView.preserveEGLContextOnPause = true
         glView.setRenderer(renderer)

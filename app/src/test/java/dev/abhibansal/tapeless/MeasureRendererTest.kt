@@ -1,0 +1,130 @@
+package dev.abhibansal.tapeless
+
+import android.graphics.Bitmap
+import com.google.ar.core.TrackingState
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Runs the real frame loop against [FakeArWorld] and checks what the user sees. Tapeless 1.0 shipped with + never
+ * placing a first point because no test reached this class, and the emulator can't place points.
+ */
+class MeasureRendererTest {
+    private val world = FakeArWorld(WIDTH, HEIGHT)
+    private val ui = Screen()
+    private val renderer = MeasureRenderer(1f, { world.session }, { 0 }, ui).apply {
+        onSurfaceChanged(null, WIDTH, HEIGHT)
+        start()
+    }
+
+    private fun frame(): OverlayFrame {
+        renderer.onDrawFrame(null)
+        return ui.shown
+    }
+
+    private fun place(): OverlayFrame {
+        renderer.place()
+        return frame()
+    }
+
+    private fun placeAt(x: Float, y: Float): OverlayFrame {
+        world.aimAt(x, y)
+        return place()
+    }
+
+    private val OverlayFrame.lengths get() = segments.map { it.label }
+
+    @Test fun plusPlacesTheFirstPoint() {
+        assertTrue(frame().canPlace)
+        val f = place()
+        assertEquals(1, f.dots.size)
+        assertTrue(f.canFinish)
+    }
+
+    @Test fun twoPointsThirtyCentimetresApartMeasure30cm() {
+        placeAt(0f, 0f)
+        assertEquals(listOf("30 cm"), placeAt(0.3f, 0f).lengths)
+    }
+
+    @Test fun finishEndsTheChainAndTheNextPointStartsANewOne() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        renderer.finish()
+        placeAt(0.3f, 0.2f) // joined to the last chain, this would add a 20 cm segment
+        assertEquals(listOf("30 cm", "40 cm"), placeAt(0.3f, 0.6f).lengths)
+    }
+
+    @Test fun placingOnAnEarlierPointClosesTheLoop() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        placeAt(0.3f, 0.4f)
+        world.aimAt(0.01f, 0.01f) // 14 px from the first point, inside the 40 dp snap
+        val aimed = frame()
+        assertTrue(aimed.reticle.snapped)
+        assertTrue(aimed.canPlace)
+        val closed = place()
+        assertEquals(listOf("30 cm", "40 cm", "50 cm"), closed.lengths)
+        assertEquals(3, closed.dots.size)
+    }
+
+    @Test fun theJustPlacedPointCannotBePlacedAgain() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        val onIt = frame()
+        assertTrue(onIt.reticle.snapped)
+        assertFalse(onIt.canPlace)
+        val after = place()
+        assertEquals(listOf("30 cm"), after.lengths)
+        assertEquals(2, after.dots.size)
+    }
+
+    @Test fun aPausedLastPointShowsCoachingAndDisablesPlus() {
+        placeAt(0f, 0f)
+        world.aimAt(0.3f, 0f)
+        world.anchors.last().state = TrackingState.PAUSED
+        val lost = frame()
+        assertEquals(Coaching.FIND_SURFACE, lost.coaching)
+        assertFalse(lost.canPlace)
+        assertNull(lost.live)
+        assertEquals(1, place().dots.size)
+
+        world.anchors.last().state = TrackingState.TRACKING
+        val back = frame()
+        assertNull(back.coaching)
+        assertEquals(listOf("30 cm"), place().lengths)
+    }
+
+    @Test fun eachPlacementTicksOnce() {
+        placeAt(0f, 0f)
+        frame() // the reticle now sits on the new point
+        assertEquals(1, ui.haptics)
+        placeAt(0.3f, 0f)
+        frame()
+        assertEquals(2, ui.haptics)
+    }
+
+    private class Screen : MeasureListener {
+        var shown = OverlayFrame()
+        var haptics = 0
+
+        override fun onFrame(frame: OverlayFrame) {
+            shown = frame
+        }
+
+        override fun onHaptic() {
+            haptics++
+        }
+
+        override fun onError(error: Throwable) = throw AssertionError(error)
+        override fun onShot(bitmap: Bitmap, frame: OverlayFrame) = Unit
+    }
+
+    private companion object {
+        // At 1 m with this camera, 1 cm is 10 px and the 40 dp snap (density 1) is 4 cm.
+        const val WIDTH = 1000
+        const val HEIGHT = 2000
+    }
+}
