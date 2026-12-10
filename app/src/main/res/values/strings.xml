@@ -36,4 +36,10 @@
     <string name="share_photo">Share photo</string>
     <string name="save_failed">Couldn\'t save the photo</string>
     <string name="storage_denied">Allow storage access to save photos</string>
+    <string name="line_color">Line color</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_white">White</string>
 </resources>

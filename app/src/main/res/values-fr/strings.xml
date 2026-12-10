@@ -36,4 +36,10 @@
     <string name="share_photo">Partager la photo</string>
     <string name="save_failed">Impossible d\'enregistrer la photo</string>
     <string name="storage_denied">Autorisez l\'accès au stockage pour enregistrer les photos</string>
+    <string name="line_color">Couleur des lignes</string>
+    <string name="color_pink">Rose</string>
+    <string name="color_green">Vert</string>
+    <string name="color_blue">Bleu</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_white">Blanc</string>
 </resources>

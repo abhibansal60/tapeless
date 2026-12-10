@@ -36,4 +36,10 @@
     <string name="share_photo">写真を共有</string>
     <string name="save_failed">写真を保存できませんでした</string>
     <string name="storage_denied">写真を保存するにはストレージへのアクセスを許可してください</string>
+    <string name="line_color">線の色</string>
+    <string name="color_pink">ピンク</string>
+    <string name="color_green">緑</string>
+    <string name="color_blue">水色</string>
+    <string name="color_orange">オレンジ</string>
+    <string name="color_white">白</string>
 </resources>

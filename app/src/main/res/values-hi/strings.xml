@@ -36,4 +36,10 @@
     <string name="share_photo">फ़ोटो शेयर करें</string>
     <string name="save_failed">फ़ोटो सेव नहीं हो सकी</string>
     <string name="storage_denied">फ़ोटो सेव करने के लिए स्टोरेज की अनुमति दें</string>
+    <string name="line_color">लाइन का रंग</string>
+    <string name="color_pink">गुलाबी</string>
+    <string name="color_green">हरा</string>
+    <string name="color_blue">नीला</string>
+    <string name="color_orange">नारंगी</string>
+    <string name="color_white">सफ़ेद</string>
 </resources>

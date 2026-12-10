@@ -36,4 +36,10 @@
     <string name="share_photo">Fotoğrafı paylaş</string>
     <string name="save_failed">Fotoğraf kaydedilemedi</string>
     <string name="storage_denied">Fotoğrafları kaydetmek için depolama erişimine izin verin</string>
+    <string name="line_color">Çizgi rengi</string>
+    <string name="color_pink">Pembe</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_blue">Mavi</string>
+    <string name="color_orange">Turuncu</string>
+    <string name="color_white">Beyaz</string>
 </resources>
