@@ -46,10 +46,6 @@ fun LevelReading.text(locale: Locale = Locale.getDefault()): String = when (this
     is LevelReading.Edge -> degrees(angle, locale)
 }
 
-/** What TalkBack reads for the level: the shown reading (after any zero), then the tap hint. */
-fun levelDescription(raw: LevelReading, zero: LevelReading?, hint: String, locale: Locale = Locale.getDefault()): String =
-    "${raw.relativeTo(zero).text(locale)}. $hint"
-
 // Adding 0f turns a rounded -0.0 into 0.0, so a level surface never reads "-0.0°".
 private fun degrees(v: Float, locale: Locale) =
     String.format(Locale.ROOT, "%.1f°", Math.round(v * 10) / 10f + 0f).replace('.', decimalSeparator(locale))

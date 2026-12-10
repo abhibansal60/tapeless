@@ -89,16 +89,11 @@ class LevelMathTest {
         assertEquals(2f to -1f, toScreenAxes(1f, 2f, 3))
     }
 
-    // LevelView draws its reading on a canvas, so without this TalkBack only says "Double-tap to activate".
-    @Test fun talkBackHearsTheShownReadingAndTheTapHint() {
-        val hint = "Tap to zero on this surface"
-        assertEquals("X 0.3°   Y -1.2°. $hint", levelDescription(Flat(0.31f, -1.24f), null, hint, Locale.ROOT))
-        assertEquals("2.4°. $hint", levelDescription(Edge(2.4f), null, hint, Locale.ROOT))
-    }
-
-    @Test fun talkBackHearsTheReadingAfterTheZero() {
-        val zeroed = levelDescription(Flat(1.5f, -0.5f), Flat(1.5f, -0.5f), "Zeroed. Tap again to clear", Locale.ROOT)
-        assertEquals("X 0.0°   Y 0.0°. Zeroed. Tap again to clear", zeroed)
+    // LevelView draws its reading on a canvas; TalkBack gets this text as the view's state.
+    @Test fun talkBackHearsTheShownReading() {
+        assertEquals("X 0.3°   Y -1.2°", Flat(0.31f, -1.24f).text(Locale.ROOT))
+        assertEquals("2.4°", Edge(2.4f).text(Locale.ROOT))
+        assertEquals("X 0.0°   Y 0.0°", Flat(1.5f, -0.5f).relativeTo(Flat(1.5f, -0.5f)).text(Locale.ROOT))
     }
 
     @Test fun readingUsesTheLocaleDecimalSeparatorAndNeverMinusZero() {

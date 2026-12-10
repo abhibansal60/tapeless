@@ -8,9 +8,11 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 
 /** Spirit level driven by the gravity sensor only. Call [start] and [stop] with visibility. */
 class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs), SensorEventListener {
@@ -23,6 +25,7 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     private var haveG = false
     private var zero: LevelReading? = null
     private var raw: LevelReading = LevelReading.Flat(0f, 0f)
+    private val spoken = Throttle(SPOKEN_GAP_MS)
 
     private val dp = resources.displayMetrics.density
     private val ok = ContextCompat.getColor(context, R.color.level_ok)
@@ -43,16 +46,19 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         setBackgroundColor(ContextCompat.getColor(context, R.color.ink))
         setOnClickListener {
             zero = if (zero == null) raw else null
-            describe()
+            describe(tapped = true)
             invalidate()
         }
-        describe()
+        describe(tapped = true)
     }
 
-    // The reading is canvas text, so TalkBack gets it, and what a tap does, from the content description.
-    private fun describe() {
-        val d = levelDescription(raw, zero, context.getString(hint()))
-        if (d != contentDescription?.toString()) contentDescription = d
+    /**
+     * The reading is canvas text. TalkBack reads the tap hint as the label and the reading as the state, and speaks
+     * every state change while the level has focus, so the reading updates at most once a second, not at sensor rate.
+     */
+    private fun describe(tapped: Boolean = false) {
+        if (tapped) contentDescription = context.getString(hint())
+        if (tapped || spoken.allow(SystemClock.uptimeMillis())) ViewCompat.setStateDescription(this, raw.relativeTo(zero).text())
     }
 
     private fun hint() = if (zero == null) R.string.level_tap_zero else R.string.level_tap_clear
@@ -121,5 +127,6 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
 
     private companion object {
         const val ALPHA = 0.15f
+        const val SPOKEN_GAP_MS = 1000L
     }
 }
