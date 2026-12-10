@@ -15,7 +15,8 @@ data class OverlayFrame(
     val canFinish: Boolean = false,
 ) {
     data class Pt(val x: Float, val y: Float)
-    data class Segment(val a: Pt, val b: Pt, val label: String)
+    /** [at] is where the length label goes: the middle, or the middle of the part on screen. */
+    data class Segment(val a: Pt, val b: Pt, val label: String, val at: Pt = Pt((a.x + b.x) / 2, (a.y + b.y) / 2))
     data class Label(val at: Pt, val text: String)
     data class Reticle(val x: Float, val y: Float, val ok: Boolean, val snapped: Boolean)
 }

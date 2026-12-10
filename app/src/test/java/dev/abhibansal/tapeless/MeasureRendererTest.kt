@@ -108,6 +108,39 @@ class MeasureRendererTest {
         assertEquals(2, ui.haptics)
     }
 
+    // Measuring a room: place a point, walk on with the phone aimed ahead, and the first point ends up behind the camera.
+    @Test fun aSegmentKeepsItsLengthAfterWalkingPastItsFirstPoint() {
+        placeAt(0.3f, 0f) // (0.3, 0, -1)
+        world.aimAt(0f, 0f)
+        world.walkTo(-2f) // 1 m past the first point; the surface ahead is now at z = -3
+        val walking = frame()
+        assertEquals("2.02 m", walking.live?.label)
+        assertOnScreen(walking.live!!.at)
+
+        val placed = place()
+        assertEquals(listOf("2.02 m"), placed.lengths)
+        assertOnScreen(placed.segments.single().at)
+    }
+
+    @Test fun aSegmentWhollyBehindTheCameraIsNotDrawn() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        world.walkTo(-2f)
+        val f = frame()
+        assertEquals(emptyList<String>(), f.lengths)
+        assertEquals("2.00 m", f.live?.label) // from the last point, behind, to the surface ahead
+    }
+
+    @Test fun aSegmentFullyOnScreenIsLabelledAtItsMiddle() {
+        placeAt(0f, 0f)
+        val s = placeAt(0.3f, 0f).segments.single()
+        assertEquals(OverlayFrame.Pt((s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2), s.at)
+    }
+
+    private fun assertOnScreen(p: OverlayFrame.Pt) {
+        assertTrue("$p is off screen", p.x in 0f..WIDTH.toFloat() && p.y in 0f..HEIGHT.toFloat())
+    }
+
     // ARCore's close() can take seconds, and onDestroy calls this on the UI thread.
     @Test fun closeDoesNotWaitForTheSessionToClose() {
         val release = CountDownLatch(1)

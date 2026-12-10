@@ -15,11 +15,13 @@ import com.google.ar.core.TrackingState
 /**
  * ARCore without the native library, for driving [MeasureRenderer] on the JVM. The camera looks straight down -z at
  * a flat surface 1 m away, and [aimAt] slides it sideways so the screen centre lands on the surface at (x, y).
+ * [walkTo] moves the camera along -z, and the surface it hits stays 1 m ahead, so earlier points can end up behind it.
  * ARCore's classes have protected no-arg constructors; every method the renderer calls is overridden here.
  */
 class FakeArWorld(private val width: Int, private val height: Int) {
     private var x = 0f
     private var y = 0f
+    private var z = 0f
     val anchors = mutableListOf<FakeAnchor>()
     var onClose: () -> Unit = {}
 
@@ -28,10 +30,14 @@ class FakeArWorld(private val width: Int, private val height: Int) {
         this.y = y
     }
 
+    fun walkTo(z: Float) {
+        this.z = z
+    }
+
     private val camera = object : Camera() {
         override fun getTrackingState() = TrackingState.TRACKING
         override fun getTrackingFailureReason() = TrackingFailureReason.NONE
-        override fun getPose() = pose(x, y, 0f)
+        override fun getPose() = pose(x, y, z)
 
         override fun getViewMatrix(m: FloatArray, o: Int) {
             m.fill(0f, o, o + 16)
@@ -41,6 +47,7 @@ class FakeArWorld(private val width: Int, private val height: Int) {
             m[o + 15] = 1f
             m[o + 12] = -x
             m[o + 13] = -y
+            m[o + 14] = -z
         }
 
         // 90 degree vertical field of view.
@@ -71,7 +78,7 @@ class FakeArWorld(private val width: Int, private val height: Int) {
         // The renderer only hit-tests the screen centre.
         override fun hitTest(xPx: Float, yPx: Float): List<HitResult> = listOf(
             object : HitResult() {
-                private val at = pose(x, y, -1f)
+                private val at = pose(x, y, z - 1f)
                 override fun getHitPose() = at
                 override fun getTrackable(): Trackable = surface
                 override fun createAnchor() = FakeAnchor(at).also { anchors += it }

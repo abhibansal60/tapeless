@@ -71,7 +71,8 @@ class MeasureRenderer(
     private val projM = FloatArray(16)
     private val vpM = FloatArray(16)
     private val tmpIn = FloatArray(4)
-    private val tmpOut = FloatArray(4)
+    private val clipA = FloatArray(4)
+    private val clipB = FloatArray(4)
 
     // ---- commands, called on the GL thread ----
 
@@ -157,7 +158,7 @@ class MeasureRenderer(
 
         val camera = frame.camera
         camera.getViewMatrix(viewM, 0)
-        camera.getProjectionMatrix(projM, 0, 0.05f, 100f)
+        camera.getProjectionMatrix(projM, 0, NEAR_M, 100f)
         Matrix.multiplyMM(vpM, 0, projM, 0, viewM, 0)
         val tracking = camera.trackingState == TrackingState.TRACKING
 
@@ -234,30 +235,20 @@ class MeasureRenderer(
         val totals = ArrayList<OverlayFrame.Label>()
         val dots = LinkedHashMap<Anchor, OverlayFrame.Pt?>()
         for (chain in chains.all) {
-            val pts = chain.map { a -> a.vec() to project(a.vec()) }
-            chain.forEachIndexed { i, a -> if (a !in dots) dots[a] = pts[i].second?.let { OverlayFrame.Pt(it.x, it.y) } }
-            for (i in 1 until pts.size) {
-                val (v0, p0) = pts[i - 1]
-                val (v1, p1) = pts[i]
-                // shortcut: a segment with an endpoint behind the camera is skipped, not clipped; clip if it flickers.
-                if (p0 != null && p1 != null) {
-                    segments += OverlayFrame.Segment(p0, p1, formatLength(v0.distanceTo(v1), system))
-                }
-            }
-            val last = pts.last().second
+            val pts = chain.map { it.vec() }
+            chain.forEachIndexed { i, a -> if (a !in dots) dots[a] = project(pts[i]) }
+            for (i in 1 until pts.size) segment(pts[i - 1], pts[i], system)?.let { segments += it }
+            val last = project(pts.last())
             if (pts.size >= 3 && last != null) {
-                totals += OverlayFrame.Label(last, formatLength(pathLength(pts.map { it.first }), system))
+                totals += OverlayFrame.Label(last, formatLength(pathLength(pts), system))
             }
         }
 
-        var live: OverlayFrame.Segment? = null
         val lastActive = chains.active.lastOrNull()
-        if (lastActive != null && target != null && target.anchor !== lastActive) {
-            val from = project(lastActive.vec())
-            val to = if (target.anchor != null) project(target.pos) else OverlayFrame.Pt(cx, cy)
-            if (from != null && to != null) {
-                live = OverlayFrame.Segment(from, to, formatLength(lastActive.vec().distanceTo(target.pos), system))
-            }
+        val live = if (lastActive != null && target != null && target.anchor !== lastActive) {
+            segment(lastActive.vec(), target.pos, system)
+        } else {
+            null
         }
 
         val reticleAt = if (target?.anchor != null) project(target.pos) ?: OverlayFrame.Pt(cx, cy) else OverlayFrame.Pt(cx, cy)
@@ -295,13 +286,64 @@ class MeasureRenderer(
         )
     }
 
-    /** World point to screen pixels, or null when behind the camera. */
+    /** World point to screen pixels, or null when behind the camera's near plane. */
     private fun project(p: Vec3): OverlayFrame.Pt? {
+        toClip(p, clipA)
+        return if (clipA[3] < NEAR_M) null else toScreen(clipA)
+    }
+
+    /**
+     * World segment to screen pixels, labelled with its length. A segment that crosses the near plane keeps the part in
+     * front of the camera, so measuring a room still shows the line and length after walking past its first point.
+     * Null when the whole segment is behind the camera.
+     */
+    private fun segment(p: Vec3, q: Vec3, system: UnitSystem): OverlayFrame.Segment? {
+        toClip(p, clipA)
+        toClip(q, clipB)
+        val wa = clipA[3]
+        val wb = clipB[3]
+        if (wa < NEAR_M && wb < NEAR_M) return null
+        // In clip space w is the depth in front of the camera, and it varies linearly along the segment.
+        if (wa < NEAR_M) moveToward(clipA, clipB, (NEAR_M - wa) / (wb - wa))
+        if (wb < NEAR_M) moveToward(clipB, clipA, (NEAR_M - wb) / (wa - wb))
+        val a = toScreen(clipA)
+        val b = toScreen(clipB)
+        return OverlayFrame.Segment(a, b, formatLength(p.distanceTo(q), system), visibleMiddle(a, b))
+    }
+
+    private fun toClip(p: Vec3, out: FloatArray) {
         tmpIn[0] = p.x; tmpIn[1] = p.y; tmpIn[2] = p.z; tmpIn[3] = 1f
-        Matrix.multiplyMV(tmpOut, 0, vpM, 0, tmpIn, 0)
-        val w = tmpOut[3]
-        if (w <= 1e-3f) return null
-        return OverlayFrame.Pt((tmpOut[0] / w + 1f) / 2f * width, (1f - tmpOut[1] / w) / 2f * height)
+        Matrix.multiplyMV(out, 0, vpM, 0, tmpIn, 0)
+    }
+
+    private fun toScreen(c: FloatArray) = OverlayFrame.Pt((c[0] / c[3] + 1f) / 2f * width, (1f - c[1] / c[3]) / 2f * height)
+
+    private fun moveToward(c: FloatArray, other: FloatArray, t: Float) {
+        for (i in 0..3) c[i] += t * (other[i] - c[i])
+    }
+
+    /** Middle of the part of a→b inside the screen (Liang–Barsky), so a label stays readable when one end is off it. */
+    private fun visibleMiddle(a: OverlayFrame.Pt, b: OverlayFrame.Pt): OverlayFrame.Pt {
+        val dx = b.x - a.x
+        val dy = b.y - a.y
+        var t0 = 0f
+        var t1 = 1f
+        // Each screen edge as p * t <= q.
+        fun edge(p: Float, q: Float) {
+            if (p == 0f) {
+                if (q < 0f) t1 = -1f // parallel to this edge and outside it
+            } else if (p < 0f) {
+                t0 = maxOf(t0, q / p)
+            } else {
+                t1 = minOf(t1, q / p)
+            }
+        }
+        edge(-dx, a.x)
+        edge(dx, width - a.x)
+        edge(-dy, a.y)
+        edge(dy, height - a.y)
+        val t = if (t0 <= t1) (t0 + t1) / 2f else 0.5f // wholly off screen: the label is too, wherever it goes
+        return OverlayFrame.Pt(a.x + t * dx, a.y + t * dy)
     }
 
     private fun Anchor.vec(): Vec3 = pose.let { Vec3(it.tx(), it.ty(), it.tz()) }
@@ -318,6 +360,7 @@ class MeasureRenderer(
 
     private companion object {
         const val SNAP_DP = 40f
+        const val NEAR_M = 0.05f
         const val LOW_ACCURACY_M = 3f
         const val DARK_INTENSITY = 0.1f
     }
