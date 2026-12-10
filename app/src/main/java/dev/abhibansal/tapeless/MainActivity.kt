@@ -342,19 +342,22 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
     /**
      * Lengths are canvas text. TalkBack reads them from the overlay's description when it is touched, and re-reads a
-     * focused view's description on every change, so it is refreshed only when the measurement changes. Each placement
-     * is announced once.
+     * focused view's description on every change, so while focused it is refreshed only when the measurement changes.
+     * Each placement is spoken once: by that re-read when the focused overlay's description changes, else announced.
      */
     private fun describeLengths(f: OverlayFrame) {
-        if (f.measurement != describedMeasurement) {
+        val focused = overlay.isAccessibilityFocused
+        val changed = f.measurement != describedMeasurement
+        if (changed || !focused) {
             describedMeasurement = f.measurement
-            overlay.contentDescription = f.spokenLengths { getString(R.string.total, it) }
+            // The place action makes the overlay a TalkBack stop, so it needs a name when nothing is drawn.
+            overlay.contentDescription = f.spokenLengths { getString(R.string.total, it) } ?: getString(R.string.tab_measure)
         }
-        if (f.placed) announce(f.placedLength ?: getString(R.string.point_placed))
+        if (f.placed && !(changed && focused)) announce(f.placedLength ?: getString(R.string.point_placed))
     }
 
-    // From the + button: TalkBack drops events from views not important for accessibility, which the overlay is
-    // until it has a description. No view holds this text to make a live region of.
+    // From the + button, which is clickable and so always important for accessibility; TalkBack drops events from
+    // views that are not. No view holds this text to make a live region of.
     @Suppress("DEPRECATION")
     private fun announce(text: CharSequence) = placeButton.announceForAccessibility(text)
 
