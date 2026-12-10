@@ -10,6 +10,7 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.SystemClock
 import android.util.AttributeSet
+import android.util.TypedValue
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -33,12 +34,15 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val big = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        textSize = 40 * dp
         typeface = Typeface.DEFAULT_BOLD
     }
+
+    // sp, so the readings and hint follow the system font size.
+    private val flatText = sp(28f)
+    private val edgeText = sp(48f)
     private val small = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        textSize = 14 * dp
+        textSize = sp(14f)
         color = 0xFFB0B4BA.toInt()
     }
 
@@ -108,7 +112,7 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
                 val bx = (shown.x * k).coerceIn(-r, r)
                 val by = (shown.y * k).coerceIn(-r, r)
                 canvas.drawCircle(cx + bx, cy - by, 22 * dp, fill)
-                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = 28 * dp })
+                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = flatText })
             }
             is LevelReading.Edge -> {
                 canvas.save()
@@ -119,11 +123,13 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
                 paint.strokeWidth = 1 * dp
                 paint.alpha = 90
                 canvas.drawLine(cx - r * 1.4f, cy, cx + r * 1.4f, cy, paint)
-                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = 48 * dp })
+                canvas.drawText(shown.text(), cx, cy + r + 72 * dp, big.apply { textSize = edgeText })
             }
         }
         canvas.drawText(context.getString(hint()), cx, height - 32 * dp, small)
     }
+
+    private fun sp(v: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, resources.displayMetrics)
 
     private companion object {
         const val ALPHA = 0.15f
