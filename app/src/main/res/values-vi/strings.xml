@@ -37,4 +37,10 @@
     <string name="share_photo">Chia sẻ ảnh</string>
     <string name="save_failed">Không thể lưu ảnh</string>
     <string name="storage_denied">Hãy cho phép truy cập bộ nhớ để lưu ảnh</string>
+    <string name="line_color">Màu đường đo</string>
+    <string name="color_pink">Hồng</string>
+    <string name="color_green">Xanh lá</string>
+    <string name="color_blue">Xanh dương</string>
+    <string name="color_orange">Cam</string>
+    <string name="color_white">Trắng</string>
 </resources>

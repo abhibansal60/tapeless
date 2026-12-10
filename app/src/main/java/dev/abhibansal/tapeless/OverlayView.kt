@@ -23,20 +23,25 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     /** Long press on a length label. */
     var onCopyLabel: ((String) -> Unit)? = null
 
+    /** Lines, labels and the snapped reticle; also burned into saved photos. */
+    var lineColor = LineColor.PINK
+        set(value) {
+            field = value
+            invalidate()
+        }
+
     private val dp = resources.displayMetrics.density
-    private val brand = ContextCompat.getColor(context, R.color.brand)
     private val ink = ContextCompat.getColor(context, R.color.ink)
 
     private val outline = stroke(ink, 7f).apply { alpha = 200 }
-    private val line = stroke(brand, 3.5f)
+    private val line = stroke(0, 3.5f)
     private val liveOutline = stroke(ink, 7f).apply { alpha = 150; pathEffect = DashPathEffect(floatArrayOf(18 * dp, 10 * dp), 0f) }
-    private val liveLine = stroke(brand, 3.5f).apply { pathEffect = DashPathEffect(floatArrayOf(18 * dp, 10 * dp), 0f) }
+    private val liveLine = stroke(0, 3.5f).apply { pathEffect = DashPathEffect(floatArrayOf(18 * dp, 10 * dp), 0f) }
     private val dotFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFFFFFF.toInt() }
     private val dotRing = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink; alpha = 200 }
-    private val pill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = brand }
+    private val pill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val pillEdge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink; alpha = 200 }
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFFFFFFFF.toInt()
         textSize = 14 * dp
         typeface = Typeface.DEFAULT_BOLD
         textAlign = Paint.Align.CENTER
@@ -90,6 +95,10 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
 
     /** Lines, dots and labels only; also used to burn the overlay into a saved photo. */
     fun drawScene(canvas: Canvas, f: OverlayFrame, hits: MutableList<Pair<RectF, String>>? = null) {
+        line.color = lineColor.argb
+        liveLine.color = lineColor.argb
+        pill.color = lineColor.argb
+        text.color = lineColor.labelText
         f.live?.let {
             canvas.drawLine(it.a.x, it.a.y, it.b.x, it.b.y, liveOutline)
             canvas.drawLine(it.a.x, it.a.y, it.b.x, it.b.y, liveLine)
@@ -118,7 +127,7 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
 
     private fun drawReticle(c: Canvas, r: OverlayFrame.Reticle) {
         val color = when {
-            r.snapped -> brand
+            r.snapped -> lineColor.argb
             r.ok -> 0xFFFFFFFF.toInt()
             else -> 0xFF9AA0A6.toInt()
         }

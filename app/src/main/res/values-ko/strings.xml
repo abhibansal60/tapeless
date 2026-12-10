@@ -37,4 +37,10 @@
     <string name="share_photo">사진 공유</string>
     <string name="save_failed">사진을 저장하지 못했습니다</string>
     <string name="storage_denied">사진을 저장하려면 저장소 접근을 허용하세요</string>
+    <string name="line_color">선 색상</string>
+    <string name="color_pink">분홍색</string>
+    <string name="color_green">초록색</string>
+    <string name="color_blue">하늘색</string>
+    <string name="color_orange">주황색</string>
+    <string name="color_white">흰색</string>
 </resources>

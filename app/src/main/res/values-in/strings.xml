@@ -37,4 +37,10 @@
     <string name="share_photo">Bagikan foto</string>
     <string name="save_failed">Tidak bisa menyimpan foto</string>
     <string name="storage_denied">Izinkan akses penyimpanan untuk menyimpan foto</string>
+    <string name="line_color">Warna garis</string>
+    <string name="color_pink">Merah muda</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_orange">Oranye</string>
+    <string name="color_white">Putih</string>
 </resources>

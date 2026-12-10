@@ -21,7 +21,8 @@ These decisions were agreed with Abhinav on 2026-12-08.
 
 ## Look
 
-- Brand colour is hot magenta `#FF2D87`. Lines and labels use it, with a dark outline under each line and white endpoint dots, so they show on wood, walls, floors and plants.
+- Brand colour is hot magenta `#FF2D87`. Lines and labels use it by default, with a dark outline under each line and white endpoint dots, so they show on wood, walls, floors and plants.
+- A swatch button next to the cm/in toggle opens a row of five line colours: pink `#FF2D87` (default), green `#8BFF3C`, blue `#2CD8FF`, orange `#FF8A1F` and white. The choice colours lines, labels, the snapped reticle and saved photos, and is remembered. The dark outline carries every colour on light surfaces; the four extra colours are bright enough to show on dark wood and floors, where the outline disappears. Labels use white text on pink and dark text on the others. There is no free colour picker, and no yellow, which is Apple's look.
 - Menus and controls use Material 3 with dynamic colour.
 - Icon: a magenta line between two white dots, with a magenta label pill, on `#16181D`.
 
@@ -57,7 +58,7 @@ The app has two modes in a bottom bar, **Measure** and **Level**. It has no sett
 
 ## Later (not v1)
 
-Auto-rectangle with area, person height, saved history, edge and corner snapping, dragging points, a colour picker for lines and labels (asked for on 2026-12-09; first candidate for 1.1).
+Auto-rectangle with area, person height, saved history, edge and corner snapping, dragging points.
 
 ## Release gate
 

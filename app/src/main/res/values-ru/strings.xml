@@ -37,4 +37,10 @@
     <string name="share_photo">Поделиться фото</string>
     <string name="save_failed">Не удалось сохранить фото</string>
     <string name="storage_denied">Разрешите доступ к хранилищу, чтобы сохранять фото</string>
+    <string name="line_color">Цвет линий</string>
+    <string name="color_pink">Розовый</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_blue">Голубой</string>
+    <string name="color_orange">Оранжевый</string>
+    <string name="color_white">Белый</string>
 </resources>

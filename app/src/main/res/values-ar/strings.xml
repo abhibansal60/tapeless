@@ -37,4 +37,10 @@
     <string name="share_photo">مشاركة الصورة</string>
     <string name="save_failed">تعذّر حفظ الصورة</string>
     <string name="storage_denied">اسمح بالوصول إلى التخزين لحفظ الصور</string>
+    <string name="line_color">لون الخطوط</string>
+    <string name="color_pink">وردي</string>
+    <string name="color_green">أخضر</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_orange">برتقالي</string>
+    <string name="color_white">أبيض</string>
 </resources>
