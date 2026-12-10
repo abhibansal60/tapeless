@@ -55,3 +55,16 @@ Session 2026-12-09 on maxi, Claude in Chrome, developer account "The Town Labs" 
 - Save > "Go to Publishing overview?" ("Your change has been saved.") > "Go to overview". 1 change: Production 1.1.0 "Start full rollout". Nothing else in the listing or App content changed.
 - "Submit 1 change for review" > "Send 1 change for review?" > "Send changes for review". Status: "Changes in review", "Running quick checks for commonly found issues ... Changes will be sent for review as soon as checks complete successfully."
 - Result (checked later the same day): Publishing overview has no pending changes. Production track "Active", "Latest release: 1.1.0", 178 countries/regions. Releases tab: 1.1.0 "Available on Google Play", "1 version code", "Released on 10 Dec 16:40". Managed publishing stayed off.
+
+## Phase 5 (1.2.0 internal), 2026-12-10 to 2026-12-11, maxi
+
+- Prep: bundle ~/.local/share/tapeless/release/1.2.0-vc3/tapeless-1.2.0-vc3.aab, sha256sum 96588d23851459a54c6f1115e64bb5693097368ebf15de6d901383aae1d05c54 (matches the brief).
+- Internal testing (track 4699260896895210358) before: "Active", "Latest release: 1.0.0", "Available to internal testers", released 9 Dec 10:25.
+- Internal testing > "Create new release" (release 2). Upload accepted with no error: App bundle, Enhanced, "3 (1.2.0)", API 26+, target SDK 36, 4 screen layouts, 4 ABIs, 4 required features. 1.0.0 "Not included".
+- Release name 1.2.0. Release notes `<en-US>` only: "Smoother measuring: + stays on while you move over tiles and plain floors, haptic ticks when a surface is found, when you snap to a point and when you place one, tools appear only when you can use them, and lines are white by default." (234 characters; "Release notes provided for 1 of 14 languages").
+- "Save as draft" (session paused at a usage limit). On reopening the draft the editor showed empty template tags for the other 13 languages; reset the field to the `<en-US>` block only before continuing.
+- Next > Preview and confirm: 1 Warning for version code 3, the known one: "This App Bundle contains native code, and you've not uploaded debug symbols. ..." (ARCore; left as is). No errors. Supported devices unchanged (Phone 1,842, Tablet 237, Desktop 2; none lost).
+- "Save and publish" > dialog "Publish change on Google Play?" ("This change will be published immediately. Changes usually appear on Google Play within one hour, but can occasionally take longer.") > "Save and publish". No review needed for internal testing.
+- Result: Internal testing "Active", "Latest release: 1.2.0"; release 1.2.0 "Available to internal testers", "1 version code", "Released on 11 Dec 00:21".
+- Testers tab: email list "Abhinav" (1 user) still ticked and holds Abhinav's own account (viewed, closed without changes; Save stayed disabled). "Copy link": https://play.google.com/apps/internaltest/4699260896895210358
+- Production untouched: "Latest release: 1.1.0", "Available on Google Play", released 10 Dec 16:40.
