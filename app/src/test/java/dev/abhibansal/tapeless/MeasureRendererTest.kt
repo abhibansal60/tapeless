@@ -132,6 +132,7 @@ class MeasureRendererTest {
         val s = frame().segments.single()
         assertEquals("3${sep}01 m", s.label)
         assertOnScreen(s.at)
+        assertTrue("${s.b} should run off the left edge toward the point behind", s.b.x < 0f)
     }
 
     @Test fun aSegmentWhollyBehindTheCameraIsNotDrawn() {
