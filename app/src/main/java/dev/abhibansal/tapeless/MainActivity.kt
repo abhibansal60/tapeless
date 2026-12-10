@@ -9,9 +9,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.InsetDrawable
 import android.net.Uri
 import android.opengl.GLSurfaceView
 import android.os.Build
@@ -23,11 +20,8 @@ import android.text.method.LinkMovementMethod
 import android.view.HapticFeedbackConstants
 import android.view.Surface
 import android.view.View
-import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
-import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
@@ -54,7 +48,6 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.math.roundToInt
 
 class MainActivity : AppCompatActivity(), MeasureListener {
 
@@ -283,12 +276,12 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         val button = findViewById<ImageButton>(R.id.colorButton)
         fun show(c: LineColor) {
             overlay.lineColor = c
-            button.setImageDrawable(swatch(c, 22))
+            button.setImageDrawable(swatch(this, c, 22))
             ViewCompat.setStateDescription(button, getString(c.label))
         }
         show(LineColor.fromPref(prefs.getString("line_color", null)))
         button.setOnClickListener {
-            pickColor(button) { c ->
+            colorPopup = pickColor(button, overlay.lineColor) { c ->
                 show(c)
                 prefs.edit { putString("line_color", c.name) }
             }
@@ -296,48 +289,6 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     }
 
     private var colorPopup: PopupWindow? = null
-
-    /** A popup row keeps the measurements in view, so a new colour shows on them at once. */
-    private fun pickColor(anchor: View, onPick: (LineColor) -> Unit) {
-        val row = LinearLayout(this).apply {
-            background = ContextCompat.getDrawable(context, R.drawable.bg_pill)
-            setPadding(dp(4), dp(4), dp(4), dp(4))
-        }
-        val popup = PopupWindow(row, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
-        colorPopup = popup
-        for (c in LineColor.entries) {
-            val current = c == overlay.lineColor
-            val item = ImageButton(this).apply {
-                setImageDrawable(swatch(c, 28))
-                scaleType = ImageView.ScaleType.CENTER
-                // A ring with a gap marks the current colour, so it shows around white too.
-                background = if (current) InsetDrawable(GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setStroke(dp(2), Color.WHITE)
-                }, dp(4)) else null
-                contentDescription = getString(c.label)
-                isSelected = current
-                setOnClickListener {
-                    onPick(c)
-                    popup.dismiss()
-                }
-            }
-            row.addView(item, dp(48), dp(48))
-        }
-        row.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
-        popup.width = row.measuredWidth
-        // Centred under the button. Right-to-left layouts align the popup's right edge to the button's, so the offset flips.
-        val shift = (anchor.width - popup.width) / 2
-        popup.showAsDropDown(anchor, if (anchor.layoutDirection == View.LAYOUT_DIRECTION_RTL) -shift else shift, 0)
-    }
-
-    private fun swatch(c: LineColor, sizeDp: Int) = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        setColor(c.argb)
-        setSize(dp(sizeDp), dp(sizeDp))
-    }
-
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).roundToInt()
 
     // ---- frames from the GL thread ----
 

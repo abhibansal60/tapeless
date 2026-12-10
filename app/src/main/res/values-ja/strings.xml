@@ -16,7 +16,7 @@
     <string name="coach_light">暗すぎます。照明をつけるか、明るい場所に移動してください</string>
     <string name="coach_fast">動きが速すぎます。ゆっくり動かしてください</string>
     <string name="coach_detail">この面は単調すぎます。模様や縁のあるものに向けてください</string>
-    <string name="coach_last_point">スマートフォンをもう一度最後の点に向けてください</string>
+    <string name="coach_last_point">スマートフォンをもう一度最後の点に向けるか、［完了］をタップしてください</string>
     <string name="camera_denied">計測にはカメラへのアクセスが必要です</string>
     <string name="open_settings">設定を開く</string>
     <string name="try_again">再試行</string>
