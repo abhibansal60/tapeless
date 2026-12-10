@@ -12,12 +12,15 @@ import com.google.ar.core.Frame
 import com.google.ar.core.HitResult
 import com.google.ar.core.LightEstimate
 import com.google.ar.core.Plane
+import com.google.ar.core.Point
 import com.google.ar.core.Session
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
+import com.google.ar.core.exceptions.DeadlineExceededException
 import com.google.ar.core.exceptions.NotTrackingException
 import com.google.ar.core.exceptions.ResourceExhaustedException
 import java.nio.ByteBuffer
+import kotlin.math.abs
 import java.nio.ByteOrder
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
@@ -34,10 +37,13 @@ fun newArSession(context: Context): Session {
     return s
 }
 
+/** Light to strong: the reticle found a surface, it snapped onto a point, a point was placed. */
+enum class Haptic { SURFACE, SNAP, PLACE }
+
 /** Callbacks fire on the GL thread; the receiver must hop to the UI thread. */
 interface MeasureListener {
     fun onFrame(frame: OverlayFrame)
-    fun onHaptic()
+    fun onHaptic(kind: Haptic)
     fun onError(error: Throwable)
     fun onShot(bitmap: Bitmap, frame: OverlayFrame)
 }
@@ -66,6 +72,9 @@ class MeasureRenderer(
     private var placeRequested = false
     private var shotRequested = false
     private var wasSnapped = false
+    private var hadTarget = false
+    private var held: Target? = null
+    private var missed = 0
 
     private val viewM = FloatArray(16)
     private val projM = FloatArray(16)
@@ -83,6 +92,7 @@ class MeasureRenderer(
             // Taps queued while AR was off must not fire on the first frame back.
             placeRequested = false
             shotRequested = false
+            held = null
             if (background.textureId != 0) s.setCameraTextureName(background.textureId)
             geometryDirty = true
             running = true
@@ -119,6 +129,8 @@ class MeasureRenderer(
     }
 
     private fun setChains(next: Chains<Anchor>) {
+        held = null // it may point at an anchor about to be detached
+        placeRequested = false // a press waiting through a hold must not land after undo, clear or finish
         val keep = next.all.flatten().toSet()
         chains.all.flatten().toSet().filter { it !in keep }.forEach { it.detach() }
         chains = next
@@ -164,10 +176,23 @@ class MeasureRenderer(
 
         val cx = width / 2f
         val cy = height / 2f
-        val target = if (tracking) findTarget(frame, cx, cy) else null
+        // A PAUSED anchor's pose "may be wildly inaccurate" (ARCore docs), e.g. right after the session resumes.
+        // Until the chain's last point tracks again, show coaching instead of a live length from it.
+        val lastPaused = chains.active.lastOrNull()?.let { it.trackingState != TrackingState.TRACKING } == true
+        val found = if (tracking && !lastPaused) findTarget(frame, cx, cy) else null
+        // Shiny or plain surfaces such as tiles drop hits for a frame or two; holding the last one stops + and the
+        // reticle from flickering off while the phone moves.
+        val target = when {
+            found != null -> found.also { held = it; missed = 0 }
+            // A hit from an older frame can't make an anchor (DeadlineExceededException), so a held target has no
+            // hit: + stays on, and a press waits for the next real hit.
+            tracking && !lastPaused && held != null && ++missed <= HOLD_FRAMES -> held!!.let { Target(it.pos, it.anchor, null) }
+            else -> null.also { held = null }
+        }
 
         var placed = false
-        if (placeRequested) {
+        val waiting = target != null && target.anchor == null && target.hit == null
+        if (placeRequested && !waiting) {
             placeRequested = false
             if (target != null && chains.canPlace(target.anchor)) {
                 // The surface can stop tracking between the hit test and here; then the press places nothing.
@@ -177,17 +202,23 @@ class MeasureRenderer(
                     null
                 } catch (_: ResourceExhaustedException) {
                     null
+                } catch (_: DeadlineExceededException) {
+                    null
                 }
                 if (anchor != null) {
                     setChains(chains.add(anchor))
-                    listener.onHaptic()
+                    listener.onHaptic(Haptic.PLACE)
                     placed = true
                 }
             }
         }
         val snapped = target?.anchor != null
-        if (snapped && !wasSnapped) listener.onHaptic()
+        if (!placed) {
+            if (snapped && !wasSnapped) listener.onHaptic(Haptic.SNAP)
+            else if (target != null && !hadTarget) listener.onHaptic(Haptic.SURFACE)
+        }
         wasSnapped = snapped || placed // the reticle sits on the new point next frame; one tick, not two
+        hadTarget = target != null
 
         val overlay = buildOverlay(frame, target, tracking, cx, cy)
         listener.onFrame(overlay)
@@ -206,10 +237,6 @@ class MeasureRenderer(
         val snapPx = SNAP_DP * density
         var best: Anchor? = null
         var bestD = snapPx
-        // A PAUSED anchor's pose "may be wildly inaccurate" (ARCore docs), e.g. right after the session resumes.
-        // Until the chain's last point tracks again, show coaching instead of a live length from it.
-        val last = chains.active.lastOrNull()
-        if (last != null && last.trackingState != TrackingState.TRACKING) return null
         for (a in chains.all.flatten().toSet()) {
             if (a.trackingState != TrackingState.TRACKING) continue
             val p = project(a.vec()) ?: continue
@@ -221,12 +248,29 @@ class MeasureRenderer(
         }
         if (best != null) return Target(best.vec(), best, null)
 
+        // Hits come nearest first. Take any surface ARCore trusts, then a known plane beyond its detected outline,
+        // so the far corner of a tile still counts.
         val hits = frame.hitTest(cx, cy)
-        val hit = hits.firstOrNull { it.trackable is DepthPoint }
-            ?: hits.firstOrNull { (it.trackable as? Plane)?.isPoseInPolygon(it.hitPose) == true }
+        val hit = hits.firstOrNull { h ->
+            when (val t = h.trackable) {
+                is Plane -> t.isPoseInPolygon(h.hitPose)
+                is DepthPoint -> true
+                is Point -> t.orientationMode == Point.OrientationMode.ESTIMATED_SURFACE_NORMAL
+                else -> false
+            }
+        }
+            ?: hits.firstOrNull { h -> (h.trackable as? Plane)?.let { nearOutline(it, h.hitPose) } == true }
             ?: return null
         val pose = hit.hitPose
         return Target(Vec3(pose.tx(), pose.ty(), pose.tz()), null, hit)
+    }
+
+    /** A plane's hit is trusted a little past the outline found so far, not across the room. */
+    private fun nearOutline(p: Plane, at: com.google.ar.core.Pose): Boolean {
+        if (p.trackingState != TrackingState.TRACKING || p.subsumedBy != null) return false
+        // In the plane's own frame its extents lie along X and Z, so check each side, not a circle.
+        val local = p.centerPose.inverse().transformPoint(floatArrayOf(at.tx(), at.ty(), at.tz()))
+        return abs(local[0]) <= p.extentX / 2 + OUTLINE_MARGIN_M && abs(local[2]) <= p.extentZ / 2 + OUTLINE_MARGIN_M
     }
 
     private fun buildOverlay(frame: Frame, target: Target?, tracking: Boolean, cx: Float, cy: Float): OverlayFrame {
@@ -361,6 +405,8 @@ class MeasureRenderer(
     private companion object {
         const val SNAP_DP = 40f
         const val NEAR_M = 0.05f
+        const val HOLD_FRAMES = 15 // about half a second at 30 fps
+        const val OUTLINE_MARGIN_M = 0.5f
         const val LOW_ACCURACY_M = 3f
         const val DARK_INTENSITY = 0.1f
     }

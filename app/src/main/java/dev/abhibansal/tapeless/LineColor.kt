@@ -17,7 +17,7 @@ enum class LineColor(val argb: Int, val labelText: Int, @StringRes val label: In
     WHITE(0xFFFFFFFF.toInt(), INK_TEXT, R.string.color_white);
 
     companion object {
-        /** A missing or unknown saved name falls back to the brand pink. */
-        fun fromPref(name: String?): LineColor = entries.firstOrNull { it.name == name } ?: PINK
+        /** A missing or unknown saved name falls back to white, the plainest on a camera image. */
+        fun fromPref(name: String?): LineColor = entries.firstOrNull { it.name == name } ?: WHITE
     }
 }

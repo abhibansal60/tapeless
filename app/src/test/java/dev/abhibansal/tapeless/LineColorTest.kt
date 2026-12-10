@@ -11,8 +11,8 @@ class LineColorTest {
         for (c in LineColor.entries) assertEquals(c, LineColor.fromPref(c.name))
     }
 
-    @Test fun missingOrUnknownFallsBackToBrandPink() {
-        for (saved in listOf(null, "", "PURPLE")) assertEquals(LineColor.PINK, LineColor.fromPref(saved))
+    @Test fun missingOrUnknownFallsBackToWhite() {
+        for (saved in listOf(null, "", "PURPLE")) assertEquals(LineColor.WHITE, LineColor.fromPref(saved))
         assertEquals(0xFFFF2D87.toInt(), LineColor.PINK.argb)
     }
 
