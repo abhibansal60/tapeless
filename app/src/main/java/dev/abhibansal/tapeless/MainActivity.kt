@@ -30,7 +30,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import android.os.Bundle
@@ -54,6 +53,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
     private lateinit var glView: GLSurfaceView
     private lateinit var overlay: OverlayView
+    private lateinit var measureAccessibility: MeasureAccessibility
     private lateinit var levelView: LevelView
     private lateinit var measureContainer: View
     private lateinit var nav: BottomNavigationView
@@ -75,7 +75,6 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     private var pendingShot: Bitmap? = null
     private var settingUnits = false
     private var shownCoaching: Coaching? = null
-    private var describedMeasurement: Any? = null
     private val prefs by lazy { getSharedPreferences("tapeless", MODE_PRIVATE) }
 
     private val cameraPermission =
@@ -140,10 +139,8 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         placeButton.setOnClickListener { glView.queueEvent { renderer.place() } }
         findViewById<View>(R.id.shutterButton).setOnClickListener { glView.queueEvent { renderer.shot() } }
         overlay.onPlaceTap = { glView.queueEvent { renderer.place() } }
-        // TalkBack's double-tap on the camera view lands at its centre, the reticle, and places a point; say so.
-        ViewCompat.replaceAccessibilityAction(overlay, AccessibilityActionCompat.ACTION_CLICK, getString(R.string.place_point)) { _, _ ->
+        measureAccessibility = MeasureAccessibility(overlay, placeButton, coaching, chip) {
             glView.queueEvent { renderer.place() }
-            true
         }
         overlay.onCopyLabel = ::copy
 
@@ -212,6 +209,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
             showError(e)
             return
         }
+        shownCoaching = null
         statusPanel.visibility = View.GONE
         glView.onResume()
         glActive = true
@@ -326,9 +324,9 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                 },
             )
             shownCoaching = c
-            announce(coaching.text)
+            measureAccessibility.announce(coaching.text)
         }
-        describeLengths(f)
+        measureAccessibility.describeLengths(f)
         enable(placeButton, f.canPlace)
         // Like a tape measure: tools appear once there is something to undo, clear or finish.
         show(undoButton, f.canUndo)
@@ -339,27 +337,6 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     private fun show(v: View, on: Boolean) {
         v.visibility = if (on) View.VISIBLE else View.INVISIBLE // INVISIBLE keeps + centred
     }
-
-    /**
-     * Lengths are canvas text. TalkBack reads them from the overlay's description when it is touched, and re-reads a
-     * focused view's description on every change, so while focused it is refreshed only when the measurement changes.
-     * Each placement is spoken once: by that re-read when the focused overlay's description changes, else announced.
-     */
-    private fun describeLengths(f: OverlayFrame) {
-        val focused = overlay.isAccessibilityFocused
-        val changed = f.measurement != describedMeasurement
-        if (changed || !focused) {
-            describedMeasurement = f.measurement
-            // The place action makes the overlay a TalkBack stop, so it needs a name when nothing is drawn.
-            overlay.contentDescription = f.spokenLengths { getString(R.string.total, it) } ?: getString(R.string.tab_measure)
-        }
-        if (f.placed && !(changed && focused)) announce(f.placedLength ?: getString(R.string.point_placed))
-    }
-
-    // From the + button, which is clickable and so always important for accessibility; TalkBack drops events from
-    // views that are not. No view holds this text to make a live region of.
-    @Suppress("DEPRECATION")
-    private fun announce(text: CharSequence) = placeButton.announceForAccessibility(text)
 
     private fun enable(v: View, on: Boolean) {
         v.isEnabled = on

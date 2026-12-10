@@ -25,7 +25,8 @@
             <dev.abhibansal.tapeless.OverlayView
                 android:id="@+id/overlay"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent"
+                android:contentDescription="@string/tab_measure" />
 
             <LinearLayout
                 android:id="@+id/topBar"

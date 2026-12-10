@@ -273,7 +273,7 @@ class MeasureRendererTest {
         assertNotEquals(metric.measurement, imperial.measurement)
     }
 
-    @Test fun eachPlacementIsAnnouncedOnce() {
+    @Test fun theRendererReportsEachSuccessfulPlacementForOneFrame() {
         val first = placeAt(0f, 0f)
         assertTrue(first.placed)
         assertNull(first.placedLength) // a chain's first point: "Point placed"
