@@ -16,10 +16,15 @@ data class OverlayFrame(
     /** A point was placed this frame; [placedLength] is the segment it completed, null for a chain's first point. */
     val placed: Boolean = false,
     val placedLength: String? = null,
+    val units: UnitSystem = UnitSystem.METRIC,
 ) {
-    /** Every length on screen for TalkBack, totals worded by [total] ("Total %1$s"); null when nothing is measured. */
+    /** Every drawn length for TalkBack, totals worded by [total] ("Total %1$s"); null when nothing is measured. */
     fun spokenLengths(total: (String) -> String): String? =
         (segments.map { it.label } + totals.map { total(it.text) }).joinToString(", ").ifEmpty { null }
+
+    /** Changes when the measurement does (a length added, removed or coming into view, new units), not when ARCore
+     *  nudges a length across a rounding step. */
+    val measurement get() = Triple(segments.size, totals.size, units)
 
     data class Pt(val x: Float, val y: Float)
     /** [at] is where the length label goes: the middle, or the middle of the part on screen. */

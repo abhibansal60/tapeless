@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import com.google.ar.core.TrackingState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -258,6 +259,18 @@ class MeasureRendererTest {
         placeAt(0.3f, 0f)
         val f = placeAt(0.3f, 0.4f)
         assertEquals("30 cm, 40 cm, Total 70 cm", f.spokenLengths { "Total $it" })
+    }
+
+    // TalkBack re-reads a focused view's description on every change, so MainActivity refreshes it only when this changes.
+    @Test fun theMeasurementChangesWithUnitsButNotWithRounding() {
+        placeAt(0f, 0f)
+        val metric = placeAt(0.3f, 0f)
+        val nudged = metric.copy(segments = metric.segments.map { it.copy(label = "30${sep}5 cm") })
+        assertEquals(metric.measurement, nudged.measurement)
+        renderer.units = UnitSystem.IMPERIAL
+        val imperial = frame()
+        assertEquals(listOf("11¾ in"), imperial.lengths)
+        assertNotEquals(metric.measurement, imperial.measurement)
     }
 
     @Test fun eachPlacementIsAnnouncedOnce() {

@@ -328,6 +328,7 @@ class MeasureRenderer(
             canClear = chains.all.isNotEmpty(),
             canFinish = chains.active.isNotEmpty(),
             placed = placed,
+            units = system,
             placedLength = if (placed && chains.active.size >= 2) {
                 val (a, b) = chains.active.takeLast(2)
                 formatLength(a.vec().distanceTo(b.vec()), system)
