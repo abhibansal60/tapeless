@@ -157,6 +157,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
 
     override fun onDestroy() {
         // The GL thread is already paused here, so nothing else can touch the session.
+        colorPopup?.dismiss()
         renderer.close()
         super.onDestroy()
     }
@@ -280,6 +281,8 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         }
     }
 
+    private var colorPopup: PopupWindow? = null
+
     /** A popup row keeps the measurements in view, so a new colour shows on them at once. */
     private fun pickColor(anchor: View, onPick: (LineColor) -> Unit) {
         val row = LinearLayout(this).apply {
@@ -287,6 +290,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
             setPadding(dp(4), dp(4), dp(4), dp(4))
         }
         val popup = PopupWindow(row, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
+        colorPopup = popup
         for (c in LineColor.entries) {
             val current = c == overlay.lineColor
             val item = ImageButton(this).apply {
