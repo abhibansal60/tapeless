@@ -147,6 +147,35 @@ class MeasureRendererTest {
         assertEquals(1, place().dots.size)
     }
 
+    @Test fun pressingPlusDuringAMissPlacesOnTheNextHit() {
+        placeAt(0f, 0f)
+        world.aimAt(0.3f, 0f)
+        frame()
+        world.hits = false
+        assertEquals(1, place().dots.size) // held: the press waits instead of using an old hit
+        world.hits = true
+        assertEquals(listOf("30 cm"), frame().lengths)
+    }
+
+    @Test fun aPressDuringAMissIsDroppedWhenTheSurfaceIsLost() {
+        placeAt(0f, 0f)
+        world.aimAt(0.3f, 0f)
+        frame()
+        world.hits = false
+        place()
+        repeat(HOLD_FRAMES) { frame() }
+        world.hits = true
+        assertEquals(1, frame().dots.size)
+    }
+
+    @Test fun aPlaneFarBeyondItsOutlineIsNotTrusted() {
+        world.inOutline = false
+        world.aimAt(1.5f, 0f) // 1.5 m from a 20 cm plane
+        val f = frame()
+        assertFalse(f.canPlace)
+        assertEquals(Coaching.FIND_SURFACE, f.coaching)
+    }
+
     @Test fun aHeldTargetDoesNotOutliveUndo() {
         placeAt(0f, 0f)
         world.hits = false

@@ -11,6 +11,7 @@ import com.google.ar.core.Session
 import com.google.ar.core.Trackable
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
+import com.google.ar.core.exceptions.DeadlineExceededException
 
 /**
  * ARCore without the native library, for driving [MeasureRenderer] on the JVM. The camera looks straight down -z at
@@ -27,6 +28,7 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     var inOutline = true
     /** False: the hit test finds nothing, as on a shiny tile for a frame or two. */
     var hits = true
+    private var frameNo = 0
     var onClose: () -> Unit = {}
 
     fun aimAt(x: Float, y: Float) {
@@ -69,6 +71,10 @@ class FakeArWorld(private val width: Int, private val height: Int) {
         override fun isPoseInPolygon(pose: Pose) = inOutline
         override fun getTrackingState() = TrackingState.TRACKING
         override fun getSubsumedBy(): Plane? = null
+        // A 20 cm square found around the origin.
+        override fun getCenterPose() = pose(0f, 0f, -1f)
+        override fun getExtentX() = 0.2f
+        override fun getExtentZ() = 0.2f
     }
 
     private val light = object : LightEstimate() {
@@ -85,9 +91,14 @@ class FakeArWorld(private val width: Int, private val height: Int) {
         override fun hitTest(xPx: Float, yPx: Float): List<HitResult> = if (!hits) emptyList() else listOf(
             object : HitResult() {
                 private val at = pose(x, y, z - 1f)
+                private val madeIn = frameNo
                 override fun getHitPose() = at
                 override fun getTrackable(): Trackable = surface
-                override fun createAnchor() = FakeAnchor(at).also { anchors += it }
+                override fun createAnchor(): Anchor {
+                    // ARCore: "if the hit result originates from an old Frame".
+                    if (madeIn != frameNo) throw DeadlineExceededException()
+                    return FakeAnchor(at).also { anchors += it }
+                }
             },
         )
     }
@@ -98,7 +109,7 @@ class FakeArWorld(private val width: Int, private val height: Int) {
         override fun close() = onClose()
         override fun setDisplayGeometry(rotation: Int, widthPx: Int, heightPx: Int) = Unit
         override fun setCameraTextureName(textureId: Int) = Unit
-        override fun update(): Frame = frame
+        override fun update(): Frame = frame.also { frameNo++ }
     }
 }
 

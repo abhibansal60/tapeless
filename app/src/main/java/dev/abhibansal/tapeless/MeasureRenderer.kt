@@ -16,6 +16,7 @@ import com.google.ar.core.Point
 import com.google.ar.core.Session
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
+import com.google.ar.core.exceptions.DeadlineExceededException
 import com.google.ar.core.exceptions.NotTrackingException
 import com.google.ar.core.exceptions.ResourceExhaustedException
 import java.nio.ByteBuffer
@@ -90,6 +91,7 @@ class MeasureRenderer(
             // Taps queued while AR was off must not fire on the first frame back.
             placeRequested = false
             shotRequested = false
+            held = null
             if (background.textureId != 0) s.setCameraTextureName(background.textureId)
             geometryDirty = true
             running = true
@@ -180,12 +182,15 @@ class MeasureRenderer(
         // reticle from flickering off while the phone moves.
         val target = when {
             found != null -> found.also { held = it; missed = 0 }
-            tracking && !lastPaused && held != null && ++missed <= HOLD_FRAMES -> held
+            // A hit from an older frame can't make an anchor (DeadlineExceededException), so a held target has no
+            // hit: + stays on, and a press waits for the next real hit.
+            tracking && !lastPaused && held != null && ++missed <= HOLD_FRAMES -> held!!.let { Target(it.pos, it.anchor, null) }
             else -> null.also { held = null }
         }
 
         var placed = false
-        if (placeRequested) {
+        val waiting = target != null && target.anchor == null && target.hit == null
+        if (placeRequested && !waiting) {
             placeRequested = false
             if (target != null && chains.canPlace(target.anchor)) {
                 // The surface can stop tracking between the hit test and here; then the press places nothing.
@@ -194,6 +199,8 @@ class MeasureRenderer(
                 } catch (_: NotTrackingException) {
                     null
                 } catch (_: ResourceExhaustedException) {
+                    null
+                } catch (_: DeadlineExceededException) {
                     null
                 }
                 if (anchor != null) {
@@ -250,10 +257,18 @@ class MeasureRenderer(
                 else -> false
             }
         }
-            ?: hits.firstOrNull { (it.trackable as? Plane)?.let { p -> p.trackingState == TrackingState.TRACKING && p.subsumedBy == null } == true }
+            ?: hits.firstOrNull { h -> (h.trackable as? Plane)?.let { nearOutline(it, h.hitPose) } == true }
             ?: return null
         val pose = hit.hitPose
         return Target(Vec3(pose.tx(), pose.ty(), pose.tz()), null, hit)
+    }
+
+    /** A plane's hit is trusted a little past the outline found so far, not across the room. */
+    private fun nearOutline(p: Plane, at: com.google.ar.core.Pose): Boolean {
+        if (p.trackingState != TrackingState.TRACKING || p.subsumedBy != null) return false
+        val c = p.centerPose
+        val d = Vec3(at.tx(), at.ty(), at.tz()).distanceTo(Vec3(c.tx(), c.ty(), c.tz()))
+        return d <= maxOf(p.extentX, p.extentZ) / 2 + OUTLINE_MARGIN_M
     }
 
     private fun buildOverlay(frame: Frame, target: Target?, tracking: Boolean, cx: Float, cy: Float): OverlayFrame {
@@ -389,6 +404,7 @@ class MeasureRenderer(
         const val SNAP_DP = 40f
         const val NEAR_M = 0.05f
         const val HOLD_FRAMES = 15 // about half a second at 30 fps
+        const val OUTLINE_MARGIN_M = 0.5f
         const val LOW_ACCURACY_M = 3f
         const val DARK_INTENSITY = 0.1f
     }
