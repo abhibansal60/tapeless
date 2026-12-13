@@ -169,6 +169,40 @@ class MeasureRendererTest {
         assertEquals(1, frame().dots.size)
     }
 
+    private fun holdUntilLastFrame() {
+        placeAt(0f, 0f)
+        world.aimAt(0.3f, 0f)
+        frame()
+        world.hits = false
+        repeat(HOLD_FRAMES) { assertTrue(frame().canPlace) }
+    }
+
+    @Test fun aTapOnTheLastHeldFrameWaitsForAFreshHit() {
+        holdUntilLastFrame()
+        renderer.place()
+        repeat(HOLD_FRAMES) { assertEquals(1, frame().dots.size) }
+        world.hits = true
+        assertEquals(listOf("30 cm"), frame().lengths)
+    }
+
+    @Test fun repeatedTapsCannotKeepAStaleTargetAlive() {
+        holdUntilLastFrame()
+        repeat(HOLD_FRAMES) { assertTrue(place().canPlace) }
+        assertFalse(place().canPlace)
+        world.hits = true
+        assertEquals(1, frame().dots.size)
+    }
+
+    @Test fun losingTheLastPointCancelsAPendingTap() {
+        holdUntilLastFrame()
+        place()
+        world.anchors.last().state = TrackingState.PAUSED
+        frame()
+        world.anchors.last().state = TrackingState.TRACKING
+        world.hits = true
+        assertEquals(1, frame().dots.size)
+    }
+
     @Test fun aPlaneFarBeyondItsOutlineIsNotTrusted() {
         world.inOutline = false
         world.aimAt(1.5f, 0f) // 1.5 m from a 20 cm plane

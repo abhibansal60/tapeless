@@ -113,7 +113,12 @@ class MeasureRenderer(
     fun undo() = setChains(chains.undo())
     fun clear() = setChains(chains.clear())
     fun finish() = setChains(chains.finish())
-    fun place() { placeRequested = true }
+    fun place() {
+        // Give a late tap the full wait for a fresh hit. Extra taps must not extend it.
+        if (placeRequested) return
+        placeRequested = true
+        missed = 0
+    }
     fun shot() { shotRequested = true }
 
     /**
