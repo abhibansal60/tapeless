@@ -31,6 +31,9 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     private var frameNo = 0
     var planeX = 0.2f
     var planeZ = 0.2f
+    /** The camera's own tracking, e.g. PAUSED with [failure] while the phone moves too fast. */
+    var cameraState = TrackingState.TRACKING
+    var failure = TrackingFailureReason.NONE
     var onClose: () -> Unit = {}
 
     fun aimAt(x: Float, y: Float) {
@@ -43,8 +46,8 @@ class FakeArWorld(private val width: Int, private val height: Int) {
     }
 
     private val camera = object : Camera() {
-        override fun getTrackingState() = TrackingState.TRACKING
-        override fun getTrackingFailureReason() = TrackingFailureReason.NONE
+        override fun getTrackingState() = cameraState
+        override fun getTrackingFailureReason() = failure
         override fun getPose() = pose(x, y, z)
 
         override fun getViewMatrix(m: FloatArray, o: Int) {

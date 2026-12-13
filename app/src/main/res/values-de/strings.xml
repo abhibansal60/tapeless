@@ -18,6 +18,9 @@
     <string name="coach_fast">Zu schnell bewegt. Bewege dich langsamer</string>
     <string name="coach_detail">Diese Fläche ist zu glatt. Richte die Kamera auf etwas mit Struktur oder Kanten</string>
     <string name="coach_last_point">Richte dein Handy wieder auf den letzten Punkt oder tippe auf „Fertig“</string>
+    <string name="coach_find_points">Richte dein Handy wieder auf den gemessenen Bereich</string>
+    <string name="coach_point_lost">Punkt verloren. Tippe auf „Rückgängig“ oder „Löschen“</string>
+    <string name="coach_older_point_lost">Punkt verloren</string>
     <string name="camera_denied">Tapeless braucht die Kamera zum Messen</string>
     <string name="open_settings">Einstellungen öffnen</string>
     <string name="try_again">Erneut versuchen</string>

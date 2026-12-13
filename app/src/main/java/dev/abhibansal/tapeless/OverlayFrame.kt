@@ -17,6 +17,8 @@ data class OverlayFrame(
     val placed: Boolean = false,
     val placedLength: String? = null,
     val units: UnitSystem = UnitSystem.METRIC,
+    /** Point indices can swap while the number of visible segments stays the same. */
+    val hiddenPoints: List<Int> = emptyList(),
 ) {
     /** Every drawn length for TalkBack, totals worded by [total] ("Total %1$s"); null when nothing is measured. */
     fun spokenLengths(total: (String) -> String): String? =
@@ -24,7 +26,8 @@ data class OverlayFrame(
 
     /** Changes when the measurement does (a length added, removed or coming into view, new units), not when ARCore
      *  nudges a length across a rounding step. */
-    val measurement get() = Triple(segments.size, totals.size, units)
+    data class Measurement(val segments: Int, val totals: Int, val units: UnitSystem, val hiddenPoints: List<Int>)
+    val measurement = Measurement(segments.size, totals.size, units, hiddenPoints)
 
     data class Pt(val x: Float, val y: Float)
     /** [at] is where the length label goes: the middle, or the middle of the part on screen. */
@@ -33,4 +36,4 @@ data class OverlayFrame(
     data class Reticle(val x: Float, val y: Float, val ok: Boolean, val snapped: Boolean)
 }
 
-enum class Coaching { FIND_SURFACE, LOW_LIGHT, TOO_FAST, NO_DETAIL, FIND_LAST_POINT }
+enum class Coaching { FIND_SURFACE, LOW_LIGHT, TOO_FAST, NO_DETAIL, FIND_LAST_POINT, FIND_POINTS, POINT_LOST, OLDER_POINT_LOST }

@@ -18,6 +18,9 @@
     <string name="coach_fast">حركتك سريعة جدًا. تحرّك ببطء</string>
     <string name="coach_detail">هذا السطح أملس جدًا. وجّه الكاميرا نحو شيء له ملمس أو حواف</string>
     <string name="coach_last_point">وجّه هاتفك مجددًا نحو آخر نقطة، أو اضغط على «إنهاء»</string>
+    <string name="coach_find_points">وجّه هاتفك مجددًا نحو المنطقة التي قستها</string>
+    <string name="coach_point_lost">فُقدت نقطة. اضغط على «تراجع» أو «مسح»</string>
+    <string name="coach_older_point_lost">فُقدت نقطة</string>
     <string name="camera_denied">يحتاج Tapeless إلى الكاميرا للقياس</string>
     <string name="open_settings">فتح الإعدادات</string>
     <string name="try_again">إعادة المحاولة</string>

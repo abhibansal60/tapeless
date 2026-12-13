@@ -17,7 +17,7 @@ import androidx.core.content.ContextCompat
 class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
 
     /** Null until the first AR frame, so nothing (not even a default reticle at 0, 0) draws before it. */
-    @Volatile private var frame: OverlayFrame? = null
+    private var frame: OverlayFrame? = null
 
     /** + tapped near the reticle. */
     var onPlaceTap: (() -> Unit)? = null
@@ -75,8 +75,12 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     })
 
     /** Safe from any thread. */
-    fun submit(f: OverlayFrame) {
-        frame = f
+    fun submit(f: OverlayFrame?) {
+        synchronized(labelHits) {
+            // A long press can arrive before the next draw removes a lost measurement.
+            if (f == null || frame?.measurement != f.measurement) labelHits.clear()
+            frame = f
+        }
         postInvalidate()
     }
 
@@ -88,12 +92,12 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     override fun onTouchEvent(event: MotionEvent): Boolean = gestures.onTouchEvent(event)
 
     override fun onDraw(canvas: Canvas) {
-        val f = frame ?: return
         synchronized(labelHits) {
+            val f = frame ?: return
             labelHits.clear()
             drawScene(canvas, f, labelHits)
+            drawReticle(canvas, f.reticle)
         }
-        drawReticle(canvas, f.reticle)
     }
 
     /** Lines, dots and labels only; also used to burn the overlay into a saved photo. */

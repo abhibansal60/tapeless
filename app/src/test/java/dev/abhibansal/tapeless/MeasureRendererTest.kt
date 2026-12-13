@@ -1,6 +1,7 @@
 package dev.abhibansal.tapeless
 
 import android.graphics.Bitmap
+import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -93,7 +94,8 @@ class MeasureRendererTest {
         assertEquals(Coaching.FIND_LAST_POINT, lost.coaching)
         assertFalse(lost.canPlace)
         assertNull(lost.live)
-        assertEquals(1, place().dots.size)
+        assertTrue(lost.dots.isEmpty()) // its pose may be wrong, so it is not drawn
+        assertFalse(place().placed)
 
         world.anchors.last().state = TrackingState.TRACKING
         val back = frame()
@@ -328,6 +330,133 @@ class MeasureRendererTest {
         assertEquals(1L, closed.count)
         release.countDown()
         assertTrue(closed.await(5, TimeUnit.SECONDS))
+    }
+
+    @Test fun anAppSwitchHidesUntrackedChainsUntilTheyTrackAgain() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        placeAt(0.3f, 0.4f)
+        renderer.finish()
+        placeAt(-0.5f, 0f)
+        placeAt(-0.5f, 0.2f)
+        renderer.pause()
+        renderer.start()
+        world.anchors.take(3).forEach { it.state = TrackingState.PAUSED }
+        world.aimAt(-0.5f, 0.5f)
+        val back = frame()
+        assertEquals(listOf("20 cm"), back.lengths)
+        assertEquals(Coaching.FIND_POINTS, back.coaching)
+        assertEquals("20 cm", back.spokenLengths { "Total $it" })
+        assertTrue(back.totals.isEmpty())
+        assertEquals(2, back.dots.size)
+        assertEquals("30 cm", back.live?.label) // the independent chain still measures
+        assertTrue(back.canPlace)
+
+        world.anchors.forEach { it.state = TrackingState.TRACKING }
+        val relocalised = frame()
+        assertEquals(listOf("30 cm", "40 cm", "20 cm"), relocalised.lengths)
+        assertEquals(listOf("70 cm"), relocalised.totals.map { it.text })
+        assertEquals(5, relocalised.dots.size)
+        assertNotEquals(back.measurement, relocalised.measurement)
+    }
+
+    @Test fun aPausedMiddlePointHidesOnlyItsSegmentsAndTheTotal() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        placeAt(0.3f, 0.4f)
+        placeAt(0f, 0.4f)
+        world.anchors[1].state = TrackingState.PAUSED
+        world.aimAt(0f, 0.8f)
+        val f = frame()
+        assertEquals(listOf("30 cm"), f.lengths) // only the segment between two tracking points
+        assertTrue(f.totals.isEmpty())
+        assertEquals(3, f.dots.size)
+        assertEquals("40 cm", f.live?.label)
+        assertTrue(f.canPlace)
+        assertEquals(Coaching.FIND_POINTS, f.coaching)
+    }
+
+    @Test fun talkBackRefreshesWhenDifferentPointsRecoverWithTheSameNumberOfLabels() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        placeAt(0.3f, 0.4f)
+        renderer.finish()
+        world.anchors.first().state = TrackingState.PAUSED
+        val first = frame()
+        world.anchors.first().state = TrackingState.TRACKING
+        world.anchors.last().state = TrackingState.PAUSED
+        val next = frame()
+        assertEquals("40 cm", first.spokenLengths { it })
+        assertEquals("30 cm", next.spokenLengths { it })
+        assertNotEquals(first.measurement, next.measurement)
+    }
+
+    @Test fun aHeldSnapCannotReuseAnUntrackedAnchor() {
+        for (lost in listOf(TrackingState.PAUSED, TrackingState.STOPPED)) {
+            renderer.clear()
+            world.hits = true
+            placeAt(0f, 0f)
+            placeAt(0.3f, 0f)
+            world.aimAt(0f, 0f)
+            assertTrue(frame().reticle.snapped)
+            world.anchors[world.anchors.size - 2].state = lost
+            world.hits = false
+            val f = frame()
+            assertFalse(f.canPlace)
+            assertNull(f.live)
+            val tapped = place()
+            assertFalse("$lost snap was reused, length = ${tapped.placedLength}", tapped.placed)
+        }
+    }
+
+    @Test fun losingAnOlderPointDoesNotSuggestUndoingGoodPointsOrMaskSurfaceGuidance() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        renderer.finish()
+        placeAt(-0.5f, 0f)
+        placeAt(-0.5f, 0.2f)
+        world.anchors.first().state = TrackingState.STOPPED
+        world.aimAt(-0.5f, 0.5f)
+        val f = frame()
+        assertEquals(Coaching.OLDER_POINT_LOST, f.coaching)
+        assertEquals(listOf("20 cm"), f.lengths)
+        assertTrue(f.canPlace)
+        world.hits = false
+        repeat(16) { frame() }
+        assertEquals(Coaching.FIND_SURFACE, frame().coaching)
+    }
+
+    @Test fun aStoppedLastPointDisablesPlusAndTheLiveSegment() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        world.anchors.last().state = TrackingState.STOPPED
+        world.aimAt(0.3f, 0.4f)
+        val f = frame()
+        assertFalse(f.canPlace)
+        assertNull(f.live)
+        assertTrue(f.lengths.isEmpty())
+        assertEquals(1, f.dots.size)
+        assertEquals(Coaching.POINT_LOST, f.coaching)
+        assertFalse(place().placed)
+    }
+
+    @Test fun losingCameraTrackingHidesAllGeometryAndCoaches() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        placeAt(0.3f, 0.4f)
+        world.cameraState = TrackingState.PAUSED
+        world.failure = TrackingFailureReason.EXCESSIVE_MOTION
+        val lost = frame()
+        assertTrue(lost.segments.isEmpty())
+        assertTrue(lost.dots.isEmpty())
+        assertTrue(lost.totals.isEmpty())
+        assertNull(lost.live)
+        assertFalse(lost.canPlace)
+        assertEquals(Coaching.TOO_FAST, lost.coaching)
+
+        world.cameraState = TrackingState.TRACKING
+        world.failure = TrackingFailureReason.NONE
+        assertEquals(listOf("30 cm", "40 cm"), frame().lengths)
     }
 
     private class Screen : MeasureListener {

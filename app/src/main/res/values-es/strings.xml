@@ -18,6 +18,9 @@
     <string name="coach_fast">Te mueves muy rápido. Ve más despacio</string>
     <string name="coach_detail">Esta superficie es muy lisa. Apunta a algo con textura o bordes</string>
     <string name="coach_last_point">Vuelve a apuntar el teléfono al último punto o toca Terminar</string>
+    <string name="coach_find_points">Vuelve a apuntar el teléfono a la zona que mediste</string>
+    <string name="coach_point_lost">Se perdió un punto. Toca Deshacer o Borrar</string>
+    <string name="coach_older_point_lost">Se perdió un punto</string>
     <string name="camera_denied">Tapeless necesita la cámara para medir</string>
     <string name="open_settings">Abrir configuración</string>
     <string name="try_again">Reintentar</string>
