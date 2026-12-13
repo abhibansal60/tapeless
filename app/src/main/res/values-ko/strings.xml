@@ -18,6 +18,9 @@
     <string name="coach_fast">너무 빠르게 움직이고 있어요. 천천히 움직이세요</string>
     <string name="coach_detail">표면이 너무 밋밋해요. 질감이나 모서리가 있는 곳을 비추세요</string>
     <string name="coach_last_point">휴대전화를 다시 마지막 점 쪽으로 향하게 하거나 완료를 탭하세요</string>
+    <string name="coach_find_points">측정한 곳을 향해 휴대전화를 다시 돌리세요</string>
+    <string name="coach_point_lost">점을 찾을 수 없습니다. 실행 취소 또는 지우기를 탭하세요</string>
+    <string name="coach_older_point_lost">점을 찾을 수 없습니다</string>
     <string name="camera_denied">측정하려면 Tapeless에 카메라 권한이 필요합니다</string>
     <string name="open_settings">설정 열기</string>
     <string name="try_again">다시 시도</string>

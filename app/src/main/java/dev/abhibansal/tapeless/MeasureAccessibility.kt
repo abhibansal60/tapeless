@@ -14,7 +14,7 @@ internal class MeasureAccessibility(
     place: () -> Unit,
 ) {
     private val context = overlay.context
-    private var describedMeasurement: Triple<Int, Int, UnitSystem>? = null
+    private var describedMeasurement: OverlayFrame.Measurement? = null
 
     init {
         // TalkBack's double-tap on the camera view lands at its centre, the reticle, and places a point; say so.

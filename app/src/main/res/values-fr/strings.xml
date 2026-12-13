@@ -18,6 +18,9 @@
     <string name="coach_fast">Vous bougez trop vite. Ralentissez</string>
     <string name="coach_detail">Cette surface est trop lisse. Visez quelque chose avec de la texture ou des bords</string>
     <string name="coach_last_point">Pointez de nouveau votre téléphone vers le dernier point ou appuyez sur Terminer</string>
+    <string name="coach_find_points">Visez de nouveau la zone mesurée</string>
+    <string name="coach_point_lost">Point perdu. Appuyez sur Annuler ou Effacer</string>
+    <string name="coach_older_point_lost">Point perdu</string>
     <string name="camera_denied">Tapeless a besoin de l\'appareil photo pour mesurer</string>
     <string name="open_settings">Ouvrir les paramètres</string>
     <string name="try_again">Réessayer</string>

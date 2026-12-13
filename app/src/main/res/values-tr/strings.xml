@@ -18,6 +18,9 @@
     <string name="coach_fast">Çok hızlı hareket ediyorsunuz. Yavaşlayın</string>
     <string name="coach_detail">Bu yüzey çok sade. Dokusu veya kenarları olan bir şeye doğrultun</string>
     <string name="coach_last_point">Telefonunuzu tekrar son noktaya doğrultun veya Bitir\'e dokunun</string>
+    <string name="coach_find_points">Telefonunuzu tekrar ölçtüğünüz alana doğrultun</string>
+    <string name="coach_point_lost">Nokta kayboldu. Geri al veya Temizle seçeneğine dokunun</string>
+    <string name="coach_older_point_lost">Nokta kayboldu</string>
     <string name="camera_denied">Tapeless\'in ölçüm yapmak için kameraya ihtiyacı var</string>
     <string name="open_settings">Ayarları aç</string>
     <string name="try_again">Tekrar dene</string>

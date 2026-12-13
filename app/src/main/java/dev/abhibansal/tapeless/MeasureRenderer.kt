@@ -186,12 +186,13 @@ class MeasureRenderer(
         val lastPaused = chains.active.lastOrNull()?.let { it.trackingState != TrackingState.TRACKING } == true
         val found = if (tracking && !lastPaused) findTarget(frame, cx, cy) else null
         // Shiny or plain surfaces such as tiles drop hits for a frame or two; holding the last one stops + and the
-        // reticle from flickering off while the phone moves.
+        // reticle from flickering off while the phone moves. A held snap whose point stopped tracking is never reused.
+        val previous = held?.takeIf { it.anchor == null || it.anchor.tracks }
         val target = when {
             found != null -> found.also { held = it; missed = 0 }
             // A hit from an older frame can't make an anchor (DeadlineExceededException), so a held target has no
             // hit: + stays on, and a press waits for the next real hit.
-            tracking && !lastPaused && held != null && ++missed <= HOLD_FRAMES -> held!!.let { Target(it.pos, it.anchor, null) }
+            tracking && !lastPaused && previous != null && ++missed <= HOLD_FRAMES -> Target(previous.pos, previous.anchor, null)
             else -> null.also { held = null }
         }
 
@@ -283,13 +284,30 @@ class MeasureRenderer(
         val segments = ArrayList<OverlayFrame.Segment>()
         val totals = ArrayList<OverlayFrame.Label>()
         val dots = LinkedHashMap<Anchor, OverlayFrame.Pt?>()
-        for (chain in chains.all) {
-            val pts = chain.map { it.vec() }
-            chain.forEachIndexed { i, a -> if (a !in dots) dots[a] = project(pts[i]) }
-            for (i in 1 until pts.size) segment(pts[i - 1], pts[i], system)?.let { segments += it }
-            val last = project(pts.last())
-            if (pts.size >= 3 && last != null) {
-                totals += OverlayFrame.Label(last, formatLength(pathLength(pts), system))
+        // Never read an unreliable pose. Keep the chain so the same points return after relocalisation.
+        val hidden = ArrayList<Int>()
+        var stopped = false
+        var index = 0
+        for (chain in if (tracking) chains.all else emptyList()) {
+            val pts = chain.map { anchor ->
+                val id = index++
+                val state = anchor.trackingState
+                if (state == TrackingState.TRACKING) {
+                    anchor.vec().also { if (anchor !in dots) dots[anchor] = project(it) }
+                } else {
+                    hidden += id
+                    if (state == TrackingState.STOPPED) stopped = true
+                    null
+                }
+            }
+            for (i in 1 until pts.size) {
+                val a = pts[i - 1] ?: continue
+                val b = pts[i] ?: continue
+                segment(a, b, system)?.let { segments += it }
+            }
+            val last = dots[chain.last()]
+            if (pts.size >= 3 && last != null && null !in pts) {
+                totals += OverlayFrame.Label(last, formatLength(pathLength(pts.requireNoNulls()), system))
             }
         }
 
@@ -316,12 +334,18 @@ class MeasureRenderer(
             }
             // ARCore relocalises a paused anchor once the camera sees its surroundings again.
             lastActive?.trackingState == TrackingState.PAUSED -> Coaching.FIND_LAST_POINT
+            lastActive?.trackingState == TrackingState.STOPPED -> Coaching.POINT_LOST
+            // Undo would remove newer, valid points first. Keep surface guidance available.
+            stopped && target == null -> Coaching.FIND_SURFACE
+            stopped -> Coaching.OLDER_POINT_LOST
+            hidden.isNotEmpty() -> Coaching.FIND_POINTS
             target == null -> Coaching.FIND_SURFACE
             else -> null
         }
 
         return OverlayFrame(
             segments = segments,
+            hiddenPoints = hidden,
             dots = dots.values.filterNotNull(),
             totals = totals,
             live = live,
@@ -403,6 +427,7 @@ class MeasureRenderer(
         return OverlayFrame.Pt(a.x + t * dx, a.y + t * dy)
     }
 
+    private val Anchor.tracks get() = trackingState == TrackingState.TRACKING
     private fun Anchor.vec(): Vec3 = pose.let { Vec3(it.tx(), it.ty(), it.tz()) }
 
     private fun readFramebuffer(): Bitmap {

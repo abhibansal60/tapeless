@@ -18,6 +18,9 @@
     <string name="coach_fast">फ़ोन बहुत तेज़ी से घूम रहा है। धीरे घुमाएँ</string>
     <string name="coach_detail">यह सतह बहुत सादी है। बनावट या किनारों वाली किसी चीज़ की ओर कैमरा करें</string>
     <string name="coach_last_point">फ़ोन को फिर से आख़िरी बिंदु की ओर करें या \"पूरा करें\" पर टैप करें</string>
+    <string name="coach_find_points">फ़ोन को फिर से उस जगह की ओर करें जिसे आपने मापा था</string>
+    <string name="coach_point_lost">एक बिंदु खो गया। “पूर्ववत करें” या “हटाएँ” पर टैप करें</string>
+    <string name="coach_older_point_lost">एक बिंदु खो गया</string>
     <string name="camera_denied">नापने के लिए Tapeless को कैमरे की ज़रूरत है</string>
     <string name="open_settings">सेटिंग खोलें</string>
     <string name="try_again">फिर से कोशिश करें</string>

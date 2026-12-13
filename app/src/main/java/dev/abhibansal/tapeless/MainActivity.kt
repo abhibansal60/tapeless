@@ -72,6 +72,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     private lateinit var renderer: MeasureRenderer
 
     private var glActive = false
+    @Volatile private var sessionGeneration = 0
     private var cameraAsked = false
     private var userRequestedInstall = true
     private var pendingShot: Bitmap? = null
@@ -226,6 +227,10 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         glView.queueEvent { renderer.pause() } // runs before the GL thread parks
         glView.onPause()
         glActive = false
+        // Old UI callbacks can still be queued after the GL thread parks.
+        sessionGeneration++
+        overlay.submit(null)
+        bind(OverlayFrame(coaching = null))
     }
 
     private fun showStatus(text: Int, button: Int? = null, action: () -> Unit = {}) {
@@ -300,8 +305,9 @@ class MainActivity : AppCompatActivity(), MeasureListener {
         } else {
             frame
         }
+        val generation = sessionGeneration
         overlay.submit(f)
-        runOnUiThread { bind(f) }
+        runOnUiThread { if (generation == sessionGeneration) bind(f) }
     }
 
     private fun bind(f: OverlayFrame) {
@@ -318,6 +324,9 @@ class MainActivity : AppCompatActivity(), MeasureListener {
                     Coaching.TOO_FAST -> R.string.coach_fast
                     Coaching.NO_DETAIL -> R.string.coach_detail
                     Coaching.FIND_LAST_POINT -> R.string.coach_last_point
+                    Coaching.FIND_POINTS -> R.string.coach_find_points
+                    Coaching.POINT_LOST -> R.string.coach_point_lost
+                    Coaching.OLDER_POINT_LOST -> R.string.coach_older_point_lost
                 },
             )
             shownCoaching = c

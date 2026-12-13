@@ -18,6 +18,9 @@
     <string name="coach_fast">Terlalu cepat. Pelankan gerakan</string>
     <string name="coach_detail">Permukaan ini terlalu polos. Arahkan ke benda yang bertekstur atau bertepi</string>
     <string name="coach_last_point">Arahkan ponsel kembali ke titik terakhir, atau ketuk Selesai</string>
+    <string name="coach_find_points">Arahkan kembali ponsel ke area yang diukur</string>
+    <string name="coach_point_lost">Titik hilang. Ketuk Urungkan atau Hapus</string>
+    <string name="coach_older_point_lost">Titik hilang</string>
     <string name="camera_denied">Tapeless memerlukan kamera untuk mengukur</string>
     <string name="open_settings">Buka pengaturan</string>
     <string name="try_again">Coba lagi</string>
