@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Amp orb setup. Installs the toolchain AGENTS.md expects (JDK 17, Android SDK, Gradle 8.13)
+# at the same paths as on maxi, then runs the CI check once so the snapshot has warm caches.
+# Amp may run this more than once: every step skips work that is already done.
+set -euo pipefail
+
+[ "$(uname -m)" = x86_64 ] || { echo "setup: only x86_64 is supported, got $(uname -m)" >&2; exit 1; }
+
+root="$HOME/.local/android"
+jdk="$root/jdk-17.0.20.1+1"
+sdk="$root/sdk"
+gradle="$root/gradle-8.13/bin/gradle"
+sdkmanager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+mkdir -p "$root"
+
+if [ ! -x "$jdk/bin/java" ]; then
+  curl -fsSL -o "$tmp/jdk.tar.gz" \
+    "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.20.1%2B1/OpenJDK17U-jdk_x64_linux_hotspot_17.0.20.1_1.tar.gz"
+  tar -xzf "$tmp/jdk.tar.gz" -C "$root"
+fi
+
+if [ ! -x "$gradle" ]; then
+  curl -fsSL -o "$tmp/gradle.zip" "https://services.gradle.org/distributions/gradle-8.13-bin.zip"
+  unzip -q "$tmp/gradle.zip" -d "$root"
+fi
+
+export JAVA_HOME="$jdk" ANDROID_HOME="$sdk"
+
+if [ ! -x "$sdkmanager" ]; then
+  curl -fsSL -o "$tmp/clt.zip" "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip"
+  unzip -q "$tmp/clt.zip" -d "$tmp"
+  mkdir -p "$sdk/cmdline-tools"
+  rm -rf "$sdk/cmdline-tools/latest"
+  mv "$tmp/cmdline-tools" "$sdk/cmdline-tools/latest"
+fi
+
+# AGP downloads any other SDK parts it needs on the first build, once the licences are accepted.
+(yes || true) | "$sdkmanager" --licenses >/dev/null
+"$sdkmanager" "platforms;android-36" "platform-tools" >/dev/null
+
+# No daemons: Amp snapshots the VM after this script and it must leave no background processes.
+"$gradle" -p "$repo" --console=plain --no-daemon -Pkotlin.compiler.execution.strategy=in-process \
+  testDebugUnitTest lintDebug assembleDebug

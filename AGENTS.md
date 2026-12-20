@@ -10,3 +10,4 @@ Free Android AR measuring app (ARCore). Spec and agreed decisions: `docs/spec.md
 - Never copy Apple's Measure name, icon or yellow look. Same features, original design.
 - No donation link inside the app or on the Play listing (Play policy risk).
 - AR on the emulator needs a specific setup: `docs/ar-emulator.md`. Point placement still needs a real phone.
+- Amp orbs: `.agents/setup` installs the same JDK, SDK and Gradle at the same paths, so the build command above works there unchanged. An orb has no phone and no `~/code/free-island`: prove changes with unit tests, lint and a build, and list anything that needs an on-device check in the PR.
