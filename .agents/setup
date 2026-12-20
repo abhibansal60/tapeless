@@ -42,4 +42,6 @@ fi
 (yes || true) | "$sdkmanager" --licenses >/dev/null
 "$sdkmanager" "platforms;android-36" "platform-tools" >/dev/null
 
-"$gradle" -p "$repo" --console=plain testDebugUnitTest lintDebug assembleDebug
+# No daemons: Amp snapshots the VM after this script and it must leave no background processes.
+"$gradle" -p "$repo" --console=plain --no-daemon -Pkotlin.compiler.execution.strategy=in-process \
+  testDebugUnitTest lintDebug assembleDebug
