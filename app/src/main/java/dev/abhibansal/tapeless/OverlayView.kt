@@ -100,8 +100,12 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         }
     }
 
-    /** Lines, dots and labels only; also used to burn the overlay into a saved photo. */
-    fun drawScene(canvas: Canvas, f: OverlayFrame, hits: MutableList<Pair<RectF, String>>? = null) {
+    fun drawPhoto(canvas: Canvas, f: OverlayFrame) {
+        drawScene(canvas, f)
+        f.photoReticle?.let { drawReticle(canvas, it) }
+    }
+
+    private fun drawScene(canvas: Canvas, f: OverlayFrame, hits: MutableList<Pair<RectF, String>>? = null) {
         line.color = lineColor.argb
         liveLine.color = lineColor.argb
         pill.color = lineColor.argb

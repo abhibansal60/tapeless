@@ -54,6 +54,20 @@ class MeasureRendererTest {
         assertEquals(listOf("30 cm"), placeAt(0.3f, 0f).lengths)
     }
 
+    @Test fun photoShowsTheReticleOnlyAtALiveEndpoint() {
+        placeAt(0f, 0f)
+        placeAt(0.3f, 0f)
+        world.aimAt(0.01f, 0.01f) // snap to the first point, off centre
+        val aimed = frame()
+        val endpoint = requireNotNull(aimed.photoReticle)
+        assertTrue(endpoint.snapped)
+        assertEquals(OverlayFrame.Pt(endpoint.x, endpoint.y), aimed.live?.b)
+        assertEquals("30 cm", aimed.live?.label)
+
+        renderer.finish()
+        assertNull(frame().photoReticle)
+    }
+
     @Test fun finishEndsTheChainAndTheNextPointStartsANewOne() {
         placeAt(0f, 0f)
         placeAt(0.3f, 0f)
