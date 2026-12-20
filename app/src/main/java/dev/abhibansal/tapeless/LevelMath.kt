@@ -29,6 +29,8 @@ fun readLevel(gx: Float, gy: Float, gz: Float): LevelReading {
     return LevelReading.Edge(wrap90(deg(atan2(gx, gy))))
 }
 
+fun LevelReading.isZeroedBy(zero: LevelReading?) = zero != null && this::class == zero::class
+
 fun LevelReading.relativeTo(zero: LevelReading?): LevelReading = when {
     this is LevelReading.Flat && zero is LevelReading.Flat -> LevelReading.Flat(x - zero.x, y - zero.y)
     this is LevelReading.Edge && zero is LevelReading.Edge -> LevelReading.Edge(wrap90(angle - zero.angle))

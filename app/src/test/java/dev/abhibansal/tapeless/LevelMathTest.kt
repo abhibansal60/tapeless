@@ -64,6 +64,16 @@ class LevelMathTest {
         assertEquals(4f, edge(Edge(5f).relativeTo(Edge(1f))), 1e-5f)
     }
 
+    @Test fun zeroIsActiveOnlyInItsOriginalMode() {
+        val flat = Flat(1f, 2f)
+        val edge = Edge(5f)
+        assertTrue(flat.isZeroedBy(flat))
+        assertFalse(edge.isZeroedBy(flat))
+        assertTrue(edge.isZeroedBy(edge))
+        assertFalse(flat.isZeroedBy(edge))
+        assertFalse(flat.isZeroedBy(null))
+    }
+
     @Test fun zeroingIgnoredForDifferentKindOrNull() {
         assertEquals(Edge(5f), Edge(5f).relativeTo(Flat(1f, 1f)))
         assertEquals(Flat(1f, 1f), Flat(1f, 1f).relativeTo(Edge(5f)))
