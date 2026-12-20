@@ -70,6 +70,15 @@ class LevelMathTest {
         assertEquals(Edge(5f), Edge(5f).relativeTo(null))
     }
 
+    // L10: a zero taken lying flat does not apply on an edge, so the hint must not say "Zeroed" there.
+    @Test fun zeroAppliesOnlyInTheModeItWasTakenIn() {
+        assertTrue(Flat(1f, 1f).isZeroedBy(Flat(0f, 0f)))
+        assertTrue(Edge(5f).isZeroedBy(Edge(1f)))
+        assertFalse(Edge(5f).isZeroedBy(Flat(1f, 1f)))
+        assertFalse(Flat(1f, 1f).isZeroedBy(Edge(5f)))
+        assertFalse(Edge(5f).isZeroedBy(null))
+    }
+
     @Test fun edgeZeroWrapsAcrossQuarterTurn() {
         assertEquals(-40f, edge(Edge(-44f).relativeTo(Edge(-4f))), 1e-4f)
         assertEquals(-1f, edge(Edge(44f).relativeTo(Edge(-45f))), 1e-4f)

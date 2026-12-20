@@ -52,24 +52,25 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     init {
         setBackgroundColor(ContextCompat.getColor(context, R.color.ink))
         setOnClickListener {
-            zero = if (zero == null) raw else null
-            describe(tapped = true)
+            // A zero from the other mode does not apply here, so a tap takes a new one instead of clearing it.
+            zero = if (raw.isZeroedBy(zero)) null else raw
+            describe(hintChanged = true)
             layoutHint()
             invalidate()
         }
-        describe(tapped = true)
+        describe(hintChanged = true)
     }
 
     /**
      * The reading is canvas text. TalkBack reads the tap hint as the label and the reading as the state, and speaks
      * every state change while the level has focus, so the reading updates at most once a second, not at sensor rate.
      */
-    private fun describe(tapped: Boolean = false) {
-        if (tapped) contentDescription = context.getString(hint())
-        if (tapped || spoken.allow(SystemClock.uptimeMillis())) ViewCompat.setStateDescription(this, raw.relativeTo(zero).text())
+    private fun describe(hintChanged: Boolean = false) {
+        if (hintChanged) contentDescription = context.getString(hint())
+        if (hintChanged || spoken.allow(SystemClock.uptimeMillis())) ViewCompat.setStateDescription(this, raw.relativeTo(zero).text())
     }
 
-    private fun hint() = if (zero == null) R.string.level_tap_zero else R.string.level_tap_clear
+    private fun hint() = if (raw.isZeroedBy(zero)) R.string.level_tap_clear else R.string.level_tap_zero
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -104,8 +105,11 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
             for (i in 0..2) g[i] += ALPHA * (e.values[i] - g[i]) // low-pass
         }
         val (sx, sy) = toScreenAxes(g[0], g[1], display?.rotation ?: 0)
+        val wasZeroed = raw.isZeroedBy(zero)
         raw = readLevel(sx, sy, g[2])
-        describe()
+        val modeChanged = raw.isZeroedBy(zero) != wasZeroed
+        if (modeChanged) layoutHint()
+        describe(hintChanged = modeChanged)
         invalidate()
     }
 

@@ -35,6 +35,9 @@ fun LevelReading.relativeTo(zero: LevelReading?): LevelReading = when {
     else -> this
 }
 
+/** A zero only applies in the mode it was taken in: flat against flat, edge against edge. */
+fun LevelReading.isZeroedBy(zero: LevelReading?): Boolean = zero != null && zero::class == this::class
+
 fun LevelReading.isLevel(): Boolean = when (this) {
     is LevelReading.Flat -> abs(x) <= LEVEL_TOLERANCE && abs(y) <= LEVEL_TOLERANCE
     is LevelReading.Edge -> abs(angle) <= LEVEL_TOLERANCE
