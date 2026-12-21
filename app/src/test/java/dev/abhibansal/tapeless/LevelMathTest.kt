@@ -70,6 +70,20 @@ class LevelMathTest {
         assertEquals(Edge(5f), Edge(5f).relativeTo(null))
     }
 
+    // Audit L10: a flat zero does not apply on an edge, so the hint must not say "Zeroed" there,
+    // and a tap there zeroes the edge instead of clearing a zero the user cannot see.
+    @Test fun zeroOnlyCountsInTheModeItWasTakenIn() {
+        val flatZero = Flat(1f, -2f)
+        assertTrue(Flat(3f, 3f).isZeroedBy(flatZero))
+        assertFalse(Edge(5f).isZeroedBy(flatZero))
+        assertFalse(Flat(3f, 3f).isZeroedBy(Edge(5f)))
+        assertFalse(Edge(5f).isZeroedBy(null))
+
+        assertEquals(Edge(5f), Edge(5f).tapZero(flatZero))
+        assertEquals(null, Flat(3f, 3f).tapZero(flatZero))
+        assertEquals(Flat(3f, 3f), Flat(3f, 3f).tapZero(null))
+    }
+
     @Test fun edgeZeroWrapsAcrossQuarterTurn() {
         assertEquals(-40f, edge(Edge(-44f).relativeTo(Edge(-4f))), 1e-4f)
         assertEquals(-1f, edge(Edge(44f).relativeTo(Edge(-45f))), 1e-4f)

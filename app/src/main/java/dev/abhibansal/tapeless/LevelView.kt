@@ -52,7 +52,7 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
     init {
         setBackgroundColor(ContextCompat.getColor(context, R.color.ink))
         setOnClickListener {
-            zero = if (zero == null) raw else null
+            zero = raw.tapZero(zero)
             describe(tapped = true)
             layoutHint()
             invalidate()
@@ -69,7 +69,7 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         if (tapped || spoken.allow(SystemClock.uptimeMillis())) ViewCompat.setStateDescription(this, raw.relativeTo(zero).text())
     }
 
-    private fun hint() = if (zero == null) R.string.level_tap_zero else R.string.level_tap_clear
+    private fun hint() = if (raw.isZeroedBy(zero)) R.string.level_tap_clear else R.string.level_tap_zero
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
@@ -104,8 +104,11 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
             for (i in 0..2) g[i] += ALPHA * (e.values[i] - g[i]) // low-pass
         }
         val (sx, sy) = toScreenAxes(g[0], g[1], display?.rotation ?: 0)
+        val wasZeroed = raw.isZeroedBy(zero)
         raw = readLevel(sx, sy, g[2])
-        describe()
+        val hintChanged = raw.isZeroedBy(zero) != wasZeroed
+        describe(tapped = hintChanged)
+        if (hintChanged) layoutHint()
         invalidate()
     }
 
