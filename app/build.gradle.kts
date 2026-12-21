@@ -47,6 +47,8 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { buildConfig = true }
+    // Lets a JVM test draw OverlayView onto a recording Canvas; other android.jar calls return 0 or null there.
+    testOptions { unitTests.isReturnDefaultValues = true }
 }
 
 dependencies {

@@ -32,7 +32,7 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
             invalidate()
         }
 
-    private val dp = resources.displayMetrics.density
+    private val dp = context.resources.displayMetrics.density
     private val ink = ContextCompat.getColor(context, R.color.ink)
 
     private val outline = stroke(ink, 7f).apply { alpha = 200 }
@@ -45,7 +45,7 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     private val pillEdge = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink; alpha = 200 }
     private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         // sp, so the labels follow the system font size like the rest of the UI; the pill grows with them.
-        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14f, resources.displayMetrics)
+        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14f, context.resources.displayMetrics)
         typeface = Typeface.DEFAULT_BOLD
         textAlign = Paint.Align.CENTER
     }
@@ -96,11 +96,10 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
             val f = frame ?: return
             labelHits.clear()
             drawScene(canvas, f, labelHits)
-            drawReticle(canvas, f.reticle)
         }
     }
 
-    /** Lines, dots and labels only; also used to burn the overlay into a saved photo. */
+    /** Lines, dots, labels and the reticle; also burns the overlay into a saved photo, so the live segment keeps its end. */
     fun drawScene(canvas: Canvas, f: OverlayFrame, hits: MutableList<Pair<RectF, String>>? = null) {
         line.color = lineColor.argb
         liveLine.color = lineColor.argb
@@ -121,6 +120,7 @@ class OverlayView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         // The pill's bottom edge 35 dp up clears the 30 dp snapped reticle, which sits on the last point after each place.
         val totalUp = 35 * dp + pillHeight() / 2
         for (t in f.totals) drawLabel(canvas, t.at.x, t.at.y - totalUp, context.getString(R.string.total, t.text), hits, t.text)
+        drawReticle(canvas, f.reticle)
     }
 
     private fun drawLabel(c: Canvas, x: Float, y: Float, label: String, hits: MutableList<Pair<RectF, String>>?, copy: String = label) {

@@ -1,6 +1,11 @@
 package dev.abhibansal.tapeless
 
+import android.content.ContextWrapper
+import android.content.res.Resources
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.util.DisplayMetrics
 import com.google.ar.core.TrackingFailureReason
 import com.google.ar.core.TrackingState
 import org.junit.Assert.assertEquals
@@ -457,6 +462,46 @@ class MeasureRendererTest {
         world.cameraState = TrackingState.TRACKING
         world.failure = TrackingFailureReason.NONE
         assertEquals(listOf("30 cm", "40 cm"), frame().lengths)
+    }
+
+    @Test fun aSavedPhotoShowsTheReticleTheLiveSegmentEndsAt() {
+        placeAt(0f, 0f)
+        world.aimAt(0.3f, 0f)
+        val f = frame() // onShot gets this same frame
+        val live = f.live!!
+        assertEquals(f.reticle.x, live.b.x, 0.5f)
+        assertEquals(f.reticle.y, live.b.y, 0.5f)
+
+        val photo = RecordingCanvas()
+        photoOverlay().drawScene(photo, f) // what MainActivity.onShot burns into the photo
+        assertTrue(photo.lines.isNotEmpty())
+        // The unsnapped reticle ring is 22 dp; density is 1 here.
+        assertTrue(photo.circles.toString(), Triple(f.reticle.x, f.reticle.y, 22f) in photo.circles)
+    }
+
+    /** OverlayView on the JVM: android.jar returns defaults, so only the density needs a real value. */
+    private fun photoOverlay(): OverlayView {
+        val metrics = DisplayMetrics().apply { density = 1f }
+        @Suppress("DEPRECATION")
+        val res = object : Resources(null, null, null) {
+            override fun getDisplayMetrics() = metrics
+        }
+        return OverlayView(object : ContextWrapper(null) {
+            override fun getResources() = res
+        })
+    }
+
+    private class RecordingCanvas : Canvas() {
+        val lines = mutableListOf<List<Float>>()
+        val circles = mutableListOf<Triple<Float, Float, Float>>()
+
+        override fun drawLine(startX: Float, startY: Float, stopX: Float, stopY: Float, paint: Paint) {
+            lines += listOf(startX, startY, stopX, stopY)
+        }
+
+        override fun drawCircle(cx: Float, cy: Float, radius: Float, paint: Paint) {
+            circles += Triple(cx, cy, radius)
+        }
     }
 
     private class Screen : MeasureListener {
