@@ -400,7 +400,7 @@ class MainActivity : AppCompatActivity(), MeasureListener {
     override fun onShot(bitmap: Bitmap, frame: OverlayFrame) {
         runOnUiThread {
             val out = bitmap.copy(Bitmap.Config.ARGB_8888, true)
-            overlay.drawScene(Canvas(out), frame)
+            overlay.drawPhoto(Canvas(out), frame)
             if (Build.VERSION.SDK_INT < 29 &&
                 ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
             ) {

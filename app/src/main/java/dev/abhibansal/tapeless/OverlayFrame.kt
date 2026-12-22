@@ -20,6 +20,9 @@ data class OverlayFrame(
     /** Point indices can swap while the number of visible segments stays the same. */
     val hiddenPoints: List<Int> = emptyList(),
 ) {
+    /** In a photo the reticle marks the live endpoint, otherwise it is just an aiming aid. */
+    val photoReticle: Reticle? get() = reticle.takeIf { live != null }
+
     /** Every drawn length for TalkBack, totals worded by [total] ("Total %1$s"); null when nothing is measured. */
     fun spokenLengths(total: (String) -> String): String? =
         (segments.map { it.label } + totals.map { total(it.text) }).joinToString(", ").ifEmpty { null }
