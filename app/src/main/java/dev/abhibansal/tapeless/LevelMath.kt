@@ -35,6 +35,12 @@ fun LevelReading.relativeTo(zero: LevelReading?): LevelReading = when {
     else -> this
 }
 
+/** A zero only applies in the mode it was taken in (flat or edge), as in [relativeTo]. */
+fun LevelReading.isZeroedBy(zero: LevelReading?): Boolean = zero != null && zero::class == this::class
+
+/** A tap clears a zero that applies to this reading; otherwise it zeroes against the current surface. */
+fun LevelReading.tapZero(zero: LevelReading?): LevelReading? = if (isZeroedBy(zero)) null else this
+
 fun LevelReading.isLevel(): Boolean = when (this) {
     is LevelReading.Flat -> abs(x) <= LEVEL_TOLERANCE && abs(y) <= LEVEL_TOLERANCE
     is LevelReading.Edge -> abs(angle) <= LEVEL_TOLERANCE
