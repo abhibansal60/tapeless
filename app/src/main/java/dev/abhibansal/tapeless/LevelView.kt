@@ -106,6 +106,7 @@ class LevelView @JvmOverloads constructor(context: Context, attrs: AttributeSet?
         val (sx, sy) = toScreenAxes(g[0], g[1], display?.rotation ?: 0)
         val wasZeroed = raw.isZeroedBy(zero)
         raw = readLevel(sx, sy, g[2])
+        zero = raw.keptZero(zero)
         val hintChanged = raw.isZeroedBy(zero) != wasZeroed
         describe(tapped = hintChanged)
         if (hintChanged) layoutHint()
