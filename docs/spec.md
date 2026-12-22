@@ -54,7 +54,7 @@ The app has two modes in a bottom bar, **Measure** and **Level**. It has no sett
 
 - It uses the gravity sensor only, never the camera. The AR session pauses while Level is open.
 - Phone flat: a bubble with X and Y degrees. Phone on its edge: a horizon line with one angle, measured from the nearest multiple of 90°.
-- It turns green within ±0.2°. A tap zeroes it against the current surface, and another tap clears the zero.
+- It turns green within ±0.2°. A tap zeroes it against the current surface, and another tap clears the zero. Switching between flat and edge clears the zero.
 
 ## Later (not v1)
 

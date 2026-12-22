@@ -84,6 +84,15 @@ class LevelMathTest {
         assertEquals(Flat(3f, 3f), Flat(3f, 3f).tapZero(null))
     }
 
+    // Switching between flat and edge clears the zero, so it does not come back on return.
+    @Test fun switchingModeClearsTheZero() {
+        val flatZero = Flat(1f, -2f)
+        assertEquals(flatZero, Flat(3f, 3f).keptZero(flatZero))
+        assertEquals(null, Edge(5f).keptZero(flatZero))
+        assertEquals(null, Flat(3f, 3f).keptZero(Edge(5f)))
+        assertEquals(null, Flat(3f, 3f).keptZero(null))
+    }
+
     @Test fun edgeZeroWrapsAcrossQuarterTurn() {
         assertEquals(-40f, edge(Edge(-44f).relativeTo(Edge(-4f))), 1e-4f)
         assertEquals(-1f, edge(Edge(44f).relativeTo(Edge(-45f))), 1e-4f)
